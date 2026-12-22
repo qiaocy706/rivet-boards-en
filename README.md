@@ -1,82 +1,99 @@
-# HUAXING PCBA · Industrial Control Boards & Embedded Modules
+# RIVET — Control / Embedded
 
-A dependency-free, static four-page product showcase built around the supplied board photography. Fifteen documented boards are grouped into three series: **Industrial Control, Drivers & Expansion, and Embedded & Connectivity**.
+**Boards that click.** A self-contained English product showcase rebuilt around an original hardware brand, **RIVET**. The dark ink-green canvas, electric lime and soft mint accents, warm cream catalogue, oversized typography and small motion details replace the previous white technical-archive look.
 
-## Open and share
+**Live site:** https://qiaocy706.github.io/rivet-boards-en/  
+**Repository:** https://github.com/qiaocy706/rivet-boards-en
 
-Double-click [`index.html`](index.html) to open the site in any modern browser. No build step, package manager or local server is required.
+---
 
-For hand-off, send the whole **`HUAXING-PCBA-EN`** folder (or `HUAXING-PCBA-EN.zip`). Keep `assets/` beside `index.html`; every resource is referenced with a relative path.
+## What changed
 
-The site uses hash routing inside one HTML document:
+- **New identity:** RIVET, with a custom vector brandmark (`assets/img/rivet-mark.svg`), app icon, social share card and a consistent voice across every page. No previous supplier name, logo, colour or metadata remains in the site.
+- **New visual direction — Neon Grove:** near-black ink greens, electric lime `#D6FF5C`, soft mint `#78EBC0` and warm cream `#F4F6E9`. Dark hero sections, a bright lime statistics ribbon, cream catalogue sections and gradient call-to-action panels create colour rhythm instead of one flat background.
+- **Four independent pages:** `index.html`, `products.html`, `about.html` and `contact.html` are real HTML documents with their own titles, descriptions, canonical URLs, static active navigation and page-specific content. There is no hash router, no hidden view swapping and no single-page app shell.
+- **Useful motion, not confetti:** animated hero glow/orbs, entrance rises, pointer-reactive spotlight and tilt (fine pointer only), scroll-progress line, scroll-triggered reveals, counting statistics, staggered product-card entries, hover lifts and animated native dialogs.
+- **Kept what worked:** all 15 boards, photographs, specifications, comparison filters, search, detail dialogs and the local-only RFQ generator. The design is still offline-friendly, with no external scripts, fonts, tracking or API calls.
 
-| Page | Address |
-| --- | --- |
-| Home | `#/` |
-| Products | `#/products` |
-| About | `#/about` |
-| Contact | `#/contact` |
+## Pages
 
-Optional parameters: `#/products?category=industrial`, `#/products?category=drive`, `#/products?category=embedded`, and `#/contact?product=iota-forte` to preselect a product in the RFQ form.
+| File | Role | Page-specific extras |
+| --- | --- | --- |
+| `index.html` | Home / brand story and featured boards | Hero product specimen with pointer tilt, lime proof ribbon, featured cards |
+| `products.html` | Full 15-board catalogue | Filter + search; `?category=industrial`, `?category=drive`, `?category=embedded` deep links; animated results and spec dialog |
+| `about.html` | Platform, timeline, quality, factory and standards | Segmented counters, scroll-revealed timeline and process rows, gallery hover zoom |
+| `contact.html` | RFQ builder | Prefill with `?product=<id>` from a product dialog; validation summary, inline errors, copy/download RFQ, animated result panel |
 
-## What’s included
+All internal links are relative and include the `.html` filename, so the same package works from a local folder, `file://`, or the GitHub Pages project subpath.
 
-- **Home** — deep-navy and cool-grey technical-archive styling; a featured TI-AM3359 + SIM900A board, platform figures, three series shortcuts, six featured boards and a manufacturing-capability band.
-- **Products** — all 15 photographed boards, series filters, keyword search across models, components, interfaces and applications, an empty state and a one-click reset.
-- **Specification sheets** — every “View specs” button opens an accessible native dialog with the board photograph, key components, visible interfaces, application fit, source notes and an RFQ shortcut.
-- **About** — company path, Fuyong base figures, the quality chain from IQC to OQC, factory photography and the standards cited in the supplied material.
-- **Contact** — a validated RFQ form that generates a structured enquiry locally in the browser; copy it or download it as a `.txt` file.
-- **Responsive** — checked from 320 px to 1440 px; phones use a full-height navigation dialog and single-column card layout.
-- **Accessible** — skip link, semantic headings, visible focus rings, modal focus containment, error summary tied to fields, large touch targets and reduced-motion support.
-- **Offline-first** — no remote fonts, CDNs, analytics or network requests.
+## Preview locally
 
-## Folder structure
+No build step is required.
+
+1. Open `index.html` in a modern browser, **or**
+2. From this folder run `python -m http.server 8080`, then visit `http://localhost:8080/`.
+
+The site is designed for current Chrome, Edge, Firefox and Safari. The native `<dialog>`, CSS individual transforms (`translate`), variable fonts and backdrop filter are progressive enhancements; content and navigation remain usable without motion.
+
+## Folder map
 
 ```text
-HUAXING-PCBA-EN/
-  index.html                 Four views and the product dialog in one document
-  assets/
-    css/style.css            Design tokens, components, responsive and accessibility rules
-    js/app.js                Product data, routing, filters, spec sheet and RFQ logic
-    img/                     Optimised WebP photos, official logo and favicon
-  design-system/MASTER.md    Design system and content rules
-  preview/                   Desktop and phone preview images
-  README.md
+RIVET-BOARDS-EN/
+├── index.html                  Home
+├── products.html               Catalogue (15 boards, 3 series)
+├── about.html                  Brand + production-platform story
+├── contact.html                Local RFQ generator
+├── assets/
+│   ├── css/style.css           Shared Neon Grove design system
+│   ├── js/app.js               Catalogue data + filters + dialog + RFQ + motion helpers
+│   ├── fonts/                  Self-hosted variable fonts + OFL licences
+│   └── img/                    Product/factory photos, RIVET mark, app icon, social card
+├── design-system/MASTER.md     Brand and interface rules
+└── preview/                    Latest desktop/mobile screenshots
 ```
 
-The original material documents, category copy and supplied photos in the working material folder are untouched.
+## Brand quick sheet
 
-## Editing the catalogue
+| Element | Specification |
+| --- | --- |
+| Name | **RIVET** — Control / Embedded |
+| Line | “Boards that click.” |
+| Personality | Precise but approachable; curious, practical, never stiff or salesy |
+| Display face | Bricolage Grotesque Variable (800 for hero, 700 for headings) |
+| Body face | Plus Jakarta Sans Variable |
+| Core colours | Ink `#04110C`, Lime `#D6FF5C`, Mint `#78EBC0`, Cream `#F4F6E9`, White `#FBFCF5` |
+| Signature shapes | Big radius (26–40 px cards), pill buttons, dotted orbit rings, spark motifs |
+| Signature motion | Slow drifting orbs + hero rise; 26 px scroll reveal; soft 4–5° pointer tilt; growing lime scroll line |
 
-All product data is in the `PRODUCTS` array in [`assets/js/app.js`](assets/js/app.js). Each object contains:
+The brandmark is an original construction: a rounded ink **R** with an extended leg inside a lime-to-mint rounded tile, plus a small rivet dot. The wordmark is set in Bricolage Grotesque. The mark is intentionally unrelated to the previous orange cube.
 
-`id`, `code`, `category`, `featured`, `name`, `series`, `modelCode`, `image`, `imageAlt`, `summary`, `description`, `highlights`, `specs`, `applications` — plus optional `imageFull`, `imageFullWidth`, `imageFullHeight` and `dialogCaption` when the card uses a close-up and the sheet uses the full board (RoboTiCan TCR2 does this).
+Full tokens, type scale, components, motion rules and guardrails are in [`design-system/MASTER.md`](design-system/MASTER.md).
 
-To add or change a model, use one distinct photo per product and keep the card title, dialog title, image, alt text and source notes on the same model. Filter counts are calculated from the data.
+## Interaction and effects map
 
-## Contact form
+- **Every page:** staggered hero rise, animated grid/hero orbs, 3 px gradient scroll-progress line at the very top, glass sticky header that gains depth on scroll, gentle reveals on section entry, arrow nudge on links and buttons, motion disabled under `prefers-reduced-motion`.
+- **Home:** floating “Built to be explored” / “15 boards to meet” chips, pointer-reactive lens glow and a subtle `rotateX/rotateY` tilt on the featured board card; statistics count up on entry.
+- **Products:** cards animate in with a 38 ms stagger whenever filters/search change (capped at 11 for longer lists); search and category state stays in the URL; the native spec dialog zooms/fades in over a blurred green scrim.
+- **About:** counts animate only once when visible; timeline cards enter in sequence; hover slides/x-lifts; factory photos zoom behind their frames.
+- **Contact:** ambient glow spots move with the pointer; RFQ guide switches to an animated result panel only when a valid RFQ is generated; copy/download feedback appears in the line and as a toast.
 
-The contact page is intentionally a **local RFQ generator**. Pressing “Generate RFQ” makes no network request and sends nothing automatically; the visitor copies or downloads the enquiry and sends it through an existing business channel. This avoids inventing an email address, phone number or contact person the source material does not provide.
+The pointer tilt only runs on `(hover: hover) and (pointer: fine)` and is switched off when reduced motion is requested. All key content starts visible if JavaScript is unavailable or reduced motion is enabled; animations never gate navigation or form functionality.
 
-Before a public launch, either connect the `rfqForm` submit handler in [`assets/js/app.js`](assets/js/app.js) to the company’s receiving service, or add verified contact details and a privacy notice to the contact view.
+## RFQ generator
 
-## Pre-launch checks
+The contact form validates in the browser and produces a structured `.txt` RFQ containing the chosen board or application, enquiry type, estimated quantity, contact details and requirements. **It does not post, email, upload or send anything automatically.** Users copy the text or download `RIVET-RFQ-YYYYMMDD-HHMMSS-<product>.txt` and forward it themselves.
 
-Product models, silkscreen labels and visible structures come from the supplied photographs. Company figures, management systems and standards come from the supplied copy. Electrical parameters not given in that material are not invented; the interface labels them as not stated / subject to the official datasheet. Before commercial use, have the company confirm:
+## Content and caveats
 
-1. legal name, address, manufacturing figures, certification scope and current certificate validity;
-2. final model numbers, revisions, pin definitions, electrical ratings and availability for each board;
-3. rights to use the brand marks, board photographs and copy;
-4. the real receiving channel and privacy notice for enquiries.
+- RIVET is a **concept brand for this showcase**, not a claim that the supplied manufacturer was renamed. Photos, board specifications, factory figures, quality process and standards are drawn from the supplied reference materials.
+- Manufacturing figures describe the production platform, not measured performance of any individual board. Verify certification scope, current validity, pricing, availability and datasheets before commercial use.
+- Product details not stated in the source material are labelled as such in the dialogs. No unsupported processor/electrical ratings were invented.
+- Fonts are self-hosted under the SIL Open Font License; licence texts are in `assets/fonts/`.
 
-## Design system
+## Deployment
 
-See [`design-system/MASTER.md`](design-system/MASTER.md). Core tokens: deep navy `#0d2f4f`, cool paper `#f4f6f8`, graphite-blue body text `#364b60` and signal blue `#1d5d92`. Typography pairs Bahnschrift for display headings with Segoe UI for body copy; 2 px radii, fine borders, minimal shadow and restrained motion throughout.
+The GitHub repository is public and deployed with GitHub Pages from `main` / root. Push or commit changes to `main` to rebuild the site. If the repository or Pages is moved, update the canonical/Open Graph URLs in the four HTML files and the links in this README.
 
-## Quality checks completed
+---
 
-- `html-validate`: 0 errors.
-- axe-core (WCAG 2.0 / 2.1 / 2.2 A/AA + best-practice) on Home, Products, About, Contact, a product sheet, the form error state, mobile Home, mobile menu and mobile Products: 0 violations.
-- Keyboard: skip link, visible focus ring, focus containment in the product sheet and mobile menu, Escape close and focus restoration.
-- Interaction: all 15 specification sheets opened individually; filters, search, empty state, deep links, error summary, local RFQ generation, clipboard copy and `.txt` download checked.
-- Layout: 320 / 360 / 375 / 390 / 480 / 768 / 1024 / 1100 / 1280 / 1440 px checked across all four views, with no horizontal overflow or clipped text.
+© 2026 RIVET · Control / Embedded · Concept hardware showcase

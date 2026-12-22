@@ -1,6 +1,6 @@
-/* HUAXING PCBA · Industrial Control Boards & Embedded Modules
+/* RIVET · Control Boards & Embedded Modules
    Static, dependency-free hash-routed catalogue.
-   Product copy lives in one data set so specifications and filters stay in sync. */
+   Shared data and interactions for the four independent RIVET pages. */
 (function () {
   'use strict';
 
@@ -379,33 +379,11 @@
     }
   ];
 
-  const ROUTE_META = {
-    home: {
-      title: 'HUAXING PCBA | Industrial Control Boards & Embedded Modules',
-      description: 'Explore HUAXING PCBA industrial control boards and embedded modules. Compare 15 documented boards by model, processor, interface and application.'
-    },
-    products: {
-      title: 'Products | HUAXING PCBA',
-      description: 'Browse 15 industrial control boards, driver and expansion cards, and embedded communication modules. Filter by series or search by model.'
-    },
-    about: {
-      title: 'About | HUAXING PCBA',
-      description: 'Discover HUAXING PCBA’s manufacturing path, its 45,000 m² Fuyong base in Shenzhen, SMT lines and quality process from IQC to OQC.'
-    },
-    contact: {
-      title: 'Contact | HUAXING PCBA',
-      description: 'Share product selection requirements and generate a structured HUAXING RFQ locally in your browser, ready to copy or download.'
-    }
-  };
-
-  const ROUTE_NAMES = Object.keys(ROUTE_META);
   const FILTER_NAMES = ['all', 'industrial', 'drive', 'embedded'];
   const state = {
-    route: 'home',
     filter: 'all',
     query: '',
-    rfq: null,
-    isInitialRoute: true
+    rfq: null
   };
 
   const $ = function (selector, context) {
@@ -429,6 +407,10 @@
     return count === 1 ? 'product' : 'products';
   }
 
+  function prefersReducedMotion() {
+    return Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+
   PRODUCTS.forEach(function (product) {
     product.searchText = normalize([
       product.code,
@@ -444,7 +426,7 @@
     ].join(' '));
   });
 
-  /* ── DOM references ───────────────────────────────────────────────── */
+  /* ── Shared DOM ───────────────────────────────────────────────────── */
   const mainContent = $('#main-content');
   const productDialog = $('#productDialog');
   const productDialogContent = $('#productDialogContent');
@@ -457,41 +439,200 @@
   const resultCount = $('#resultCount');
   const emptyState = $('#emptyState');
   const clearFilters = $('#clearFilters');
-  const rfqForm = $('#rfqForm');
-  const rfqGuide = $('#rfqGuide');
-  const rfqResult = $('#rfqResult');
-  const rfqResultTitle = $('#rfqResultTitle');
-  const rfqOutput = $('#rfqOutput');
-  const copyRfq = $('#copyRfq');
-  const downloadRfq = $('#downloadRfq');
-  const copyStatus = $('#copyStatus');
-  const copyStatusDefaultColor = getComputedStyle(copyStatus).color;
   const toast = $('#toast');
-  const routeAnnouncer = $('#routeAnnouncer');
-  const errorSummary = $('#formErrorSummary');
-  const errorSummaryList = $('#errorSummaryList');
   let toastTimer = 0;
-
-  const prefersReducedMotion = function () {
-    return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  };
 
   function syncBodyLock() {
     document.body.classList.toggle('modal-open', Boolean(document.querySelector('dialog[open]')));
   }
 
-  function scrollToTop() {
-    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+  function showToast(message) {
+    if (!toast) {
+      return;
+    }
+    toast.textContent = message;
+    toast.classList.add('is-visible');
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () {
+      toast.classList.remove('is-visible');
+    }, 2600);
   }
 
-  function announceRoute(title) {
-    routeAnnouncer.textContent = '';
-    window.setTimeout(function () {
-      routeAnnouncer.textContent = 'Now viewing: ' + title;
-    }, 30);
+  function setupDialogFocusTrap(dialog) {
+    if (!dialog) {
+      return;
+    }
+    dialog.addEventListener('keydown', function (event) {
+      if (event.key !== 'Tab' || !dialog.hasAttribute('open')) {
+        return;
+      }
+      const focusable = $$('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])', dialog)
+        .filter(function (element) {
+          return !element.hasAttribute('hidden') && element.getClientRects().length > 0;
+        });
+      if (!focusable.length) {
+        event.preventDefault();
+        return;
+      }
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement;
+      if (active === dialog || !dialog.contains(active)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+      } else if (event.shiftKey && active === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && active === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
   }
 
-  /* ── Product cards ────────────────────────────────────────────────── */
+  /* ── Ambient effects: progress line, reveals, counters, pointer light ── */
+  function formatCounter(value, element) {
+    const rounded = Math.round(value);
+    return element.hasAttribute('data-comma') ? rounded.toLocaleString('en-US') : String(rounded);
+  }
+
+  function animateCounter(element) {
+    if (element.dataset.counted === '1') {
+      return;
+    }
+    element.dataset.counted = '1';
+    const target = Number(element.dataset.count);
+    if (!Number.isFinite(target) || prefersReducedMotion()) {
+      element.textContent = formatCounter(target, element);
+      return;
+    }
+    const duration = Number(element.dataset.duration) || 1150;
+    const started = performance.now();
+    function frame(now) {
+      const progress = Math.min(1, (now - started) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      element.textContent = formatCounter(target * eased, element);
+      if (progress < 1) {
+        window.requestAnimationFrame(frame);
+      } else {
+        element.textContent = formatCounter(target, element);
+      }
+    }
+    window.requestAnimationFrame(frame);
+  }
+
+  function initCounters() {
+    const counters = $$('[data-count]');
+    if (!counters.length) {
+      return;
+    }
+    if (prefersReducedMotion() || !('IntersectionObserver' in window)) {
+      counters.forEach(animateCounter);
+      return;
+    }
+    const observer = new IntersectionObserver(function (entries, obs) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          animateCounter(entry.target);
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.55 });
+    counters.forEach(function (counter) { observer.observe(counter); });
+  }
+
+  function initPointerEffects() {
+    const finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (!finePointer || prefersReducedMotion()) {
+      return;
+    }
+    $$('[data-pointer-zone]').forEach(function (zone) {
+      const tilt = zone.querySelector('[data-tilt]');
+      let px = 50;
+      let py = 50;
+      zone.addEventListener('pointermove', function (event) {
+        const rect = zone.getBoundingClientRect();
+        const nx = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
+        const ny = Math.min(1, Math.max(0, (event.clientY - rect.top) / rect.height));
+        px = nx * 100;
+        py = ny * 100;
+        zone.style.setProperty('--mx', px.toFixed(1) + '%');
+        zone.style.setProperty('--my', py.toFixed(1) + '%');
+        if (tilt) {
+          tilt.style.setProperty('--rx', ((0.5 - ny) * 4).toFixed(2) + 'deg');
+          tilt.style.setProperty('--ry', ((nx - 0.5) * 5).toFixed(2) + 'deg');
+          tilt.style.setProperty('--gx', px.toFixed(1) + '%');
+          tilt.style.setProperty('--gy', py.toFixed(1) + '%');
+        }
+      });
+      zone.addEventListener('pointerleave', function () {
+        zone.style.setProperty('--mx', '50%');
+        zone.style.setProperty('--my', '50%');
+        if (tilt) {
+          tilt.style.setProperty('--rx', '0deg');
+          tilt.style.setProperty('--ry', '0deg');
+          tilt.style.setProperty('--gx', '50%');
+          tilt.style.setProperty('--gy', '50%');
+        }
+      });
+    });
+  }
+
+  function initAmbientEffects() {
+    const progress = document.createElement('div');
+    progress.className = 'scroll-progress';
+    progress.setAttribute('aria-hidden', 'true');
+    const bar = document.createElement('span');
+    progress.appendChild(bar);
+    document.body.prepend(progress);
+
+    const header = $('#siteHeader');
+    let ticking = false;
+    function updateScrollUi() {
+      ticking = false;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      bar.style.transform = 'scaleX(' + ratio + ')';
+      if (header) {
+        header.classList.toggle('is-scrolled', window.scrollY > 10);
+      }
+    }
+    function requestScrollUpdate() {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(updateScrollUi);
+      }
+    }
+    updateScrollUi();
+    window.addEventListener('scroll', requestScrollUpdate, { passive: true });
+    window.addEventListener('resize', requestScrollUpdate);
+
+    const reveals = $$('[data-reveal]');
+    if (prefersReducedMotion() || !('IntersectionObserver' in window)) {
+      reveals.forEach(function (element) { element.classList.add('is-visible'); });
+    } else {
+      const observer = new IntersectionObserver(function (entries, obs) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -6% 0px' });
+      reveals.forEach(function (element) { observer.observe(element); });
+    }
+
+    initCounters();
+    initPointerEffects();
+  }
+
+  /* ── Product cards, filters and search ───────────────────────────── */
+  function animateCards(grid) {
+    $$('.product-card', grid).forEach(function (card, index) {
+      card.style.setProperty('--i', String(Math.min(index, 11)));
+    });
+  }
+
   function productCardHTML(product) {
     return [
       '<article class="product-card" data-product-card="' + product.id + '">',
@@ -519,18 +660,28 @@
   }
 
   function renderFeatured() {
+    if (!featuredGrid) {
+      return;
+    }
     featuredGrid.innerHTML = PRODUCTS.filter(function (product) {
       return product.featured;
     }).map(productCardHTML).join('\n');
+    animateCards(featuredGrid);
   }
 
   function syncFilterButtons() {
+    if (!filterTabs) {
+      return;
+    }
     $$('.filter-tab', filterTabs).forEach(function (button) {
       button.setAttribute('aria-pressed', String(button.dataset.filter === state.filter));
     });
   }
 
   function applyFilters() {
+    if (!productGrid) {
+      return;
+    }
     const tokens = normalize(state.query).split(/\s+/).filter(Boolean);
     const visible = PRODUCTS.filter(function (product) {
       const categoryMatches = state.filter === 'all' || product.category === state.filter;
@@ -541,48 +692,73 @@
     });
 
     productGrid.innerHTML = visible.map(productCardHTML).join('\n');
+    animateCards(productGrid);
     syncFilterButtons();
-    emptyState.hidden = visible.length !== 0;
+    if (emptyState) {
+      emptyState.hidden = visible.length !== 0;
+    }
     productGrid.hidden = visible.length === 0;
 
-    const word = productWord(visible.length);
-    if (tokens.length && state.filter !== 'all') {
-      resultCount.textContent = CATEGORIES[state.filter].name + ' · ' + visible.length + ' ' + word + ' found';
-    } else if (tokens.length) {
-      resultCount.textContent = visible.length + ' ' + word + ' found';
-    } else if (state.filter !== 'all') {
-      resultCount.textContent = CATEGORIES[state.filter].name + ' · ' + visible.length + ' ' + word;
-    } else {
-      resultCount.textContent = 'All ' + visible.length + ' ' + word;
+    if (resultCount) {
+      const word = productWord(visible.length);
+      if (tokens.length && state.filter !== 'all') {
+        resultCount.textContent = CATEGORIES[state.filter].name + ' · ' + visible.length + ' ' + word + ' found';
+      } else if (tokens.length) {
+        resultCount.textContent = visible.length + ' ' + word + ' found';
+      } else if (state.filter !== 'all') {
+        resultCount.textContent = CATEGORIES[state.filter].name + ' · ' + visible.length + ' ' + word;
+      } else {
+        resultCount.textContent = 'All ' + visible.length + ' ' + word;
+      }
     }
   }
 
-  function productsHashForFilter(filter) {
-    return filter === 'all' ? '#/products' : '#/products?category=' + encodeURIComponent(filter);
-  }
-
-  function setFilter(filter, syncHash) {
-    state.filter = FILTER_NAMES.indexOf(filter) !== -1 ? filter : 'all';
-    if (syncHash) {
-      history.replaceState(null, '', productsHashForFilter(state.filter));
+  function initProductFilters() {
+    if (!productGrid || !filterTabs) {
+      return;
     }
-    applyFilters();
-  }
-
-  function clearAllFilters() {
-    state.filter = 'all';
+    const requested = new URLSearchParams(location.search).get('category');
+    state.filter = requested && FILTER_NAMES.indexOf(requested) !== -1 ? requested : 'all';
     state.query = '';
-    productSearch.value = '';
-    history.replaceState(null, '', '#/products');
-    applyFilters();
-    const allButton = $('[data-filter="all"]', filterTabs);
-    if (allButton) {
-      allButton.focus();
+    if (productSearch) {
+      productSearch.value = '';
+      productSearch.addEventListener('input', function () {
+        state.query = productSearch.value;
+        applyFilters();
+      });
     }
+    filterTabs.addEventListener('click', function (event) {
+      const button = event.target.closest('[data-filter]');
+      if (!button) {
+        return;
+      }
+      state.filter = FILTER_NAMES.indexOf(button.dataset.filter) !== -1 ? button.dataset.filter : 'all';
+      history.replaceState(null, '', state.filter === 'all' ? 'products.html' : 'products.html?category=' + encodeURIComponent(state.filter));
+      applyFilters();
+    });
+    if (clearFilters) {
+      clearFilters.addEventListener('click', function () {
+        state.filter = 'all';
+        state.query = '';
+        if (productSearch) {
+          productSearch.value = '';
+        }
+        history.replaceState(null, '', 'products.html');
+        applyFilters();
+        const allButton = $('[data-filter="all"]', filterTabs);
+        if (allButton) {
+          allButton.focus();
+        }
+      });
+    }
+    applyFilters();
   }
 
-  /* ── Product specification dialog ─────────────────────────────────── */
+  /* ── Specification dialog ─────────────────────────────────────────── */
   function openProductDialog(productId) {
+    if (!productDialog || !productDialogContent) {
+      return;
+    }
     const product = PRODUCTS.find(function (item) { return item.id === productId; });
     if (!product) {
       return;
@@ -620,8 +796,8 @@
       '    <div class="dialog-apps"><h3>Application fit</h3><p>' + escapeHTML(product.applications.join(' · ')) + '</p></div>',
       '    <div class="dialog-note"><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg><p>Processor models, electrical ratings and performance figures not listed here should be confirmed in the official selection datasheet.</p></div>',
       '    <div class="dialog-actions">',
-      '      <a class="btn btn--primary" href="#/contact?product=' + encodeURIComponent(product.id) + '">Ask about this model <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>',
-      '      <button class="btn btn--secondary" type="button" data-close-dialog>Back to the catalogue</button>',
+      '      <a class="btn btn--primary" href="contact.html?product=' + encodeURIComponent(product.id) + '">Ask about this model <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>',
+      '      <button class="btn btn--secondary" type="button" data-close-dialog>Back to the boards</button>',
       '    </div>',
       '  </div>',
       '</div>'
@@ -642,7 +818,7 @@
   }
 
   function closeProductDialog() {
-    if (productDialog.hasAttribute('open')) {
+    if (productDialog && productDialog.hasAttribute('open')) {
       if (typeof productDialog.close === 'function') {
         productDialog.close();
       } else {
@@ -652,533 +828,403 @@
     }
   }
 
-  /* ── Mobile navigation dialog ─────────────────────────────────────── */
   function closeMobileMenu() {
-    if (mobileMenu.hasAttribute('open') && typeof mobileMenu.close === 'function') {
+    if (mobileMenu && mobileMenu.hasAttribute('open') && typeof mobileMenu.close === 'function') {
       mobileMenu.close();
     }
   }
 
-  /* ── Routing (hash based so the site also opens from file://) ─────── */
-  function parseHash() {
-    const raw = location.hash.replace(/^#\/?/, '');
-    const pieces = raw.split('?');
-    const name = (pieces[0] || '').replace(/\/+$/, '') || 'home';
-    return { name: name, params: new URLSearchParams(pieces.slice(1).join('?')) };
-  }
-
-  function hideErrorSummary() {
-    errorSummary.hidden = true;
-    errorSummaryList.innerHTML = '';
-  }
-
-  function resetRfqResult() {
-    if (rfqResult.hidden === false) {
-      rfqResult.hidden = true;
-      rfqGuide.hidden = false;
-      copyStatus.textContent = '';
-      copyStatus.style.color = copyStatusDefaultColor;
-      state.rfq = null;
-    }
-  }
-
-  function renderRoute(isInitial) {
-    const parsed = parseHash();
-    const name = ROUTE_NAMES.indexOf(parsed.name) !== -1 ? parsed.name : 'home';
-    state.route = name;
-
-    $$('.view').forEach(function (view) {
-      view.hidden = view.dataset.view !== name;
-    });
-    $$('[data-nav]').forEach(function (link) {
-      if (link.dataset.nav === name) {
-        link.setAttribute('aria-current', 'page');
-      } else {
-        link.removeAttribute('aria-current');
+  function initDialogsAndMenus() {
+    document.addEventListener('click', function (event) {
+      const opener = event.target.closest('[data-open-product]');
+      if (opener) {
+        event.preventDefault();
+        openProductDialog(opener.dataset.openProduct);
+        return;
+      }
+      if (event.target.closest('[data-close-dialog]')) {
+        closeProductDialog();
       }
     });
 
-    document.title = ROUTE_META[name].title;
-    const descriptionMeta = $('meta[name="description"]');
-    if (descriptionMeta) {
-      descriptionMeta.setAttribute('content', ROUTE_META[name].description);
+    if (productDialog) {
+      productDialog.addEventListener('click', function (event) {
+        if (event.target === productDialog) {
+          closeProductDialog();
+        }
+      });
+      productDialog.addEventListener('close', syncBodyLock);
+      productDialog.addEventListener('cancel', function () {
+        window.setTimeout(syncBodyLock, 0);
+      });
+      setupDialogFocusTrap(productDialog);
     }
 
-    if (name === 'products') {
-      const requestedCategory = parsed.params.get('category');
-      state.filter = requestedCategory && FILTER_NAMES.indexOf(requestedCategory) !== -1 ? requestedCategory : 'all';
-      state.query = '';
-      productSearch.value = '';
-      applyFilters();
+    if (mobileMenu && menuToggle) {
+      menuToggle.addEventListener('click', function () {
+        if (typeof mobileMenu.showModal === 'function') {
+          mobileMenu.showModal();
+        } else {
+          mobileMenu.setAttribute('open', '');
+        }
+        menuToggle.setAttribute('aria-expanded', 'true');
+        syncBodyLock();
+        const closeButton = $('[data-close-menu]', mobileMenu);
+        if (closeButton) {
+          closeButton.focus();
+        }
+      });
+      mobileMenu.addEventListener('click', function (event) {
+        if (event.target === mobileMenu || event.target.closest('[data-close-menu]') || event.target.closest('a')) {
+          closeMobileMenu();
+        }
+      });
+      mobileMenu.addEventListener('close', function () {
+        menuToggle.setAttribute('aria-expanded', 'false');
+        syncBodyLock();
+      });
+      mobileMenu.addEventListener('cancel', function () {
+        window.setTimeout(function () {
+          menuToggle.setAttribute('aria-expanded', 'false');
+          syncBodyLock();
+        }, 0);
+      });
+      const desktopQuery = window.matchMedia('(min-width: 1081px)');
+      const handleDesktopChange = function (event) {
+        if (event.matches) {
+          closeMobileMenu();
+        }
+      };
+      if (typeof desktopQuery.addEventListener === 'function') {
+        desktopQuery.addEventListener('change', handleDesktopChange);
+      } else if (typeof desktopQuery.addListener === 'function') {
+        desktopQuery.addListener(handleDesktopChange);
+      }
+      setupDialogFocusTrap(mobileMenu);
     }
 
-    if (name === 'contact') {
-      const requestedProduct = parsed.params.get('product');
-      if (requestedProduct && PRODUCTS.some(function (product) { return product.id === requestedProduct; })) {
-        const productSelect = $('#rfqProduct');
-        if (productSelect.value !== requestedProduct) {
-          productSelect.value = requestedProduct;
-          resetRfqResult();
+    const skipLink = $('.skip-link');
+    if (skipLink && mainContent) {
+      skipLink.addEventListener('click', function (event) {
+        event.preventDefault();
+        mainContent.focus({ preventScroll: true });
+        mainContent.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+      });
+    }
+  }
+
+  /* ── RFQ form & local document generation ─────────────────────────── */
+  function initRfqForm() {
+    const rfqForm = $('#rfqForm');
+    if (!rfqForm) {
+      return;
+    }
+    const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    const rfqGuide = $('#rfqGuide');
+    const rfqResult = $('#rfqResult');
+    const rfqResultTitle = $('#rfqResultTitle');
+    const rfqOutput = $('#rfqOutput');
+    const copyRfq = $('#copyRfq');
+    const downloadRfq = $('#downloadRfq');
+    const copyStatus = $('#copyStatus');
+    const copyStatusDefaultColor = getComputedStyle(copyStatus).color;
+    const errorSummary = $('#formErrorSummary');
+    const errorSummaryList = $('#errorSummaryList');
+    const fieldName = $('#rfqName');
+    const fieldEmail = $('#rfqEmail');
+    const fieldCompany = $('#rfqCompany');
+    const fieldType = $('#rfqType');
+    const fieldProduct = $('#rfqProduct');
+    const fieldQuantity = $('#rfqQuantity');
+    const fieldMessage = $('#rfqMessage');
+    const fieldConsent = $('#rfqConsent');
+    const messageCount = $('#messageCount');
+
+    const validationConfigs = [
+      {
+        el: fieldName,
+        errorEl: $('#rfqName-error'),
+        label: 'Name',
+        validate: function (value) {
+          const trimmed = value.trim();
+          if (trimmed.length < 2) return 'Enter your name (at least 2 characters).';
+          if (trimmed.length > 40) return 'Please keep your name within 40 characters.';
+          return '';
+        }
+      },
+      {
+        el: fieldEmail,
+        errorEl: $('#rfqEmail-error'),
+        label: 'Email',
+        validate: function (value) {
+          const trimmed = value.trim();
+          if (!trimmed) return 'Enter your email address.';
+          if (!EMAIL_PATTERN.test(trimmed) || trimmed.length > 120) return 'Enter a valid email address, for example name@company.com.';
+          return '';
+        }
+      },
+      {
+        el: fieldType,
+        errorEl: $('#rfqType-error'),
+        label: 'Enquiry type',
+        validate: function (value) {
+          return value ? '' : 'Choose an enquiry type.';
+        }
+      },
+      {
+        el: fieldMessage,
+        errorEl: $('#rfqMessage-error'),
+        label: 'Requirements',
+        validate: function (value) {
+          const trimmed = value.trim();
+          if (trimmed.length < 10) return 'Describe your requirements in at least 10 characters.';
+          if (trimmed.length > 1000) return 'Please keep the requirements within 1,000 characters.';
+          return '';
+        }
+      },
+      {
+        el: fieldConsent,
+        errorEl: $('#rfqConsent-error'),
+        label: 'Local-generation confirmation',
+        validate: function (value, el) {
+          return el.checked ? '' : 'Please confirm that you understand the RFQ is generated locally and is not sent automatically.';
         }
       }
-    }
-
-    scrollToTop();
-    const activeHeading = $('.view:not([hidden]) h1');
-    if (!isInitial && activeHeading) {
-      activeHeading.setAttribute('tabindex', '-1');
-      activeHeading.focus({ preventScroll: true });
-    }
-    if (!isInitial) {
-      announceRoute(ROUTE_META[name].title);
-    }
-    state.isInitialRoute = false;
-  }
-
-  function handleHashChange() {
-    if (location.hash === '#main-content') {
-      return;
-    }
-    closeProductDialog();
-    closeMobileMenu();
-    hideErrorSummary();
-    renderRoute(false);
-  }
-
-  /* ── RFQ form: validation & local document generation ─────────────── */
-  const fieldName = $('#rfqName');
-  const fieldEmail = $('#rfqEmail');
-  const fieldCompany = $('#rfqCompany');
-  const fieldType = $('#rfqType');
-  const fieldProduct = $('#rfqProduct');
-  const fieldQuantity = $('#rfqQuantity');
-  const fieldMessage = $('#rfqMessage');
-  const fieldConsent = $('#rfqConsent');
-  const messageCount = $('#messageCount');
-
-  const validationConfigs = [
-    {
-      el: fieldName,
-      errorEl: $('#rfqName-error'),
-      label: 'Name',
-      validate: function (value) {
-        const trimmed = value.trim();
-        if (trimmed.length < 2) return 'Enter your name (at least 2 characters).';
-        if (trimmed.length > 40) return 'Please keep your name within 40 characters.';
-        return '';
-      }
-    },
-    {
-      el: fieldEmail,
-      errorEl: $('#rfqEmail-error'),
-      label: 'Email',
-      validate: function (value) {
-        const trimmed = value.trim();
-        if (!trimmed) return 'Enter your email address.';
-        if (!EMAIL_PATTERN.test(trimmed) || trimmed.length > 120) return 'Enter a valid email address, for example name@company.com.';
-        return '';
-      }
-    },
-    {
-      el: fieldType,
-      errorEl: $('#rfqType-error'),
-      label: 'Enquiry type',
-      validate: function (value) {
-        return value ? '' : 'Choose an enquiry type.';
-      }
-    },
-    {
-      el: fieldMessage,
-      errorEl: $('#rfqMessage-error'),
-      label: 'Requirements',
-      validate: function (value) {
-        const trimmed = value.trim();
-        if (trimmed.length < 10) return 'Describe your requirements in at least 10 characters.';
-        if (trimmed.length > 1000) return 'Please keep the requirements within 1,000 characters.';
-        return '';
-      }
-    },
-    {
-      el: fieldConsent,
-      errorEl: $('#rfqConsent-error'),
-      label: 'Local-generation confirmation',
-      validate: function (value, el) {
-        return el.checked ? '' : 'Please confirm that you understand the RFQ is generated locally and is not sent automatically.';
-      }
-    }
-  ];
-
-  function getFieldValue(config) {
-    return config.el.type === 'checkbox' ? (config.el.checked ? 'true' : '') : config.el.value;
-  }
-
-  function validateConfig(config) {
-    return config.validate(getFieldValue(config), config.el);
-  }
-
-  function setFieldError(config, message) {
-    config.errorEl.textContent = message;
-    config.errorEl.hidden = !message;
-    config.el.setAttribute('aria-invalid', message ? 'true' : 'false');
-  }
-
-  function updateMessageCount() {
-    messageCount.textContent = fieldMessage.value.length + ' / 1000';
-  }
-
-  function showErrorSummary(errors) {
-    errorSummaryList.innerHTML = errors.map(function (entry) {
-      return '<li><a href="#' + entry.config.el.id + '">' + escapeHTML(entry.config.label + ': ' + entry.message) + '</a></li>';
-    }).join('');
-    errorSummary.hidden = false;
-    errorSummary.focus({ preventScroll: true });
-    errorSummary.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'nearest' });
-  }
-
-  function formatLocalDate(date) {
-    const pad = function (number) { return String(number).padStart(2, '0'); };
-    return date.getFullYear() + '-' + pad(date.getMonth() + 1) + '-' + pad(date.getDate()) +
-      ' ' + pad(date.getHours()) + ':' + pad(date.getMinutes());
-  }
-
-  function buildRfqReference(date) {
-    const pad = function (number) { return String(number).padStart(2, '0'); };
-    return 'RFQ-' + date.getFullYear() + pad(date.getMonth() + 1) + pad(date.getDate()) +
-      '-' + pad(date.getHours()) + pad(date.getMinutes()) + pad(date.getSeconds());
-  }
-
-  function buildRfqDocument(data) {
-    const now = new Date();
-    const reference = buildRfqReference(now);
-    const selectedProduct = PRODUCTS.find(function (product) { return product.id === data.productId; });
-    const productLines = selectedProduct
-      ? [selectedProduct.name, 'Product reference: ' + selectedProduct.modelCode]
-      : ['Not sure yet — help me choose'];
-    const lines = [
-      'HUAXING PCBA · PRODUCT RFQ',
-      '',
-      'RFQ reference: ' + reference,
-      'Generated: ' + formatLocalDate(now),
-      '',
-      '[PRODUCT OF INTEREST]',
-      productLines[0],
-      productLines[1] || '',
-      '',
-      '[ENQUIRY TYPE] ' + data.type,
-      '[ESTIMATED QUANTITY] ' + (data.quantity || 'Not decided yet'),
-      '',
-      '[CONTACT]',
-      'Name: ' + data.name,
-      'Email: ' + data.email,
-      'Company / team: ' + (data.company || 'Not provided'),
-      '',
-      '[REQUIREMENTS]',
-      data.message,
-      '',
-      '----------------------------------------',
-      'This RFQ was generated locally in your browser and has not been uploaded or sent automatically.',
-      'Send it to your existing HUAXING business contact.'
     ];
-    while (lines.length && lines[lines.length - 1] === '' && lines[lines.length - 2] === '') {
-      lines.pop();
+
+    function getFieldValue(config) {
+      return config.el.type === 'checkbox' ? (config.el.checked ? 'true' : '') : config.el.value;
     }
-    return {
-      reference: reference,
-      text: lines.join('\n'),
-      filename: 'HUAXING-' + reference + '-' + (selectedProduct ? selectedProduct.id : 'general') + '.txt'
-    };
-  }
-
-  function collectFormData() {
-    return {
-      name: fieldName.value.trim(),
-      email: fieldEmail.value.trim(),
-      company: fieldCompany.value.trim(),
-      type: fieldType.value,
-      productId: fieldProduct.value,
-      quantity: fieldQuantity.value,
-      message: fieldMessage.value.trim()
-    };
-  }
-
-  async function copyText(text) {
-    if (navigator.clipboard && window.isSecureContext) {
+    function validateConfig(config) {
+      return config.validate(getFieldValue(config), config.el);
+    }
+    function setFieldError(config, message) {
+      config.errorEl.textContent = message;
+      config.errorEl.hidden = !message;
+      config.el.setAttribute('aria-invalid', message ? 'true' : 'false');
+    }
+    function updateMessageCount() {
+      messageCount.textContent = fieldMessage.value.length + ' / 1000';
+    }
+    function showErrorSummary(errors) {
+      errorSummaryList.innerHTML = errors.map(function (entry) {
+        return '<li><a href="#' + entry.config.el.id + '">' + escapeHTML(entry.config.label + ': ' + entry.message) + '</a></li>';
+      }).join('');
+      errorSummary.hidden = false;
+      errorSummary.focus({ preventScroll: true });
+      errorSummary.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'nearest' });
+    }
+    function hideErrorSummary() {
+      errorSummary.hidden = true;
+      errorSummaryList.innerHTML = '';
+    }
+    function pad(number) {
+      return String(number).padStart(2, '0');
+    }
+    function formatLocalDate(date) {
+      return date.getFullYear() + '-' + pad(date.getMonth() + 1) + '-' + pad(date.getDate()) +
+        ' ' + pad(date.getHours()) + ':' + pad(date.getMinutes());
+    }
+    function buildRfqReference(date) {
+      return 'RV-' + date.getFullYear() + pad(date.getMonth() + 1) + pad(date.getDate()) +
+        '-' + pad(date.getHours()) + pad(date.getMinutes()) + pad(date.getSeconds());
+    }
+    function buildRfqDocument(data) {
+      const now = new Date();
+      const reference = buildRfqReference(now);
+      const selectedProduct = PRODUCTS.find(function (product) { return product.id === data.productId; });
+      const productLines = selectedProduct
+        ? [selectedProduct.name, 'Product reference: ' + selectedProduct.modelCode]
+        : ['Not sure yet — help me choose'];
+      const lines = [
+        'RIVET · PRODUCT RFQ',
+        '',
+        'RFQ reference: ' + reference,
+        'Generated: ' + formatLocalDate(now),
+        '',
+        '[PRODUCT OF INTEREST]',
+        productLines[0],
+        productLines[1] || '',
+        '',
+        '[ENQUIRY TYPE] ' + data.type,
+        '[ESTIMATED QUANTITY] ' + (data.quantity || 'Not decided yet'),
+        '',
+        '[CONTACT]',
+        'Name: ' + data.name,
+        'Email: ' + data.email,
+        'Company / team: ' + (data.company || 'Not provided'),
+        '',
+        '[REQUIREMENTS]',
+        data.message,
+        '',
+        '----------------------------------------',
+        'This RFQ was generated locally in your browser and has not been uploaded or sent automatically.',
+        'Send it to your RIVET contact through your usual channel.'
+      ];
+      return {
+        reference: reference,
+        text: lines.join('\n'),
+        filename: 'RIVET-RFQ-' + reference.replace(/^RV-/, '') + '-' + (selectedProduct ? selectedProduct.id : 'general') + '.txt'
+      };
+    }
+    function collectFormData() {
+      return {
+        name: fieldName.value.trim(),
+        email: fieldEmail.value.trim(),
+        company: fieldCompany.value.trim(),
+        type: fieldType.value,
+        productId: fieldProduct.value,
+        quantity: fieldQuantity.value,
+        message: fieldMessage.value.trim()
+      };
+    }
+    async function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (error) {
+          // Fall through to the selection fallback for local files or denied clipboard access.
+        }
+      }
+      const helper = document.createElement('textarea');
+      helper.value = text;
+      helper.setAttribute('readonly', '');
+      helper.style.position = 'fixed';
+      helper.style.top = '-1000px';
+      helper.style.left = '-1000px';
+      helper.style.opacity = '0';
+      document.body.appendChild(helper);
+      helper.focus();
+      helper.select();
+      helper.setSelectionRange(0, text.length);
+      let copied = false;
       try {
-        await navigator.clipboard.writeText(text);
-        return true;
+        copied = document.execCommand('copy');
       } catch (error) {
-        // Fall through to the selection-based fallback for file:// or denied clipboard access.
+        copied = false;
+      }
+      helper.remove();
+      return copied;
+    }
+    function showRfqResult() {
+      rfqOutput.textContent = state.rfq.text;
+      rfqGuide.hidden = true;
+      rfqResult.hidden = false;
+      copyStatus.textContent = '';
+      copyStatus.style.color = copyStatusDefaultColor;
+      rfqResultTitle.focus({ preventScroll: true });
+      rfqResult.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'nearest' });
+    }
+    function resetRfqResult() {
+      if (rfqResult.hidden === false) {
+        rfqResult.hidden = true;
+        rfqGuide.hidden = false;
+        copyStatus.textContent = '';
+        copyStatus.style.color = copyStatusDefaultColor;
+        state.rfq = null;
       }
     }
-    const helper = document.createElement('textarea');
-    helper.value = text;
-    helper.setAttribute('readonly', '');
-    helper.style.position = 'fixed';
-    helper.style.top = '-1000px';
-    helper.style.left = '-1000px';
-    helper.style.opacity = '0';
-    document.body.appendChild(helper);
-    helper.focus();
-    helper.select();
-    helper.setSelectionRange(0, text.length);
-    let copied = false;
-    try {
-      copied = document.execCommand('copy');
-    } catch (error) {
-      copied = false;
-    }
-    helper.remove();
-    return copied;
-  }
-
-  function showToast(message) {
-    toast.textContent = message;
-    toast.classList.add('is-visible');
-    window.clearTimeout(toastTimer);
-    toastTimer = window.setTimeout(function () {
-      toast.classList.remove('is-visible');
-    }, 2600);
-  }
-
-  function setupDialogFocusTrap(dialog) {
-    dialog.addEventListener('keydown', function (event) {
-      if (event.key !== 'Tab' || !dialog.hasAttribute('open')) {
-        return;
-      }
-      const focusable = $$('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])', dialog)
-        .filter(function (element) {
-          return !element.hasAttribute('hidden') && element.getClientRects().length > 0;
-        });
-      if (!focusable.length) {
-        event.preventDefault();
-        return;
-      }
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      const active = document.activeElement;
-      if (active === dialog || !dialog.contains(active)) {
-        event.preventDefault();
-        (event.shiftKey ? last : first).focus();
-      } else if (event.shiftKey && active === first) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && active === last) {
-        event.preventDefault();
-        first.focus();
-      }
-    });
-  }
-
-  function showRfqResult() {
-    rfqOutput.textContent = state.rfq.text;
-    rfqGuide.hidden = true;
-    rfqResult.hidden = false;
-    copyStatus.textContent = '';
-    copyStatus.style.color = copyStatusDefaultColor;
-    rfqResultTitle.focus({ preventScroll: true });
-    rfqResult.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'nearest' });
-  }
-
-  /* ── Event wiring ─────────────────────────────────────────────────── */
-  document.addEventListener('click', function (event) {
-    const opener = event.target.closest('[data-open-product]');
-    if (opener) {
-      event.preventDefault();
-      openProductDialog(opener.dataset.openProduct);
-      return;
-    }
-    const closer = event.target.closest('[data-close-dialog]');
-    if (closer) {
-      closeProductDialog();
-    }
-  });
-
-  productDialog.addEventListener('click', function (event) {
-    if (event.target === productDialog) {
-      closeProductDialog();
-      return;
-    }
-    if (event.target.closest('a[href^="#/contact"]')) {
-      closeProductDialog();
-    }
-  });
-
-  productDialog.addEventListener('close', syncBodyLock);
-  productDialog.addEventListener('cancel', function () {
-    window.setTimeout(syncBodyLock, 0);
-  });
-
-  menuToggle.addEventListener('click', function () {
-    if (typeof mobileMenu.showModal === 'function') {
-      mobileMenu.showModal();
-    } else {
-      mobileMenu.setAttribute('open', '');
-    }
-    menuToggle.setAttribute('aria-expanded', 'true');
-    syncBodyLock();
-    const closeButton = $('[data-close-menu]', mobileMenu);
-    if (closeButton) {
-      closeButton.focus();
-    }
-  });
-
-  mobileMenu.addEventListener('click', function (event) {
-    if (event.target === mobileMenu || event.target.closest('[data-close-menu]') || event.target.closest('a')) {
-      closeMobileMenu();
-    }
-  });
-
-  mobileMenu.addEventListener('close', function () {
-    menuToggle.setAttribute('aria-expanded', 'false');
-    syncBodyLock();
-  });
-  mobileMenu.addEventListener('cancel', function () {
-    window.setTimeout(function () { menuToggle.setAttribute('aria-expanded', 'false'); syncBodyLock(); }, 0);
-  });
-
-  const desktopQuery = window.matchMedia('(min-width: 1081px)');
-  const handleDesktopChange = function (event) {
-    if (event.matches) {
-      closeMobileMenu();
-    }
-  };
-  if (typeof desktopQuery.addEventListener === 'function') {
-    desktopQuery.addEventListener('change', handleDesktopChange);
-  } else if (typeof desktopQuery.addListener === 'function') {
-    desktopQuery.addListener(handleDesktopChange);
-  }
-
-  filterTabs.addEventListener('click', function (event) {
-    const button = event.target.closest('[data-filter]');
-    if (button) {
-      setFilter(button.dataset.filter, true);
-    }
-  });
-
-  productSearch.addEventListener('input', function () {
-    state.query = productSearch.value;
-    applyFilters();
-  });
-
-  clearFilters.addEventListener('click', clearAllFilters);
-
-  const skipLink = $('.skip-link');
-  skipLink.addEventListener('click', function (event) {
-    event.preventDefault();
-    mainContent.focus({ preventScroll: true });
-    mainContent.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
-  });
-
-  rfqForm.addEventListener('submit', function (event) {
-    event.preventDefault();
-    const errors = [];
-    validationConfigs.forEach(function (config) {
-      const message = validateConfig(config);
-      setFieldError(config, message);
-      if (message) {
-        errors.push({ config: config, message: message });
-      }
-    });
-
-    if (errors.length) {
-      showErrorSummary(errors);
-      return;
-    }
-
-    hideErrorSummary();
-    state.rfq = buildRfqDocument(collectFormData());
-    copyStatus.textContent = '';
-    copyStatus.style.color = copyStatusDefaultColor;
-    showRfqResult();
-  });
-
-  validationConfigs.forEach(function (config) {
-    config.el.addEventListener('blur', function () {
-      if (config.el.type !== 'checkbox') {
-        setFieldError(config, validateConfig(config));
-      }
-    });
-    config.el.addEventListener('input', function () {
-      if (config.el.getAttribute('aria-invalid') === 'true') {
-        setFieldError(config, validateConfig(config));
-      }
-    });
-    config.el.addEventListener('change', function () {
-      if (config.el.type === 'checkbox' || config.el.getAttribute('aria-invalid') === 'true') {
-        setFieldError(config, validateConfig(config));
-      }
-    });
-  });
-
-  fieldMessage.addEventListener('input', updateMessageCount);
-
-  errorSummaryList.addEventListener('click', function (event) {
-    const link = event.target.closest('a[href^="#"]');
-    if (!link) {
-      return;
-    }
-    const target = document.getElementById(link.getAttribute('href').slice(1));
-    if (target) {
-      event.preventDefault();
-      target.focus({ preventScroll: false });
-    }
-  });
-
-  copyRfq.addEventListener('click', async function () {
-    if (!state.rfq) {
-      return;
-    }
-    const copied = await copyText(state.rfq.text);
-    copyStatus.textContent = copied
-      ? 'Copied to clipboard. Paste it into your message to your contact.'
-      : 'Copy failed. Select the RFQ text above and copy it manually.';
-    copyStatus.style.color = copied ? 'var(--success)' : 'var(--danger)';
-    showToast(copied ? 'RFQ copied' : 'Copy failed — please copy manually');
-  });
-
-  downloadRfq.addEventListener('click', function () {
-    if (!state.rfq) {
-      return;
-    }
-    const blob = new Blob(['\ufeff' + state.rfq.text], { type: 'text/plain;charset=utf-8' });
-    const objectUrl = URL.createObjectURL(blob);
-    const anchor = document.createElement('a');
-    anchor.href = objectUrl;
-    anchor.download = state.rfq.filename;
-    anchor.style.display = 'none';
-    document.body.appendChild(anchor);
-    anchor.click();
-    anchor.remove();
-    window.setTimeout(function () { URL.revokeObjectURL(objectUrl); }, 1200);
-    copyStatus.textContent = 'RFQ downloaded as a .txt file. Send it to your existing contact.';
-    copyStatus.style.color = 'var(--success)';
-    showToast('RFQ downloaded');
-  });
-
-  window.addEventListener('hashchange', handleHashChange);
-  setupDialogFocusTrap(productDialog);
-  setupDialogFocusTrap(mobileMenu);
-
-  /* ── Initial render ───────────────────────────────────────────────── */
-  function init() {
-    // Keep the visible filter counts tied to the single data source.
-    $$('.filter-tab', filterTabs).forEach(function (button) {
-      const filter = button.dataset.filter;
-      const count = filter === 'all' ? PRODUCTS.length : PRODUCTS.filter(function (p) { return p.category === filter; }).length;
-      const countEl = $('.filter-count', button);
-      if (countEl) {
-        countEl.textContent = filter === 'all' ? String(count) : String(count).padStart(2, '0');
-      }
-    });
 
     fieldProduct.innerHTML = '<option value="">Not sure yet — help me choose</option>' + PRODUCTS.map(function (product) {
       return '<option value="' + product.id + '">' + escapeHTML(product.name) + ' (' + escapeHTML(product.code) + ')</option>';
     }).join('');
+    const requestedProduct = new URLSearchParams(location.search).get('product');
+    if (requestedProduct && PRODUCTS.some(function (product) { return product.id === requestedProduct; })) {
+      fieldProduct.value = requestedProduct;
+    }
 
-    renderFeatured();
-    applyFilters();
+    rfqForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+      const errors = [];
+      validationConfigs.forEach(function (config) {
+        const message = validateConfig(config);
+        setFieldError(config, message);
+        if (message) {
+          errors.push({ config: config, message: message });
+        }
+      });
+      if (errors.length) {
+        showErrorSummary(errors);
+        return;
+      }
+      hideErrorSummary();
+      state.rfq = buildRfqDocument(collectFormData());
+      copyStatus.textContent = '';
+      copyStatus.style.color = copyStatusDefaultColor;
+      showRfqResult();
+    });
+
+    validationConfigs.forEach(function (config) {
+      config.el.addEventListener('blur', function () {
+        if (config.el.type !== 'checkbox') {
+          setFieldError(config, validateConfig(config));
+        }
+      });
+      config.el.addEventListener('input', function () {
+        if (config.el.getAttribute('aria-invalid') === 'true') {
+          setFieldError(config, validateConfig(config));
+        }
+      });
+      config.el.addEventListener('change', function () {
+        if (config.el.type === 'checkbox' || config.el.getAttribute('aria-invalid') === 'true') {
+          setFieldError(config, validateConfig(config));
+        }
+      });
+    });
+    fieldMessage.addEventListener('input', updateMessageCount);
+    errorSummaryList.addEventListener('click', function (event) {
+      const link = event.target.closest('a[href^="#"]');
+      if (!link) {
+        return;
+      }
+      const target = document.getElementById(link.getAttribute('href').slice(1));
+      if (target) {
+        event.preventDefault();
+        target.focus({ preventScroll: false });
+      }
+    });
+    copyRfq.addEventListener('click', async function () {
+      if (!state.rfq) {
+        return;
+      }
+      const copied = await copyText(state.rfq.text);
+      copyStatus.textContent = copied
+        ? 'Copied to clipboard. Paste it into your message to your RIVET contact.'
+        : 'Copy failed. Select the RFQ text above and copy it manually.';
+      copyStatus.style.color = copied ? 'var(--success)' : 'var(--danger)';
+      showToast(copied ? 'RFQ copied' : 'Copy failed — please copy manually');
+    });
+    downloadRfq.addEventListener('click', function () {
+      if (!state.rfq) {
+        return;
+      }
+      const blob = new Blob(['\ufeff' + state.rfq.text], { type: 'text/plain;charset=utf-8' });
+      const objectUrl = URL.createObjectURL(blob);
+      const anchor = document.createElement('a');
+      anchor.href = objectUrl;
+      anchor.download = state.rfq.filename;
+      anchor.style.display = 'none';
+      document.body.appendChild(anchor);
+      anchor.click();
+      anchor.remove();
+      window.setTimeout(function () { URL.revokeObjectURL(objectUrl); }, 1200);
+      copyStatus.textContent = 'RFQ downloaded as a .txt file. Send it to your RIVET contact.';
+      copyStatus.style.color = 'var(--success)';
+      showToast('RFQ downloaded');
+    });
+    // Expose reset for the rare case where the URL product changes without a reload.
+    rfqForm._resetRfq = resetRfqResult;
     updateMessageCount();
-    renderRoute(true);
+  }
+
+  /* ── Init ─────────────────────────────────────────────────────────── */
+  function init() {
+    initAmbientEffects();
+    initDialogsAndMenus();
+    renderFeatured();
+    initProductFilters();
+    initRfqForm();
   }
 
   if (document.readyState === 'loading') {
