@@ -434,6 +434,7 @@
   const menuToggle = $('#menuToggle');
   const featuredGrid = $('#featuredGrid');
   const productGrid = $('#productGrid');
+  const seriesGrid = $('#seriesGrid');
   const filterTabs = $('#filterTabs');
   const productSearch = $('#productSearch');
   const resultCount = $('#resultCount');
@@ -558,6 +559,8 @@
         py = ny * 100;
         zone.style.setProperty('--mx', px.toFixed(1) + '%');
         zone.style.setProperty('--my', py.toFixed(1) + '%');
+        zone.style.setProperty('--shift-x', ((nx - 0.5) * 10).toFixed(1) + 'px');
+        zone.style.setProperty('--shift-y', ((ny - 0.5) * 8).toFixed(1) + 'px');
         if (tilt) {
           tilt.style.setProperty('--rx', ((0.5 - ny) * 4).toFixed(2) + 'deg');
           tilt.style.setProperty('--ry', ((nx - 0.5) * 5).toFixed(2) + 'deg');
@@ -568,6 +571,8 @@
       zone.addEventListener('pointerleave', function () {
         zone.style.setProperty('--mx', '50%');
         zone.style.setProperty('--my', '50%');
+        zone.style.setProperty('--shift-x', '0px');
+        zone.style.setProperty('--shift-y', '0px');
         if (tilt) {
           tilt.style.setProperty('--rx', '0deg');
           tilt.style.setProperty('--ry', '0deg');
@@ -667,6 +672,18 @@
       return product.featured;
     }).map(productCardHTML).join('\n');
     animateCards(featuredGrid);
+  }
+
+  function renderSeriesGrid() {
+    if (!seriesGrid) {
+      return;
+    }
+    const category = seriesGrid.dataset.category;
+    const members = PRODUCTS.filter(function (product) {
+      return product.category === category;
+    });
+    seriesGrid.innerHTML = members.map(productCardHTML).join('\n');
+    animateCards(seriesGrid);
   }
 
   function syncFilterButtons() {
@@ -1223,6 +1240,7 @@
     initAmbientEffects();
     initDialogsAndMenus();
     renderFeatured();
+    renderSeriesGrid();
     initProductFilters();
     initRfqForm();
   }

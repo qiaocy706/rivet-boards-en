@@ -1,10 +1,10 @@
 # RIVET Design System — MASTER
 
-**Scope:** English product showcase for industrial control boards and embedded modules.  
-**Version:** 2.0 · Neon Grove · RIVET concept identity  
+**Version:** 3.0 · Black Ember · RIVET concept identity  
+**Scope:** English multi-page hardware product showcase (8 independent pages)  
 **Live reference:** https://qiaocy706.github.io/rivet-boards-en/
 
-> RIVET replaces the previous technical-archive presentation. Do not reintroduce the old supplier name, orange cube logo, white-only background or SPA hash navigation.
+> This edition replaces the green Neon Grove theme. Use the orange/amber brand assets and the new v3 cover components. Keep the eight-page architecture; do not bring back the single-page hash router.
 
 ---
 
@@ -13,224 +13,198 @@
 **Name:** RIVET  
 **Descriptor:** Control / Embedded  
 **Tagline:** Boards that click.  
-**Positioning:** A friendly front door to serious hardware. RIVET makes industrial boards and embedded modules feel approachable to makers, product teams and curious buyers, while keeping specifications honest and easy to scan.
+**Personality:** Confident and clear on the surface, precise underneath; a little playful, never gimmicky. Bold poster composition, honest product photography, plain-English specs.
 
 ### Voice
-
-- Short sentences, active verbs, plain English.
-- Quiet confidence: *“Built for control. Made to connect.”* Not corporate jargon or hard-sell superlatives.
-- Helpful and a little playful in microcopy: *“Where to?”*, *“No jargon. Promise.”*, *“Start with a hello.”*
-- Never invent unpublished performance figures. If the supplied material does not state it, label it as something to confirm in the official datasheet.
-
-**Do:** Explain the job to be done, then point to the board.  
-**Don’t:** Call it a “one-stop comprehensive solution provider”, use unexplained acronyms as headlines, or hide the concept-badge caveat.
+- Short sentences and active verbs: *“Built for control. Made to connect.”*
+- Practical, inviting prompts: *“Where to?”*, *“Make it move.”*, *“Give it a voice.”*, *“No jargon. Promise.”*
+- Helpful signposts: breadcrumb → family → five boards → spec sheet → RFQ.
+- Never invent figures. If the supplied material does not state a value, say it should be confirmed in the official datasheet.
+- RIVET is a concept brand. Keep the footer concept disclaimer and platform-data caveat.
 
 ---
 
-## 2. Logo and brandmark
+## 2. Logo & asset files
 
-### Construction
-
-- Artboard: `64 × 64` SVG viewBox.
-- Container: 58 px rounded square, radius 19 px, inset 3 px.
-- Fill: lime → mint diagonal gradient `#E9FF83 → #C9FF60 → #4CE6B1`.
-- Glyph: custom rounded ink `R` drawn as separate vector shapes (stem, bowl, descending leg) in `#06150F`; a 3 px ink rivet dot in the upper-right corner gives the mark its “rivet” signature.
-- Wordmark: **RIVET**, Bricolage Grotesque 800, tight tracking (−0.03 em), in warm off-white `#F3F7EC` on dark surfaces.
-
-### Assets
-
-| Asset | Use |
-| --- | --- |
-| `assets/img/rivet-mark.svg` | Primary icon + favicon; vector master |
-| `assets/img/rivet-touch-icon.png` | 180 × 180 app icon with transparent corners |
-| `assets/img/rivet-og.png` | 1200 × 630 social share card (OG/Twitter) |
-
-### Usage rules
-
-- Keep at least the **height of the R counter** clear around the mark; never crowd it into a text block.
-- Minimum icon size: **24 px** for print/digital clarity; header uses 42 px, footer uses 45–46 px.
-- Use the mark on the dark header/footer, or the reversed lockup on light; the gradient mark is self-contained so it works on both.
-- Do not recolour the R, rotate the badge, stretch it, add a drop shadow thicker than the soft lime glow used on web, or place it on a busy photograph.
-- The header lockup is mark + wordmark + optional mono descriptor separated by a 1 px rule. The descriptor hides below 1240 px to protect navigation; the wordmark never hides.
-- Wordmark lockup is not to be edited into “Rivet Labs”, “Rivet PCBA” or any other sub-brand.
+- **Mark:** custom rounded ink **R** with an extended leg and a rivet dot inside a rounded tile. Artboard `64 × 64`, tile inset `3 px`, radius `19 px`, R ink `#1A0E06`.
+- **Tile gradient:** `#FFD48D → #FF8A3D → #FF5A1F` (top-left light to bottom-right hot signal orange).
+- **Wordmark:** RIVET set in Bricolage Grotesque 800, tracking −0.03 em, cream on dark.
+- Header: 42 px mark + wordmark + mono descriptor (“CONTROL / EMBEDDED”), descriptor hides at ≤1240 px.
+- Minimum icon size 24 px. Keep clear space equal to the height of the R counter. Do not recolour back to lime/mint, rotate the badge, add extra words, or swap for the old orange cube.
+- Assets:
+  - `assets/img/rivet-mark.svg` — vector master and favicon
+  - `assets/img/rivet-touch-icon.png` — 180 × 180 orange app icon
+  - `assets/img/rivet-og.png` — 1200 × 630 social card
 
 ---
 
-## 3. Colour system — Neon Grove
+## 3. Colour — Black Ember
 
 ### Core tokens
-
-| Token | Hex | Role |
+| Token | Value | Role |
 | --- | --- | --- |
-| `--bg` | `#04110C` | Deep ink-green page canvas |
-| `--bg-2` | `#06170F` | Secondary dark surface |
-| `--bg-3` | `#0A2016` | Raised dark panel |
-| `--panel` | `#0B2419` | Glass/panel base |
-| `--lime` | `#D6FF5C` | Primary accent, CTA fill, highlight |
-| `--lime-bright` | `#E7FF87` | Gradient start, hover lift |
-| `--mint` | `#78EBC0` | Secondary accent, gradient end, focus ring |
-| `--cream` | `#F4F6E9` | Warm light section / form surface |
-| `--cream-2` | `#EAF0E1` | Light section lower stop |
-| `--cream-3` | `#FBFCF5` | Product cards, light panels |
-| `--ink` | `#071D14` | Headline/body on light; dark button fill |
-| `--text` | `#213B2F` | Body copy on cream |
-| `--muted` | `#566F62` | Secondary copy on cream |
-| `--on-dark` | `#F3F7EC` | Primary text on dark |
-| `--on-dark-muted` | `#A8C1B3` | Secondary text on dark |
-| `--danger` | `#B43C2F` | Validation errors |
-| `--success` | `#146B4F` | Copy/download success (on light) |
+| `--bg` | `#0B0807` | Near-black warm page base |
+| `--bg-2` | `#120E0A` | Secondary dark surface |
+| `--bg-3` | `#1B140E` | Raised dark panel |
+| `--panel` / `--panel-2` | `#21170F` / `#2C1E13` | Dark coffee-brown panels |
+| `--accent` | `#FF6B1A` | Signal orange: primary brand, buttons, selected pills |
+| `--accent-bright` | `#FF8A3D` | Highlight gradient stop |
+| `--accent-soft` | `#FFC38B` | Soft orange chips / focus accents |
+| `--amber` | `#FFB45C` | Secondary warm gold |
+| `--amber-soft` | `#FFE0C0` | Pale warm tint |
+| `--cream` | `#F8F1E8` | Toasted ivory reading surface |
+| `--cream-2` | `#EFE5D8` | Ivory gradient lower stop |
+| `--cream-3` | `#FFFAF4` | Light product cards |
+| `--ink` | `#1A1009` | Warm near-black text / dark button fill |
+| `--text` | `#2B2520` | Body copy on ivory |
+| `--muted` | `#786C61` | Secondary copy on ivory |
+| `--on-dark` | `#FBF5ED` | Primary text on dark |
+| `--on-dark-muted` | `#CFC0AF` | Secondary text on dark |
+| `--success` | `#96501A` | Copy/download confirmation on ivory |
+| `--danger` | `#B43C2F` | Validation red, used sparingly |
 
-### Colour rhythm per page
+### Family accents (all within the orange family)
+| Body class | `--family-accent` | Meaning |
+| --- | --- | --- |
+| `.page-control` | `#FF6B1A` | Industrial Control — signal orange |
+| `.page-drivers` | `#FF5226` | Drivers & Expansion — hot red-orange |
+| `.page-embedded` | `#FF9A2E` | Embedded & Connectivity — amber orange |
+| `.page-quality` | `#FFA33E` | Quality / manufacturing warmth |
 
-1. **Ink hero** — dark gradient, lime/mint radial orbs, faint 64 px grid.
-2. **Bright ribbon** — lime-to-mint stats/guide/CTA blocks for high-energy moments.
-3. **Cream reading field** — warm off-white cards for catalogue and long-form copy.
-4. **Dark support section** — glass cards, mint/lime numbers, quiet depth.
-5. **Ink footer** — low-opacity oversized RIVET wordmark and tiny disclaimer.
+### Colour rhythm
+1. Warm near-black hero with amber/orange radial glows and subtle 64–72 px grid.
+2. Large orange gradient runway/collage only where a page needs a hit of energy.
+3. Toasted ivory/cream runs for catalogue reading and guides.
+4. Dark glass or coffee-brown cards for supporting content.
+5. Orange-gradient CTA panels on dark; warm footer with faded giant RIVET wordmark.
 
-This sequence is the antidote to a “manual”: every page alternates dark, cream and bright surfaces, and even long pages have at least three backgrounds.
-
-### Contrast guardrails
-
-- Do not put small cream text on a lime block; use ink `#071D14` for text on lime/mint.
-- Body text on cream is `#213B2F`; metadata is `#566F62` or darker. Product model labels use `#526B5E`; factory captions use `#3F6B56` to pass AA at their tiny size.
-- White-on-dark large text may use `#BED3C5` only at ≥16 px. Tiny metadata on dark should stay at `#9DB7A8` or brighter.
-- Decorative borders are low contrast, but focus rings are always high-visibility: mint `#78EBC0` on dark, deep green `#12684A` on cream.
-- Never use colour alone for state; filter tabs use `aria-pressed`, validation uses text + border + summary links.
+Avoid green in all new components. Text on orange must be warm ink `#1A1009`, never cream. Body copy on cream is `#2B2520`; secondary copy is `#786C61` or darker for small type. Focus rings use high-visibility orange/ivory: `--accent-bright` outline on dark contexts and deep burnt orange `#A94112` on cream. Keep state signals textual as well as coloured.
 
 ---
 
 ## 4. Typography
 
-### Families
-
-| Token | Family | Use |
-| --- | --- | --- |
-| `--font-display` | Bricolage Grotesque Variable (200–800, OFL) | H1/H2, product titles, big stat numbers, logo wordmark |
-| `--font-body` | Plus Jakarta Sans Variable (200–800, OFL) | Paragraphs, labels, navigation, buttons |
-| `--font-mono` | Consolas / SFMono / Cascadia Mono | Eyebrows, product codes, coordinate-style metadata, micro-labels |
-
-Fonts are self-hosted in `assets/fonts/`; do not switch to remote CDN Google Fonts if offline use matters.
-
-### Scale and behaviour
-
-- Hero H1: `clamp(2.8rem, 4.85vw, 4.4rem)`, weight 800, line-height 0.95, tracking −0.04 em. At ≤940 px it stacks above the product card; at ≤560 px it drops to `clamp(2.05rem, 9.1vw, 3.2rem)`.
-- Inner-page H1: `clamp(3.05rem, 5.7vw, 5.9rem)`, same weight/leading; mobile override `clamp(2.25rem, 10.1vw, 3.65rem)`.
-- Section H2: `clamp(2.15rem, 3.65vw, 3.55rem)`, 700, line-height 1, tracking −0.032 em.
-- Card title: `clamp(1.25rem, 1.6vw, 1.42rem)`, 700, line-height 1.17.
-- Body: 16 px root, 1.7 line-height default; long copy 0.84–0.95 rem with 1.72–1.86 leading depending on context.
-- Eyebrow: mono 0.7 rem, 700, uppercase, 0.11 em tracking, preceded by a 21 px rule (omitted where an icon or pip is more suitable).
-
-### Rules
-
-- Use `text-wrap: balance` on headings and CTA lines to avoid orphan words.
-- Never use more than two families in a single component. Mono is reserved for labels/codes.
-- Keep headings short enough to fit on 320 px without overflow; test `index`, `products`, `about`, `contact` H1 at 320 px.
+- **Display:** Bricolage Grotesque Variable, weights 700–800.
+- **Body / UI:** Plus Jakarta Sans Variable, 400–700.
+- **Mono labels:** Consolas / SFMono / Cascadia Mono fallback.
+- **Editorial accent:** Georgia italic (system serif) only for the home line “Made to” and the statement panel phrase “good explanation.” Do not make it a third body face.
+- **Home poster H1:** `clamp(4rem, 8.35vw, 8.2rem)`, weight 800, line-height 0.86, tracking −0.061 em; two lines stagger left/right (second line right-aligned). Phone override `clamp(2.4rem, 10.5vw, 3.9rem)`; ≤390 px adjust to fit.
+- **Inner H1:** `clamp(3.05rem, 5.7vw, 5.9rem)`, weight 800, line-height 0.92, tracking −0.042 em. Quality H1 may run to three lines at desktop; keep copy as authored.
+- **Section H2:** `clamp(2.15rem, 3.65vw, 3.55rem)`, weight 700, line-height 1, tracking −0.032 em.
+- **Eyebrow:** mono 0.7 rem, 700, uppercase, letter-spacing 0.11 em, with a short rule (orange on dark, burnt orange on cream).
+- **Product title:** Bricolage 700, clamp(1.25–1.42 rem), line-height 1.17.
+- Use `text-wrap: balance` on headings and avoid orphan/widow lines within the limits tested at 320–1440 px.
 
 ---
 
-## 5. Layout and surface grammar
+## 5. Eight-page architecture
 
-### Grid & spacing
+| File | Body class | Role | Primary cover assets | Signature FX |
+| --- | --- | --- | --- | --- |
+| `index.html` | `page-home` | Poster home / lineup teaser | `hero-ti-am3359.webp` | Cover beam, marquee, pointer tilt, count-up |
+| `products.html` | `page-products` | Full filterable catalogue | INTERRA Blue, GPS/SD, Robotican TCR2 | Fan float, sweeping beam, dialog |
+| `control-boards.html` | `page-series page-control` | Industrial Control family | RUDY PIC18F97J94, INTERRA Blue, ST Control Board | Circuit dot drift + sweep |
+| `drivers-expansion.html` | `page-series page-drivers` | Drivers & Expansion family | IOTA Extender, Robotican TCR2, NOTE-Board | Diagonal speed streaks |
+| `embedded-connectivity.html` | `page-series page-embedded` | Embedded & Connectivity family | GPS/SD, GSM-A6 + STM32, microstrip antenna | Signal ripple waves |
+| `about.html` | `page-about` | Brand story, timeline, beliefs | inspection portrait + IOTA-Forte + ST Control Board | Twinkling stars, counts, reveal timeline |
+| `quality.html` | `page-quality` | Quality, factory gallery, standards | GKG/YS24 factory + NOTE-Board + INTERRA Blue | Scanning photo band, orbit, counts |
+| `contact.html` | `page-contact` | RFQ builder | TI-AM3359, IOTA Extender, SIM900A SMC | Signal ripples, animated result |
 
-- Max content width `1280px`; fluid gutter `clamp(20px, 4vw, 48px)`.
-- Sticky header: 80 px tall. Scroll padding leaves `header + 26px` so anchor targets and focused headings clear the glass bar.
-- Section rhythm: `clamp(76px, 8vw, 118px)` top/bottom for default sections; hero→stats→cream sections have deliberate compact joins.
-- Card radii: 40 px panel, 28–30 px scene/card, 22–26 px small card, 14–16 px input, full pill buttons.
-- Shadows: large dark depth for coloured/cream panels (`0 24px 60px rgba(0,0,0,.3)`), subtle heat for lime CTA (`0 13px 32px rgba(214,255,92,.18)`), soft green depth for light cards (`0 8px 24px rgba(11,42,28,.05)`).
-
-### Signature components
-
-1. **Hero specimen** — a cream `figure` stage with real board photo, dark glass 3-column spec strip underneath, rotating/open button, floating chips, 30 px radius and soft glass glow. Fine-pointer pointer movement drives `--rx/--ry` tilt (max 4–5°) plus a soft radial lens.
-2. **Stats ribbon** — one lime-to-mint rounded block, four columns separated by 1 px dark-green rules, mono labels “01 / FOOTPRINT” etc., big Bricolage numbers with `data-count` for count-up.
-3. **Category cards** — three bold colours in order: lime gradient, cream-white, dark green glass. Each uses a mono series label, 38 px icon tile, 1.65–1.78 rem display title, bottom affordance and round arrow that turns −45° on hover.
-4. **Product card** — cream card on cream field, white tinted media well with `mix-blend-mode: multiply`, code pill top-left, category pill top-right, title, summary, mint chips, footer with model code and ink pill “View specs”. Hover lifts 7 px and zooms the image 3.5%.
-5. **Filter shell** — dark glass rounded bar inside the cream catalogue: selected pill is lime, counts are mono pills, search is a 16 px radius inset field. On ≤840 px it stacks label/input nicely.
-6. **Spec dialog** — native `<dialog>` with blurred dark green scrim, cream surface, dual-column desktop (photo 0.87fr / content 1.13fr), sticky toolbar close, spec table with 108 px label column, note callout, two actions. On ≤840 px it stacks.
-7. **RFQ cards** — cream form card, lime/mint guide card, glass support card, result card that swaps in only after valid submission. Dark code block inside the result provides contrast for the generated text.
-8. **Closing panel** — lime→mint large rounded banner with dark ink buttons, oversized line “Not sure which board fits?” and a giant faded RIVET wordmark in the footer.
-
-### Responsive breakpoints
-
-`1240` descriptor hides · `1080` desktop nav → menu toggle · `1040` categories stack, product grid 2-col, capability grid 2-col, contact 1-col · `980` capability/quality heads stack, story stacks · `940` hero stacks, catalogue orb/doodle hide, about stacks, footer 2-col · `840` closing stacks, filter shell stacks, stats 2-col, dialog stacks · `720` header CTA hides, contact aside 1-col · `660` product grid 1-col · `560` phone typographic/spacing adjustments, float chips hide · `480` standards 1-col, footer 1-col · `370` small-phone type fallbacks.
+Rules:
+- **Navigation:** desktop Home / Products / About / Quality / Contact. Products has `aria-current="page"` on `products.html` and each family page (it is the section root). Mobile lists all eight in order; three family links use `.mobile-series-link` compact rows. Mobile menu is scrollable and tested at 390 × 844.
+- **Family links:** Home category cards, Products `.family-jumps`, footer “Board families”, series cross-links (`.series-switcher`), and mobile menu all point to the three real family pages. Do not revert these to `products.html?category=` only.
+- **Series pages:** `#seriesGrid[data-category="industrial|drive|embedded"]` is rendered by JS with exactly five product cards. Each page has three `.series-guide-card` cards, a `.series-note`, a `series-next` switcher and its own closing CTA.
+- **Quality moved:** Quality/factory/standards sections now belong to `quality.html` (`#quality`, `#factory`, `#standards`). `about.html` keeps the story + a cream `.statement-panel` that links to Quality. Update links accordingly.
+- **Params:** only `products.html?category=` and `contact.html?product=` remain as query deep links; there is no hash router or `.view` switcher.
+- All paths are relative `.html`; canonical URLs are under `https://qiaocy706.github.io/rivet-boards-en/`.
 
 ---
 
-## 6. Motion and effects
+## 6. Components
 
-### Motion character
+### 6.1 Home cover — poster, not a split
+Never use a plain left-copy / right-image hero for the home page.
 
-“Breathing hardware”: slow background orbits, confident content rise, tiny tactile tilts, no spinning loaders and no endless aggressive bouncing. The motion should make the page feel alive without interrupting reading or data entry.
+Structure: `.home-cover` → `.cover-topline` → `.cover-headline` with `.cover-line--one` (left) / `.cover-line--two` (right aligned, Georgia italic “Made to” + orange gradient “connect.”) and `.cover-stamp` → `.cover-stage` (orange runway) containing `.cover-copy` (dark glass card), `.cover-board` (cream product card, `data-tilt`), `.cover-specs` (three dark spec tiles + link), chips → `.cover-foot` → `.cover-marquee`.
 
-### Shared primitives
+- Stage default grid: `copy | board | specs` with areas, min-height 408 px, radius 46 px, gradient `#FFB04F → #FF7C25 → #FF5D1E → #FF9B39`.
+- At ≤980 px stage switches to `board` across both columns, then `copy | specs`; specs become a three-column strip.
+- At ≤560 px stage stacks `board → copy → specs`; chips hide; title switches to mobile clamp.
+- Home uses one wide orange stage after a full-width title — this is the intended visual hook. Do not turn it back into a two-column split.
+- `.cover-marquee` loops duplicated text for a seamless 28 s drift; it is `aria-hidden`.
 
-- `--ease: cubic-bezier(.2,.72,.2,1)` for entrances and transforms; `--ease-bounce: cubic-bezier(.34,1.56,.64,1)` only for tiny icon/logo plays.
-- Hero entrance: `heroRise` 820 ms with 80/160/260/350/450 ms stagger; visual uses `heroSlide` 940 ms.
-- Scroll reveal: JS adds `.is-visible` via IntersectionObserver; CSS uses individual `translate: 0 26px → 0 0` plus opacity over 700 ms so hover transforms remain independent.
-- Count-up: 1150 ms ease-out cubic on `data-count`; commas via `toLocaleString('en-US')`. Static HTML values are the full target, so no-JS and reduced-motion see correct numbers.
-- Product entry: `cardIn` 540 ms with 38 ms stagger (`--i`), `animation-fill-mode: backwards` so hover states still work after entry.
-- Dialog and RFQ result: zoom/fade `dialogIn` / `resultIn` 320–420 ms; native dialogs respect top layer and focus trap.
-- Pointer effects: only when `(hover:hover) and (pointer:fine)` and reduced motion is not active; hero glow vars `--mx/--my`; tilt vars `--rx/--ry` and lens `--gx/--gy`; reset on pointer leave.
+### 6.2 Inner-page hero collage
+`.page-hero .page-hero-grid` has two columns (text + `.hero-collage`) above 980 px and stacks at ≤980. Collage card count is always 3:
+- `.collage-card--main` — largest, centre, cream frame
+- `.collage-card--back` — small rear left, code label only (its title hidden to reduce overlap clutter)
+- `.collage-card--side` — right front, full caption
+- `.collage-badge` — orange pill with black border, strong count + short copy; `.collage-chip` — small ivory note (hidden on About and Quality where it would cover captions)
+- `.hero-collage::before` = warm radial halo; `::after` = slowly turning dashed orbit ring. Collage shift follows pointer via `--shift-x/--shift-y` set by JS.
+- Variants: `--products`, `--control`, `--drivers`, `--embedded`, `--about` (portrait main photo; two product cards), `--quality` (factory main; two product cards + scan band), `--contact`.
+- Cards use `collageMain/Back/Side` float animations; do not stack extra transforms on the same element—use individual `translate` for pointer shift.
 
-### Page-specific
+### 6.3 Home cover FX
+`cover-glow glow-a/glow-b` slow orbs, `.cover-grid` mask, `.cover-beam` diagonal sweep, `.cover-stamp` bob + rotate, `.cover-copy` glass, `.cover-board` pointer tilt vars `--rx/--ry` and lens `--gx/--gy`, chips bob, `.cover-scroll-line` pulse, `.cover-marquee-track` marquee.
 
-- **Home:** slow floating orbs (11–14 s), bob chips (5.6 s), tile tilt, counter ribbon.
-- **Products:** orbit rings spin slowly (18–24 s), catalogue disc bobs, cards stagger on filter/search; dialog backdrop blur.
-- **About:** portrait settles in at a playful 1.4° tilt; timeline cards get CSS `--reveal-delay` sequence; hover slides/zooms; stats count once.
-- **Contact:** hero ambient spotlight follows pointer, doodle star bobs, result panel appears on valid submit; copy statuses and toast confirm actions.
+### 6.4 Family guide cards
+`.series-intro` on cream. `.series-guide-grid` = 3 columns; cards are (1) ivory, (2) orange gradient, (3) dark coffee. Each has mono number circle, icon tile, display heading, body copy; `data-reveal` with inline `--reveal-delay` increments of 90 ms. At ≤900 px single column.
 
-### Reduced motion & keyboard
+### 6.5 Product cards & dialog
+Same product-card DNA as v2 but warm ivory + orange accents. Cards animate in with 38 ms stagger (capped at 11) and fill mode `backwards`; hover lifts 7 px, zooms image 3.5%. Filter pill selected = orange gradient with ink text. Spec dialog cream with blurred dark scrim; 0.87fr/1.13fr desktop split; stacks ≤840 px; sticky toolbar + focus trap; returns focus on Escape.
 
-- `prefers-reduced-motion: reduce` disables all animations/transitions with `!important`, sets reveals fully visible, removes tilt transform, and uses instant scrolling.
-- All interactive controls are native `button`, `a`, `input`, `select`, `textarea`; filter buttons expose `aria-pressed`; menu toggles `aria-expanded`; dialogs have accessible names and internal focus traps, Escape closes, focus returns to opener.
-- Do not add scroll hijacking, autoplay audio/video, cursor replacement, or parallax that moves text off-screen.
+### 6.6 Statement panel (About)
+`.statement-panel`: large cream→peach sheet with orange tint, huge decorative Georgia quote mark, left heading ending in italic burnt orange “good explanation.”, right copy + primary dark button to `quality.html` + text link to `products.html`. Sits in dark `.statement-section`. Stacks at ≤900 px.
 
----
+### 6.7 Series switcher
+`.series-next` dark section with 3 `.series-switch` cards: two other families + orange “All 15 boards” card. On mobile cards become compact rows with absolute round arrow. Used as directional motion and cross-page discovery.
 
-## 7. Page architecture & routing rules
+### 6.8 Quality page
+Hero is dark cover collage with factory main photo and product proof cards. Then `.quality` dark glass process section, `.factory` cream gallery, `.standards` dark cards, orange closing. Keep `#quality`, `#factory`, `#standards` anchors. `.hero-collage--quality .collage-card--main::after` is the moving scan band.
 
-| File | Active nav | Required landmark | Key interactive regions |
-| --- | --- | --- | --- |
-| `index.html` | Home | `h1#home-title` | Hero specimen → `#productDialog`; `#featuredGrid` (6 cards); `.stats-ribbon` counters |
-| `products.html` | Products | `h1#products-title` | `#filterTabs`, `#productSearch`, `#productGrid`, `#emptyState`, `#clearFilters`; query `?category=` |
-| `about.html` | About | `h1#about-title` | `#quality` anchor, `.timeline`, `#factory-title`, `.standards-grid`, counters |
-| `contact.html` | Contact | `h1#contact-title` | `#rfqForm`, `#rfqProduct`, `#rfqGuide`, `#rfqResult`, `#copyRfq`, `#downloadRfq`; query `?product=` |
-
-- **Never** recreate the old hash-routing SPA. `app.js` is deliberately multi-page: it only reads `location.search`; there is no `route`, `view` or hashchange handler.
-- The shared header/footer/dialog live in each HTML file; `<script defer>` loads `assets/js/app.js`; inline head script adds `.js` so reveal CSS is only active when JS is available.
-- Links use relative `.html` paths; GitHub Pages serves from `/rivet-boards-en/`. Do not prefix with `/` (would break project-page subpath).
-- The catalogue is data-driven: edit `PRODUCTS` in `assets/js/app.js`; product images live in `assets/img/`. Keep `searchText` in sync (it is generated automatically from name, summary, specs, etc.).
-- Contact links from any spec dialog use `contact.html?product=<id>`; `initRfqForm` validates it against `PRODUCTS` and preselects only valid IDs.
+### 6.9 Contact page
+Hero dark with orange ripple rings behind collage. `.contact-body` dark with cream form, orange guide card and glass support card. Result card replaces the guide after valid submit; copy/download/success states unchanged.
 
 ---
 
-## 8. Source-of-truth files
+## 7. Motion system
 
-- `assets/css/style.css` — all tokens, component styles, responsive rules, motion, reduced-motion branch.
-- `assets/js/app.js` — 15-product dataset + all interactive behaviours (no dependencies).
-- `assets/img/rivet-mark.svg` — single vector source for the identity mark (use it for new outputs).
-- `assets/fonts/BricolageGrotesque-OFL.txt`, `assets/fonts/PlusJakartaSans-OFL.txt` — font licences.
-- `README.md` — usage, deployment, content caveats and file map.
-- `preview/` — rendered desktop/mobile proof from the current build.
-
----
-
-## 9. Content and disclosure guardrails
-
-- RIVET is a **concept hardware brand** used for this showcase. It must not be described as the legal rename or verified trading name of the original supplier without confirmation.
-- Manufacturing data (45,000 m² Fuyong base, 9 SMT lines, 100% AOI, 60+ regions, 600+ staff, standards) is drawn from the supplied reference pack and describes the production platform. Keep the stats note and footer disclosure visible in any public deployment.
-- Product details come from the supplied photos/materials; unknowns are explicitly labelled. Never add invented processor models, voltage ranges, bandwidth, certifications or performance claims to fill a spec table.
-- The RFQ is browser-local. Keep the explicit “not uploaded or sent automatically” copy in the form, generated document, and result panel. Do not add a network POST endpoint without real consent, privacy and security review.
+- Easing: `--ease: cubic-bezier(.2,.72,.2,1)` for movement; `--ease-bounce: cubic-bezier(.34,1.56,.64,1)` only for tiny icon/logo plays.
+- Existing entrance helpers: `.hero-enter` `heroRise` (820 ms, 80–450 ms stagger), `.hero-visual`/collage `heroSlide` (920 ms). Inner-page `.page-intro > *` rises in 760 ms with nth-child delays; sixth child 430 ms.
+- Scroll progress: JS creates a 3 px fixed top line; gradient accent → amber; scaleX follows document scroll.
+- Reveals: `.js [data-reveal]` uses individual `translate: 0 26px → 0`, opacity 0→1, 700 ms, `--reveal-delay` variable. This is why hover `transform`s still work. JS adds `.is-visible`; no JS/reduced-motion sees full content.
+- Count-up: `[data-count]` once on intersection, ease-out cubic ~1150 ms; HTML fallback holds the final number.
+- Products card entrance: `cardIn` 540 ms, stagger `--i`; fill backwards.
+- New v3 keyframes (defined in `style.css`): `coverBeam`, `scrollPulse`, `marqueeMove`, `sweepAcross`, `circuitDrift`, `circuitSweep`, `streakFly`, `signalWave`, `twinkle`, `scanPhoto`, `collageMain/Back/Side`.
+- Pointer effects: `initPointerEffects()` only runs on fine pointers without reduced-motion. It sets `--mx/--my` (spotlight), `--rx/--ry/--gx/--gy` (home board tilt) and `--shift-x/--shift-y` (collage parallax). All reset on pointer leave.
+- Reduced motion: global `animation:none !important; transition:none !important`, reveal content visible, spin/tilt/beams off, instant scroll.
+- Native dialog and menu transitions use zoom/fade with backdrop blur; focus is trapped, Escape closes, focus returns to opener. No autoplaying audio, no cursor replacement, no scroll hijacking.
 
 ---
 
-## 10. Verification record for this build
+## 8. Responsive matrix
 
-- `html-validate` passed for all four HTML documents.
-- Playwright/Edge functional suite passed: independent URLs, active nav, hash-route absence, 15 product counts, deep-link category presets, search/filter/empty state, dialog opening/closing and focus return, product prefill, validation summary/inline errors, RFQ copy/download, mobile menu navigation, filter and dialog, 17 viewport widths × 4 pages with zero horizontal overflow, and reduced-motion fallback.
-- Axe-core WCAG 2 A/AA + 2.1 A/AA + best-practice audits: **0 violations** on all four pages at desktop, mobile menu open, mobile validation state, desktop/mobile spec dialog open.
-- No external network requests, console errors, failed resources, or old-brand strings in the deliverable.
+`1240` brand descriptor hides; `1180` home cover stage tightens columns/gaps; `1080` desktop nav → menu toggle; `1040` collages shrink, categories stack, product grid 2 columns, capability grid 2, contact 1, footer grid adjusts; `980` inner hero stacks, home stage rearranges to board/2-col row, about/quality collages recenter; `940` old foundation breakpoints; `900` series guides single column, switcher rows, statement stacks; `840` closing stacks, filter shell stacks, stats 2-col, product dialog stacks; `720` header CTA hides, contact aside 1-col; `660` product grid 1-col; `560` home poster mobile type, stage single-col, chips hidden, collage/badge scale reductions, other phone typography; `480` standards/footer single-col; `390` final home/series collage width and font adjustments; `370` fallback type.
+
+Test viewports: 1440, 1280, 1181/1180, 1100, 1040, 1024, 1000, 981/980, 900, 821, 768, 721/700, 600, 561/560, 480, 430, 390, 375, 320 wide + 844×390 and 667×375 landscape. All eight pages had zero horizontal scroll and no clipped H1.
 
 ---
 
-© 2026 RIVET · Concept brand. Keep the disclosure honest and the green bright.
+## 9. Content & disclosure guardrails
+
+- RIVET is a **concept brand** for this showcase. Do not call it the legal rename of the original supplier.
+- Manufacturing figures (45,000 m² Fuyong base, 9 SMT lines, 4 DIP lines, 600+ people, 100% AOI, 60+ countries/regions, 3+ checks, standards) are drawn from the supplied reference pack and describe the production platform. Keep the stats note, quality note and footer disclaimer visible in public deployments.
+- Board details come from supplied photos/materials. Unknowns are explicitly labelled. Never fill gaps with invented processor models, voltages, bandwidths, ratings or certifications.
+- RFQ stays local: keep “not uploaded or sent automatically” in the form, generated text, and result panel. No network POST endpoint without consent/privacy/security review.
+- Font licences: `assets/fonts/BricolageGrotesque-OFL.txt`, `assets/fonts/PlusJakartaSans-OFL.txt`.
+
+---
+
+## 10. Verification record
+
+- `html-validate`: all 8 HTML pages pass.
+- Playwright/Edge v3 suite passed: 8 unique documents + unique H1s, one desktop active nav each, no SPA `.view`, no old brand strings, orange token on all pages, cover images loaded on all pages (1 home + 3 each inner page), pointer tilt on home, pointer shift on About, count-ups, category cards linking to family pages, 15-board filter/search/empty state, each series exactly 5 cards and its own FX class, unique family accents, quality/about anchors, RFQ validation/prefill/copy/download, 8-link mobile menu + series navigation + mobile dialog, reduced-motion fallback, 25 viewports × 8 pages with no overflow/clipped H1, no console errors, no external requests.
+- Axe-core WCAG 2 A/AA + 2.1 A/AA + best-practice: **0 violations** on all eight desktop pages + spec dialog on series page + mobile menu + mobile validation + mobile products dialog.
+
+---
+
+© 2026 RIVET · Black Ember · Concept hardware showcase

@@ -1,98 +1,113 @@
 # RIVET — Control / Embedded
 
-**Boards that click.** A self-contained English product showcase rebuilt around an original hardware brand, **RIVET**. The dark ink-green canvas, electric lime and soft mint accents, warm cream catalogue, oversized typography and small motion details replace the previous white technical-archive look.
+**Boards that click.** An original English hardware brand and a self-contained, multi-page product showcase. The current edition is **Black Ember**: charcoal black, signal orange, warm amber and toasted ivory, with product-led covers, a poster-style home composition and eight independent pages.
 
 **Live site:** https://qiaocy706.github.io/rivet-boards-en/  
 **Repository:** https://github.com/qiaocy706/rivet-boards-en
 
 ---
 
-## What changed
+## What is new in v3
 
-- **New identity:** RIVET, with a custom vector brandmark (`assets/img/rivet-mark.svg`), app icon, social share card and a consistent voice across every page. No previous supplier name, logo, colour or metadata remains in the site.
-- **New visual direction — Neon Grove:** near-black ink greens, electric lime `#D6FF5C`, soft mint `#78EBC0` and warm cream `#F4F6E9`. Dark hero sections, a bright lime statistics ribbon, cream catalogue sections and gradient call-to-action panels create colour rhythm instead of one flat background.
-- **Four independent pages:** `index.html`, `products.html`, `about.html` and `contact.html` are real HTML documents with their own titles, descriptions, canonical URLs, static active navigation and page-specific content. There is no hash router, no hidden view swapping and no single-page app shell.
-- **Useful motion, not confetti:** animated hero glow/orbs, entrance rises, pointer-reactive spotlight and tilt (fine pointer only), scroll-progress line, scroll-triggered reveals, counting statistics, staggered product-card entries, hover lifts and animated native dialogs.
-- **Kept what worked:** all 15 boards, photographs, specifications, comparison filters, search, detail dialogs and the local-only RFQ generator. The design is still offline-friendly, with no external scripts, fonts, tracking or API calls.
+- **Black + orange identity:** replaced the green palette with ink black `#0B0807`, vivid signal orange `#FF6B1A`, warm amber `#FFB45C` and cream `#F8F1E8`. The custom RIVET mark, app icon and social share card were recoloured to match.
+- **Eight independent HTML pages instead of four:** the product families now each have their own landing page, and quality/manufacturing moved into its own page. No hash router or hidden-view SPA.
+- **Every cover highlights real products:** each inner-page hero contains a layered collage of real photographed boards (plus factory/people photos where relevant), with floating motion and a pointer-reactive parallax shift. About and Quality mix the original platform photos with actual RIVET product photos.
+- **New home composition:** no left-copy/right-image split. A full-width poster headline is staggered across two lines, with an editorial serif italic accent, a rotating/bobbing stamp and a single wide orange runway beneath it holding the copy card, hero board and quick-spec stack.
+- **More motion, still restrained:** page-specific cover effects, animated black-and-orange collage cards, rotating orbit rings, scanning factory photo, twinkling stars, signal ripple rings, scrolling marquee, scroll progress line, reveal-on-scroll, count-ups and pointer tilt. Reduced-motion is respected throughout.
+- **Preserved functionality:** 15 boards, real photos, spec dialogs, multi-criteria filter/search, local-only RFQ generator, copy/download, mobile navigation, all static and offline-capable.
 
 ## Pages
 
-| File | Role | Page-specific extras |
-| --- | --- | --- |
-| `index.html` | Home / brand story and featured boards | Hero product specimen with pointer tilt, lime proof ribbon, featured cards |
-| `products.html` | Full 15-board catalogue | Filter + search; `?category=industrial`, `?category=drive`, `?category=embedded` deep links; animated results and spec dialog |
-| `about.html` | Platform, timeline, quality, factory and standards | Segmented counters, scroll-revealed timeline and process rows, gallery hover zoom |
-| `contact.html` | RFQ builder | Prefill with `?product=<id>` from a product dialog; validation summary, inline errors, copy/download RFQ, animated result panel |
+| # | File | Page | Cover imagery | Signature visual moment |
+| --- | --- | --- | --- | --- |
+| 01 | `index.html` | Home — brand poster and featured boards | TI-AM3359 + SIM900A hero board | Editorial staggered headline, orange runway, marquee, pointer-tilt board |
+| 02 | `products.html` | All 15 boards | INTERRA Blue + GPS/SD + Robotican TCR2 | Sweeping beam, fan collage, filter/search + dialog |
+| 03 | `control-boards.html` | Industrial Control family | RUDY + INTERRA Blue + ST Control Board | Animated circuit dot grid and glow sweep |
+| 04 | `drivers-expansion.html` | Drivers & Expansion family | IOTA Extender + Robotican TCR2 + NOTE-Board | Diagonal speed streaks and hot red-orange accent |
+| 05 | `embedded-connectivity.html` | Embedded & Connectivity family | GPS/SD + GSM-A6 + antenna array | Pulsing signal waves and amber accent |
+| 06 | `about.html` | Brand story, timeline and point of view | Inspection photo + IOTA-Forte + ST Control Board | Twinkling stars, counting facts, cream statement panel |
+| 07 | `quality.html` | Quality & Manufacturing | GKG/YS24 factory + NOTE-Board + INTERRA Blue | Scanning light over the factory collage, orbit ring, counters, process list |
+| 08 | `contact.html` | RFQ builder | TI-AM3359 + IOTA Extender + SIM900A SMC | Signal ripple rings, product query prefill, animated result panel |
 
-All internal links are relative and include the `.html` filename, so the same package works from a local folder, `file://`, or the GitHub Pages project subpath.
-
-## Preview locally
-
-No build step is required.
-
-1. Open `index.html` in a modern browser, **or**
-2. From this folder run `python -m http.server 8080`, then visit `http://localhost:8080/`.
-
-The site is designed for current Chrome, Edge, Firefox and Safari. The native `<dialog>`, CSS individual transforms (`translate`), variable fonts and backdrop filter are progressive enhancements; content and navigation remain usable without motion.
+The main navigation exposes Home, Products, About, Quality and Contact. The three product-family pages are linked from the home family cards, the Products cover shortcut pills, every page footer, the mobile menu and one another. Products belong to one family (5 + 5 + 5 = 15).
 
 ## Folder map
 
 ```text
 RIVET-BOARDS-EN/
-├── index.html                  Home
-├── products.html               Catalogue (15 boards, 3 series)
-├── about.html                  Brand + production-platform story
-├── contact.html                Local RFQ generator
+├── index.html                  01 Home poster cover
+├── products.html               02 Full catalogue
+├── control-boards.html         03 Series 01
+├── drivers-expansion.html      04 Series 02
+├── embedded-connectivity.html  05 Series 03
+├── about.html                  06 Brand story + beliefs
+├── quality.html                07 Quality, factory & standards
+├── contact.html                08 RFQ builder
 ├── assets/
-│   ├── css/style.css           Shared Neon Grove design system
-│   ├── js/app.js               Catalogue data + filters + dialog + RFQ + motion helpers
-│   ├── fonts/                  Self-hosted variable fonts + OFL licences
-│   └── img/                    Product/factory photos, RIVET mark, app icon, social card
-├── design-system/MASTER.md     Brand and interface rules
-└── preview/                    Latest desktop/mobile screenshots
+│   ├── css/style.css           Black Ember theme + components + motion
+│   ├── js/app.js               15-board data, filters, series grids, dialog, RFQ, effects
+│   ├── fonts/                  Bricolage Grotesque + Plus Jakarta Sans + OFL licences
+│   └── img/                    Original webp photos, RIVET mark, app icon, social card
+├── design-system/MASTER.md     Tokens, brand, layout, motion and content rules
+└── preview/                    Latest desktop/mobile proof screenshots
 ```
 
-## Brand quick sheet
+## Preview locally
+
+No build step is required.
+
+1. Open `index.html` directly in a browser, **or**
+2. From this folder run `python -m http.server 8080`, then visit `http://localhost:8080/`.
+
+All internal links are relative and include `.html`, so the package works from a local folder, `file://`, or the GitHub Pages project subpath. There are no external scripts, fonts, trackers or API calls.
+
+## Brand quick sheet — Black Ember
 
 | Element | Specification |
 | --- | --- |
-| Name | **RIVET** — Control / Embedded |
+| Name | **RIVET** · Control / Embedded |
 | Line | “Boards that click.” |
-| Personality | Precise but approachable; curious, practical, never stiff or salesy |
-| Display face | Bricolage Grotesque Variable (800 for hero, 700 for headings) |
+| Personality | Confident, clear and a little playful; bold on the surface, precise underneath |
+| Display face | Bricolage Grotesque Variable, 700–800 |
+| Editorial accent | Georgia italic (home “Made to”) + statement panel — one-off serif contrast |
 | Body face | Plus Jakarta Sans Variable |
-| Core colours | Ink `#04110C`, Lime `#D6FF5C`, Mint `#78EBC0`, Cream `#F4F6E9`, White `#FBFCF5` |
-| Signature shapes | Big radius (26–40 px cards), pill buttons, dotted orbit rings, spark motifs |
-| Signature motion | Slow drifting orbs + hero rise; 26 px scroll reveal; soft 4–5° pointer tilt; growing lime scroll line |
+| Signature colours | Ink `#0B0807`, Signal Orange `#FF6B1A`, Amber `#FFB45C`, Cream `#F8F1E8`, White `#FFFAF4` |
+| Family accents | Industrial `#FF6B1A`, Drivers `#FF5226`, Embedded `#FF9A2E` |
+| Signature shapes | 26–46 px radii, pill buttons, black-outlined orange badges, layered card fans, dotted orbits |
+| Logo | Original rounded ink R + extended leg + rivet dot inside an orange/amber tile |
 
-The brandmark is an original construction: a rounded ink **R** with an extended leg inside a lime-to-mint rounded tile, plus a small rivet dot. The wordmark is set in Bricolage Grotesque. The mark is intentionally unrelated to the previous orange cube.
+Full tokens and rules live in [`design-system/MASTER.md`](design-system/MASTER.md).
 
-Full tokens, type scale, components, motion rules and guardrails are in [`design-system/MASTER.md`](design-system/MASTER.md).
+## Motion map
 
-## Interaction and effects map
+- **Global:** staggered hero rise, sticky glass header, 3 px orange→amber scroll-progress line, reveal on scroll (individual `translate` so hover transforms remain free), card entrance stagger, arrow nudges, pulse/float/bob easing, logo/focus micro-feedback.
+- **Home:** fluid poster title (up to 8.35 vw); full-width orange stage; pointer-reactive glow, subtle 3D tilt on the hero board and moving radial lens; cover beam sweep; 28 s marquee; count-up statistics; category cards lift; product cards stagger.
+- **Products:** fan collage cards float on different phases; orbit ring turns; broad orange beam sweeps the dark field; filter chips animate to orange selected state; cards stagger on every filter/search; detail dialog zooms in over blurred scrim.
+- **Industrial Control:** circuit-like dot-and-line background drifts diagonally and is crossed by a slow orange sweep. Its collage cards float; badge bobs; counts and sections reveal.
+- **Drivers & Expansion:** four diagonal speed streaks fly across the hero while cards drift; red-orange accent on badges and guide highlight; hover arrows rotate.
+- **Embedded & Connectivity:** three concentric signal waves pulse outward behind the hero collage; amber accents; guide cards reveal with 90 ms stagger; product cards animate in.
+- **About:** four twinkling stars surround the portrait-and-board collage; pointer shifts the collage; counters count up once; timeline enters in sequence; hover slide/lift.
+- **Quality:** a soft scan band sweeps down the factory photo; orbit ring adds depth; big quality counts remain readable with reduced motion; process rows and factory photos reveal on scroll.
+- **Contact:** three ripple rings pulse behind the product collage; form focus rings and button hover; result panel rises into place only after valid submission; copy/download feedback.
+- All pointer-dependent effects run only on fine pointers and switch off for `prefers-reduced-motion: reduce`; animations never block navigation or data entry.
 
-- **Every page:** staggered hero rise, animated grid/hero orbs, 3 px gradient scroll-progress line at the very top, glass sticky header that gains depth on scroll, gentle reveals on section entry, arrow nudge on links and buttons, motion disabled under `prefers-reduced-motion`.
-- **Home:** floating “Built to be explored” / “15 boards to meet” chips, pointer-reactive lens glow and a subtle `rotateX/rotateY` tilt on the featured board card; statistics count up on entry.
-- **Products:** cards animate in with a 38 ms stagger whenever filters/search change (capped at 11 for longer lists); search and category state stays in the URL; the native spec dialog zooms/fades in over a blurred green scrim.
-- **About:** counts animate only once when visible; timeline cards enter in sequence; hover slides/x-lifts; factory photos zoom behind their frames.
-- **Contact:** ambient glow spots move with the pointer; RFQ guide switches to an animated result panel only when a valid RFQ is generated; copy/download feedback appears in the line and as a toast.
+## Content and disclosure
 
-The pointer tilt only runs on `(hover: hover) and (pointer: fine)` and is switched off when reduced motion is requested. All key content starts visible if JavaScript is unavailable or reduced motion is enabled; animations never gate navigation or form functionality.
-
-## RFQ generator
-
-The contact form validates in the browser and produces a structured `.txt` RFQ containing the chosen board or application, enquiry type, estimated quantity, contact details and requirements. **It does not post, email, upload or send anything automatically.** Users copy the text or download `RIVET-RFQ-YYYYMMDD-HHMMSS-<product>.txt` and forward it themselves.
-
-## Content and caveats
-
-- RIVET is a **concept brand for this showcase**, not a claim that the supplied manufacturer was renamed. Photos, board specifications, factory figures, quality process and standards are drawn from the supplied reference materials.
-- Manufacturing figures describe the production platform, not measured performance of any individual board. Verify certification scope, current validity, pricing, availability and datasheets before commercial use.
-- Product details not stated in the source material are labelled as such in the dialogs. No unsupported processor/electrical ratings were invented.
+- RIVET is a **concept brand** for this showcase. It is not a claim that the original supplier changed its trading name. Photos, board details, manufacturing figures, quality process and standards come from the supplied reference materials.
+- Manufacturing figures describe the production platform, not measured performance of any individual board. Confirm certification scope, validity, pricing, availability and official datasheets before commercial use.
+- The RFQ form builds a structured `.txt` document locally in the browser. **It never uploads or sends anything automatically.** Users copy or download it and forward it themselves.
+- Some values and limitations are explicitly marked as not stated in the supplied materials. Do not invent unsupported processor/electrical/performance claims.
 - Fonts are self-hosted under the SIL Open Font License; licence texts are in `assets/fonts/`.
 
-## Deployment
+## Verification summary
 
-The GitHub repository is public and deployed with GitHub Pages from `main` / root. Push or commit changes to `main` to rebuild the site. If the repository or Pages is moved, update the canonical/Open Graph URLs in the four HTML files and the links in this README.
+- `html-validate`: all eight HTML documents pass.
+- Playwright/Edge functional suite: eight unique documents, no hash routing, cover imagery on every page, eight-item mobile menu, home pointer tilt + counters, 15-board filter/search/empty state, each family page renders its five products, spec dialog focus return, validation summary + inline errors, product query prefill, RFQ copy/download, 25 viewport widths × 8 pages with zero horizontal overflow or clipped H1, reduced-motion fallback, zero console errors/external requests.
+- Axe-core WCAG 2 A/AA + 2.1 A/AA + best-practice scans: **0 violations** on all eight pages plus family spec dialog, mobile menu, mobile validation and mobile spec dialog states.
+
+## GitHub Pages
+
+Public repo: https://github.com/qiaocy706/rivet-boards-en. GitHub Pages deploys `main` / root with HTTPS. If moving domains or repositories, update canonical and Open Graph URLs in the eight HTML files plus the live links in this README.
 
 ---
 
