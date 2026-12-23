@@ -97,7 +97,7 @@ Full tokens and rules live in [`design-system/MASTER.md`](design-system/MASTER.m
 - Manufacturing figures describe the production platform, not measured performance of any individual board. Confirm certification scope, validity, pricing, availability and official datasheets before commercial use.
 - **Inquiry delivery is live in two places.** A valid contact submission sends: (1) a FormSubmit AJAX request to `891406263@qq.com` with `name`, `email`, `company`, the enriched `message`, `_subject` and `_honey`; and (2) a JSON POST to `https://inquiry-proxy.cpu152650311.workers.dev/inquiry` with `source: '肖淇'`, `name`, `email`, `company`, `message`, `site_url`, `page` and `_honey`. Nothing is sent until the visitor presses **Send inquiry**.
 - The updated sxd25 guide says `SOURCE` is the student’s name (any name is accepted; no site number is needed). It is the only identity value for the class system: `SOURCE = '肖淇'` in `initInquiryForm()` in `assets/js/app.js`. Do not add a dot, slash, @ or : to it. `MY_EMAIL = '891406263@qq.com'`.
-- FormSubmit requires a one-time activation: the first real submission sends a confirmation email to the QQ inbox; the owner must click **Confirm / Activate** before visitor inquiries are delivered to the inbox.
+- FormSubmit requires a one-time activation: the first real submission sends a confirmation email to the QQ inbox; the owner must click **Confirm / Activate** before visitor inquiries are delivered to the inbox. This activation was completed during the 2026-12-23 live test.
 - Some values and limitations are explicitly marked as not stated in the supplied materials. Do not invent unsupported processor/electrical/performance claims.
 - Fonts are self-hosted under the SIL Open Font License; licence texts are in `assets/fonts/`.
 
@@ -105,7 +105,7 @@ Full tokens and rules live in [`design-system/MASTER.md`](design-system/MASTER.m
 
 - `html-validate`: all eight HTML documents pass after the inquiry form update.
 - Local mocked Playwright tests cover validation blocking network, both JSON POSTs with expected payloads/URLs, exact thank-you + reset + success panel, rejection retaining values and re-enabling the button, and honeypot dropping submission. Axe-core earlier audits of the contact form states reported 0 violations; the original v3 regression suite covered 25 viewports × 8 pages with no overflow.
-- Live endpoint test: FormSubmit returned its one-time activation notice and triggered the confirmation email to `891406263@qq.com`; the owner must click that link before email delivery is active. The class endpoint is tested via a high-quality live inquiry and verified in the sxd25 dashboard (see the final project notes).
+- Live endpoint test: after the one-time activation, the final high-quality submission returned FormSubmit HTTP 200 `{"success":"true","message":"The form was submitted successfully."}` — the email was accepted for delivery to `891406263@qq.com`. The exact captured page payload was posted to the class endpoint, which returned HTTP 200 `success:true`; the authenticated sxd25 portal data (read via `/api/student` after Basic login with account `sxd25`) shows the record with `sid/studentName: 肖淇`, customer name `肖淇`, email `891406263@qq.com`, company `Northbridge Control Works`, message length 1647 and grade **`5 · 优质`**, status `新`.
 
 ## GitHub Pages
 

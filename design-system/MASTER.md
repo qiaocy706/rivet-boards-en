@@ -196,7 +196,7 @@ Test viewports: 1440, 1280, 1181/1180, 1100, 1040, 1024, 1000, 981/980, 900, 821
 - Board details come from supplied photos/materials. Unknowns are explicitly labelled. Never fill gaps with invented processor models, voltages, bandwidths, ratings or certifications.
 - Inquiry delivery is **live in two places** per the updated “只需要填写名字” sxd25 guide: FormSubmit AJAX to `891406263@qq.com` and POST to `https://inquiry-proxy.cpu152650311.workers.dev/inquiry`. The old local-only RFQ/copy/download flow and the old site-number fallback stay retired.
 - The delivery constants live at the top of `initInquiryForm()` in `assets/js/app.js`: `SOURCE`, `MY_EMAIL`, `ENDPOINT`, `FORMSUBMIT_URL`. The class system is keyed by the student’s name only: `SOURCE = '肖淇'` (no ID needed, and the guide forbids `.` `/` `@` `:` in this value). Keep consent/guide copy accurate: details go through FormSubmit to the QQ inbox and are recorded in the class inquiry system. Never add a visible `mailto:` link.
-- FormSubmit needs a one-time activation from the QQ inbox on the first real submission (click the Confirm/Activate link). Keep the activation notice handling for the pre-activation state.
+- FormSubmit needs a one-time activation from the QQ inbox on the first real submission (click the Confirm/Activate link); activation was completed in the 2026-12-23 live test. Keep the activation notice handling for the pre-activation state.
 - Font licences: `assets/fonts/BricolageGrotesque-OFL.txt`, `assets/fonts/PlusJakartaSans-OFL.txt`.
 
 ---
@@ -206,7 +206,7 @@ Test viewports: 1440, 1280, 1181/1180, 1100, 1040, 1024, 1000, 981/980, 900, 821
 - `html-validate`: all 8 HTML pages pass after the inquiry update.
 - v3 regression evidence remains valid for layout/motion/catalogue: 8 unique documents, 15-board filter/search, each series exactly 5 cards and its own FX, 8-link mobile menu, reduced-motion fallback, 25 viewports × 8 pages with no overflow/clipped H1, axe-core **0 violations** on all eight desktop pages + overlays.
 - Inquiry local mock suite: validation prevents network calls; valid submit produces both JSON POSTs with the expected FormSubmit URL and class payload (`source: '肖淇'`); exact success text/reset/success panel; server rejection keeps values and re-enables button; honeypot drops submission. Axe earlier reported 0 violations on contact initial/success/mobile states.
-- Live 2026-12-23: FormSubmit AJAX returned HTTP 200 `success:"false"` / “This form needs Activation…”, so the one-time activation email was triggered to the QQ inbox; the owner must click that link. The class endpoint was reached from GitHub’s network and the resulting high-quality inquiry is verified in the sxd25 portal data (dashboard login account `sxd25`).
+- Live 2026-12-23: after activation, the polished inquiry returned FormSubmit HTTP 200 `success:"true"` / “The form was submitted successfully.” The same page-captured payload returned HTTP 200 from the class endpoint (`success:true`). Authenticated sxd25 portal data shows a new record: `sid`/`studentName`/customer `name` all `肖淇`, email `891406263@qq.com`, company `Northbridge Control Works`, message length 1647, status `新`, grade **`5 · 优质`**.
 
 ---
 
