@@ -930,19 +930,16 @@
     }
   }
 
-  /* ── Inquiry form: send to RIVET's QQ inbox and the sxd25 class system ── */
+  /* ── Inquiry form: send straight to RIVET's QQ inbox ────────────────── */
   function initInquiryForm() {
     const rfqForm = $('#inquiry-form');
     if (!rfqForm) {
       return;
     }
 
-    // The class document calls for the teacher-assigned sxd25-XX code. The student
-    // supplied student number 2506010521 instead of a two-digit code, so the
-    // sxd25- prefix is kept and the supplied number is used until the code is confirmed.
-    const SITE_ID = 'sxd25-2506010521';
+    // Email-only stage: no class-system POST is made here.
+    // FormSubmit requires a one-time inbox activation.
     const MY_EMAIL = '891406263@qq.com';
-    const ENDPOINT = 'https://inquiry-proxy.cpu152650311.workers.dev/inquiry';
     const FORMSUBMIT_URL = 'https://formsubmit.co/ajax/' + encodeURIComponent(MY_EMAIL);
     const SUCCESS_TEXT = 'Thank you — your inquiry has been received.';
     const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -1015,7 +1012,7 @@
         errorEl: $('#rfqConsent-error'),
         label: 'Sending confirmation',
         validate: function (value, el) {
-          return el.checked ? '' : 'Please confirm that your details may be sent to RIVET’s QQ inbox and the class inquiry system.';
+          return el.checked ? '' : 'Please confirm that your details may be sent to RIVET’s QQ inbox.';
         }
       }
     ];
@@ -1114,42 +1111,22 @@
       });
     }
 
+    function isSuccessFlag(value) {
+      return value === true || value === 'true';
+    }
+
     function sendInquiry(data) {
       const message = buildEmailMessage(data);
-      const common = {
-        name: data.name,
-        email: data.email,
-        company: data.company,
-        message: message
-      };
-
-      // ① One email to the RIVET QQ inbox through FormSubmit's AJAX endpoint.
-      const emailRequest = fetchWithTimeout(FORMSUBMIT_URL, {
+      // One email to the RIVET QQ inbox through FormSubmit's AJAX endpoint.
+      return fetchWithTimeout(FORMSUBMIT_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(Object.assign({}, common, {
-          _subject: '网站询盘 · ' + data.name
-        }))
-      }, 25000).then(function (response) {
-        return parseJsonSafely(response).then(function (json) {
-          return { ok: response.ok, status: response.status, data: json };
-        });
-      }).catch(function () {
-        return { ok: false, status: 0, data: null };
-      });
-
-      // ② One record in the unified class inquiry system.
-      const systemRequest = fetchWithTimeout(ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          source: SITE_ID,
-          name: common.name,
-          email: common.email,
-          company: common.company,
-          message: common.message,
-          site_url: location.origin,
-          page: location.pathname,
+          name: data.name,
+          email: data.email,
+          company: data.company,
+          message: message,
+          _subject: '网站询盘 · ' + data.name,
           _honey: fieldHoney ? fieldHoney.value : ''
         })
       }, 25000).then(function (response) {
@@ -1159,8 +1136,6 @@
       }).catch(function () {
         return { ok: false, status: 0, data: null };
       });
-
-      return Promise.all([emailRequest, systemRequest]);
     }
 
     fieldProduct.innerHTML = '<option value="">Not sure yet — help me choose</option>' + PRODUCTS.map(function (product) {
@@ -1207,10 +1182,10 @@
       setStatus('Sending...', 'sending');
       setSubmitting(true);
 
-      const [emailResult, systemResult] = await sendInquiry(data);
+      const emailResult = await sendInquiry(data);
       setSubmitting(false);
 
-      if (systemResult.ok && systemResult.data && systemResult.data.success) {
+      if (emailResult.ok && emailResult.data && isSuccessFlag(emailResult.data.success)) {
         setStatus(SUCCESS_TEXT, 'success');
         rfqForm.reset();
         updateMessageCount();
@@ -1225,10 +1200,12 @@
       }
 
       let errorMessage = 'Network error — please try again.';
-      if (systemResult.data && typeof systemResult.data.message === 'string' && systemResult.data.message.trim()) {
-        errorMessage = systemResult.data.message;
-      } else if (systemResult.status && systemResult.status !== 0) {
-        errorMessage = 'The inquiry system returned an error (HTTP ' + systemResult.status + '). Please try again.';
+      if (emailResult.data && typeof emailResult.data.message === 'string' && emailResult.data.message.trim()) {
+        errorMessage = /activat/i.test(emailResult.data.message)
+          ? 'The email service is waiting for a one-time activation by RIVET. Please try again shortly.'
+          : emailResult.data.message;
+      } else if (emailResult.status && emailResult.status !== 0) {
+        errorMessage = 'The email service returned an error (HTTP ' + emailResult.status + '). Please try again.';
       }
       setStatus(errorMessage, 'error');
     });

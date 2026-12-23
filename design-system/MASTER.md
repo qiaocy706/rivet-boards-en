@@ -108,7 +108,7 @@ Avoid green in all new components. Text on orange must be warm ink `#1A1009`, ne
 | `embedded-connectivity.html` | `page-series page-embedded` | Embedded & Connectivity family | GPS/SD, GSM-A6 + STM32, microstrip antenna | Signal ripple waves |
 | `about.html` | `page-about` | Brand story, timeline, beliefs | inspection portrait + IOTA-Forte + ST Control Board | Twinkling stars, counts, reveal timeline |
 | `quality.html` | `page-quality` | Quality, factory gallery, standards | GKG/YS24 factory + NOTE-Board + INTERRA Blue | Scanning photo band, orbit, counts |
-| `contact.html` | `page-contact` | Live inquiry form (email + class system) | TI-AM3359, IOTA Extender, SIM900A SMC | Signal ripples, sending/success panel |
+| `contact.html` | `page-contact` | Live email inquiry form | TI-AM3359, IOTA Extender, SIM900A SMC | Signal ripples, sending/success panel |
 
 Rules:
 - **Navigation:** desktop Home / Products / About / Quality / Contact. Products has `aria-current="page"` on `products.html` and each family page (it is the section root). Mobile lists all eight in order; three family links use `.mobile-series-link` compact rows. Mobile menu is scrollable and tested at 390 × 844.
@@ -162,7 +162,7 @@ Same product-card DNA as v2 but warm ivory + orange accents. Cards animate in wi
 Hero is dark cover collage with factory main photo and product proof cards. Then `.quality` dark glass process section, `.factory` cream gallery, `.standards` dark cards, orange closing. Keep `#quality`, `#factory`, `#standards` anchors. `.hero-collage--quality .collage-card--main::after` is the moving scan band.
 
 ### 6.9 Contact page
-Hero dark with orange ripple rings behind collage. `.contact-body` dark with cream form, orange guide card and glass support card. On valid submit the form shows “Sending…”, sends both the FormSubmit email request and the class inquiry POST in parallel, and on class-system success shows the exact “Thank you — your inquiry has been received.” text, resets itself, hides the guide and reveals `.inquiry-success` with a check mark and a “Send another inquiry” control. Network/server failure keeps the values in the form and shows the returned message; the button re-enables for retry. A hidden `_honey` field quietly drops bot submissions before either request.
+Hero dark with orange ripple rings behind collage. `.contact-body` dark with cream form, orange guide card and glass support card. On valid submit the form shows “Sending…”, sends the FormSubmit email request, and on email-service success shows the exact “Thank you — your inquiry has been received.” text, resets itself, hides the guide and reveals `.inquiry-success` with a check mark and a “Send another inquiry” control. Network/server failure keeps the values in the form and shows the returned message (the one-time activation state is translated into a plain notice); the button re-enables for retry. A hidden `_honey` field quietly drops bot submissions before the request. The class-system POST is currently disabled by user request; no SITE_ID is needed in this email-only stage.
 
 ---
 
@@ -194,9 +194,9 @@ Test viewports: 1440, 1280, 1181/1180, 1100, 1040, 1024, 1000, 981/980, 900, 821
 - RIVET is a **concept brand** for this showcase. Do not call it the legal rename of the original supplier.
 - Manufacturing figures (45,000 m² Fuyong base, 9 SMT lines, 4 DIP lines, 600+ people, 100% AOI, 60+ countries/regions, 3+ checks, standards) are drawn from the supplied reference pack and describe the production platform. Keep the stats note, quality note and footer disclaimer visible in public deployments.
 - Board details come from supplied photos/materials. Unknowns are explicitly labelled. Never fill gaps with invented processor models, voltages, bandwidths, ratings or certifications.
-- Inquiry delivery is intentionally live (per the supplied sxd25 document): keep both requests on valid submit — FormSubmit AJAX to `891406263@qq.com` and POST to `https://inquiry-proxy.cpu152650311.workers.dev/inquiry`. Do not revert to the old local-only RFQ/copy/download flow.
-- The delivery constants live at the top of `initInquiryForm()` in `assets/js/app.js`: `SITE_ID`, `MY_EMAIL`, `ENDPOINT`, `FORMSUBMIT_URL`. The document expects the teacher-assigned two-digit `sxd25-XX`; the student supplied student number `2506010521` instead, so the current fallback is `SITE_ID = 'sxd25-2506010521'`. Replace it once the teacher’s two-digit code is confirmed.
-- FormSubmit needs a one-time activation from the QQ inbox on the first real submission (click the Confirm/Activate link). Keep the consent copy accurate: details go through FormSubmit to the QQ inbox and are recorded in the class inquiry system. Never add a visible `mailto:` link.
+- Inquiry delivery is currently **email-only by user request**: keep the FormSubmit AJAX request to `891406263@qq.com`; do not send the sxd25 class-system POST until a valid teacher-assigned `sxd25-XX` code is provided. The old local-only RFQ/copy/download flow stays retired.
+- The email constant lives at the top of `initInquiryForm()` in `assets/js/app.js`: `MY_EMAIL`, `FORMSUBMIT_URL`. Keep the visible consent/guide copy consistent with email-only delivery; never add a visible `mailto:` link. If the class system is re-enabled later, restore the second POST, SITE_ID, and the two-destination copy together.
+- FormSubmit needs a one-time activation from the QQ inbox on the first real submission (click the Confirm/Activate link). Keep the consent copy accurate: details go through FormSubmit to the QQ inbox.
 - Font licences: `assets/fonts/BricolageGrotesque-OFL.txt`, `assets/fonts/PlusJakartaSans-OFL.txt`.
 
 ---
@@ -205,8 +205,8 @@ Test viewports: 1440, 1280, 1181/1180, 1100, 1040, 1024, 1000, 981/980, 900, 821
 
 - `html-validate`: all 8 HTML pages pass after the inquiry update.
 - v3 regression evidence remains valid for layout/motion/catalogue: 8 unique documents, 15-board filter/search, each series exactly 5 cards and its own FX, 8-link mobile menu, reduced-motion fallback, 25 viewports × 8 pages with no overflow/clipped H1, axe-core **0 violations** on all eight desktop pages + overlays.
-- Inquiry local mock suite passed: validation prevents network calls; valid submit produces both POSTs with the expected bodies, FormSubmit address and class `source`; success text exact and form resets; server rejection keeps values and re-enables button; honeypot drops submission.
-- Live 2026-12-23: FormSubmit AJAX returned HTTP 200 `success:"false"` / “This form needs Activation…”, so the one-time activation email was triggered to the QQ inbox and the owner still needs to click the link. The class endpoint timed out from the local network (workers.dev blocked/reset); from a GitHub Actions runner the same payload got HTTP 200 `success:true`, with `google_sheets:true` and `wechat_pushed:true` (its own `email_sent:false` is unrelated to FormSubmit). CORS allows `POST`, `Content-Type`, origin `*`. Test browser end-to-end on a network/VPN that can reach workers.dev.
+- Inquiry local mock suite (email-only build): validation prevents network calls; valid submit produces one JSON POST to the FormSubmit address with name/email/company/enriched message/_subject/_honey; success text exact and form resets; server rejection keeps values and re-enables button; honeypot drops submission. Axe: 0 violations on initial/success/mobile initial states.
+- Live 2026-12-23: FormSubmit AJAX returned HTTP 200 `success:"false"` / “This form needs Activation…”, so the one-time activation email was triggered to the QQ inbox; the owner still needs to click that link. The class-system request is not part of this build.
 
 ---
 
