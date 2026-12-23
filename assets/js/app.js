@@ -930,21 +930,30 @@
     }
   }
 
-  /* ── RFQ form & local document generation ─────────────────────────── */
-  function initRfqForm() {
-    const rfqForm = $('#rfqForm');
+  /* ── Inquiry form: send to RIVET's QQ inbox and the sxd25 class system ── */
+  function initInquiryForm() {
+    const rfqForm = $('#inquiry-form');
     if (!rfqForm) {
       return;
     }
+
+    // The class document calls for the teacher-assigned sxd25-XX code. The student
+    // supplied student number 2506010521 instead of a two-digit code, so the
+    // sxd25- prefix is kept and the supplied number is used until the code is confirmed.
+    const SITE_ID = 'sxd25-2506010521';
+    const MY_EMAIL = '891406263@qq.com';
+    const ENDPOINT = 'https://inquiry-proxy.cpu152650311.workers.dev/inquiry';
+    const FORMSUBMIT_URL = 'https://formsubmit.co/ajax/' + encodeURIComponent(MY_EMAIL);
+    const SUCCESS_TEXT = 'Thank you — your inquiry has been received.';
     const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-    const rfqGuide = $('#rfqGuide');
-    const rfqResult = $('#rfqResult');
-    const rfqResultTitle = $('#rfqResultTitle');
-    const rfqOutput = $('#rfqOutput');
-    const copyRfq = $('#copyRfq');
-    const downloadRfq = $('#downloadRfq');
-    const copyStatus = $('#copyStatus');
-    const copyStatusDefaultColor = getComputedStyle(copyStatus).color;
+
+    const inquiryGuide = $('#inquiryGuide');
+    const inquirySuccess = $('#inquirySuccess');
+    const sendAnother = $('#sendAnother');
+    const statusEl = $('#inq-status');
+    const submitButton = $('button[type="submit"]', rfqForm);
+    const submitLabel = $('.submit-label', submitButton);
+    const submitLabelDefault = submitLabel ? submitLabel.textContent : 'Send inquiry';
     const errorSummary = $('#formErrorSummary');
     const errorSummaryList = $('#errorSummaryList');
     const fieldName = $('#rfqName');
@@ -955,7 +964,9 @@
     const fieldQuantity = $('#rfqQuantity');
     const fieldMessage = $('#rfqMessage');
     const fieldConsent = $('#rfqConsent');
+    const fieldHoney = $('[name="_honey"]', rfqForm);
     const messageCount = $('#messageCount');
+    let submitting = false;
 
     const validationConfigs = [
       {
@@ -1002,9 +1013,9 @@
       {
         el: fieldConsent,
         errorEl: $('#rfqConsent-error'),
-        label: 'Local-generation confirmation',
+        label: 'Sending confirmation',
         validate: function (value, el) {
-          return el.checked ? '' : 'Please confirm that you understand the RFQ is generated locally and is not sent automatically.';
+          return el.checked ? '' : 'Please confirm that your details may be sent to RIVET’s QQ inbox and the class inquiry system.';
         }
       }
     ];
@@ -1012,17 +1023,21 @@
     function getFieldValue(config) {
       return config.el.type === 'checkbox' ? (config.el.checked ? 'true' : '') : config.el.value;
     }
+
     function validateConfig(config) {
       return config.validate(getFieldValue(config), config.el);
     }
+
     function setFieldError(config, message) {
       config.errorEl.textContent = message;
       config.errorEl.hidden = !message;
       config.el.setAttribute('aria-invalid', message ? 'true' : 'false');
     }
+
     function updateMessageCount() {
       messageCount.textContent = fieldMessage.value.length + ' / 1000';
     }
+
     function showErrorSummary(errors) {
       errorSummaryList.innerHTML = errors.map(function (entry) {
         return '<li><a href="#' + entry.config.el.id + '">' + escapeHTML(entry.config.label + ': ' + entry.message) + '</a></li>';
@@ -1031,59 +1046,30 @@
       errorSummary.focus({ preventScroll: true });
       errorSummary.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'nearest' });
     }
+
     function hideErrorSummary() {
       errorSummary.hidden = true;
       errorSummaryList.innerHTML = '';
     }
-    function pad(number) {
-      return String(number).padStart(2, '0');
+
+    function setStatus(message, state) {
+      statusEl.textContent = message;
+      if (state) {
+        statusEl.dataset.state = state;
+      } else {
+        delete statusEl.dataset.state;
+      }
     }
-    function formatLocalDate(date) {
-      return date.getFullYear() + '-' + pad(date.getMonth() + 1) + '-' + pad(date.getDate()) +
-        ' ' + pad(date.getHours()) + ':' + pad(date.getMinutes());
+
+    function setSubmitting(isSubmitting) {
+      submitting = isSubmitting;
+      submitButton.disabled = isSubmitting;
+      rfqForm.setAttribute('aria-busy', isSubmitting ? 'true' : 'false');
+      if (submitLabel) {
+        submitLabel.textContent = isSubmitting ? 'Sending…' : submitLabelDefault;
+      }
     }
-    function buildRfqReference(date) {
-      return 'RV-' + date.getFullYear() + pad(date.getMonth() + 1) + pad(date.getDate()) +
-        '-' + pad(date.getHours()) + pad(date.getMinutes()) + pad(date.getSeconds());
-    }
-    function buildRfqDocument(data) {
-      const now = new Date();
-      const reference = buildRfqReference(now);
-      const selectedProduct = PRODUCTS.find(function (product) { return product.id === data.productId; });
-      const productLines = selectedProduct
-        ? [selectedProduct.name, 'Product reference: ' + selectedProduct.modelCode]
-        : ['Not sure yet — help me choose'];
-      const lines = [
-        'RIVET · PRODUCT RFQ',
-        '',
-        'RFQ reference: ' + reference,
-        'Generated: ' + formatLocalDate(now),
-        '',
-        '[PRODUCT OF INTEREST]',
-        productLines[0],
-        productLines[1] || '',
-        '',
-        '[ENQUIRY TYPE] ' + data.type,
-        '[ESTIMATED QUANTITY] ' + (data.quantity || 'Not decided yet'),
-        '',
-        '[CONTACT]',
-        'Name: ' + data.name,
-        'Email: ' + data.email,
-        'Company / team: ' + (data.company || 'Not provided'),
-        '',
-        '[REQUIREMENTS]',
-        data.message,
-        '',
-        '----------------------------------------',
-        'This RFQ was generated locally in your browser and has not been uploaded or sent automatically.',
-        'Send it to your RIVET contact through your usual channel.'
-      ];
-      return {
-        reference: reference,
-        text: lines.join('\n'),
-        filename: 'RIVET-RFQ-' + reference.replace(/^RV-/, '') + '-' + (selectedProduct ? selectedProduct.id : 'general') + '.txt'
-      };
-    }
+
     function collectFormData() {
       return {
         name: fieldName.value.trim(),
@@ -1095,52 +1081,86 @@
         message: fieldMessage.value.trim()
       };
     }
-    async function copyText(text) {
-      if (navigator.clipboard && window.isSecureContext) {
-        try {
-          await navigator.clipboard.writeText(text);
-          return true;
-        } catch (error) {
-          // Fall through to the selection fallback for local files or denied clipboard access.
+
+    function buildEmailMessage(data) {
+      const product = PRODUCTS.find(function (item) { return item.id === data.productId; });
+      return [
+        'Product of interest: ' + (product ? product.name + ' (' + product.code + ')' : 'Not sure yet — help me choose'),
+        'Enquiry type: ' + data.type,
+        'Estimated quantity: ' + (data.quantity || 'Not decided yet'),
+        '',
+        'Requirements:',
+        data.message
+      ].join('\n');
+    }
+
+    function fetchWithTimeout(url, options, timeoutMs) {
+      const controller = new AbortController();
+      const timer = window.setTimeout(function () { controller.abort(); }, timeoutMs);
+      return fetch(url, Object.assign({}, options, { signal: controller.signal }))
+        .finally(function () { window.clearTimeout(timer); });
+    }
+
+    function parseJsonSafely(response) {
+      return response.text().then(function (text) {
+        if (!text) {
+          return null;
         }
-      }
-      const helper = document.createElement('textarea');
-      helper.value = text;
-      helper.setAttribute('readonly', '');
-      helper.style.position = 'fixed';
-      helper.style.top = '-1000px';
-      helper.style.left = '-1000px';
-      helper.style.opacity = '0';
-      document.body.appendChild(helper);
-      helper.focus();
-      helper.select();
-      helper.setSelectionRange(0, text.length);
-      let copied = false;
-      try {
-        copied = document.execCommand('copy');
-      } catch (error) {
-        copied = false;
-      }
-      helper.remove();
-      return copied;
+        try {
+          return JSON.parse(text);
+        } catch (error) {
+          return null;
+        }
+      });
     }
-    function showRfqResult() {
-      rfqOutput.textContent = state.rfq.text;
-      rfqGuide.hidden = true;
-      rfqResult.hidden = false;
-      copyStatus.textContent = '';
-      copyStatus.style.color = copyStatusDefaultColor;
-      rfqResultTitle.focus({ preventScroll: true });
-      rfqResult.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'nearest' });
-    }
-    function resetRfqResult() {
-      if (rfqResult.hidden === false) {
-        rfqResult.hidden = true;
-        rfqGuide.hidden = false;
-        copyStatus.textContent = '';
-        copyStatus.style.color = copyStatusDefaultColor;
-        state.rfq = null;
-      }
+
+    function sendInquiry(data) {
+      const message = buildEmailMessage(data);
+      const common = {
+        name: data.name,
+        email: data.email,
+        company: data.company,
+        message: message
+      };
+
+      // ① One email to the RIVET QQ inbox through FormSubmit's AJAX endpoint.
+      const emailRequest = fetchWithTimeout(FORMSUBMIT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(Object.assign({}, common, {
+          _subject: '网站询盘 · ' + data.name
+        }))
+      }, 25000).then(function (response) {
+        return parseJsonSafely(response).then(function (json) {
+          return { ok: response.ok, status: response.status, data: json };
+        });
+      }).catch(function () {
+        return { ok: false, status: 0, data: null };
+      });
+
+      // ② One record in the unified class inquiry system.
+      const systemRequest = fetchWithTimeout(ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          source: SITE_ID,
+          name: common.name,
+          email: common.email,
+          company: common.company,
+          message: common.message,
+          site_url: location.origin,
+          page: location.pathname,
+          _honey: fieldHoney ? fieldHoney.value : ''
+        })
+      }, 25000).then(function (response) {
+        return parseJsonSafely(response).then(function (json) {
+          return { ok: response.ok, status: response.status, data: json };
+        });
+      }).catch(function () {
+        return { ok: false, status: 0, data: null };
+      });
+
+      return Promise.all([emailRequest, systemRequest]);
     }
 
     fieldProduct.innerHTML = '<option value="">Not sure yet — help me choose</option>' + PRODUCTS.map(function (product) {
@@ -1151,8 +1171,11 @@
       fieldProduct.value = requestedProduct;
     }
 
-    rfqForm.addEventListener('submit', function (event) {
+    rfqForm.addEventListener('submit', async function (event) {
       event.preventDefault();
+      if (submitting) {
+        return;
+      }
       const errors = [];
       validationConfigs.forEach(function (config) {
         const message = validateConfig(config);
@@ -1166,10 +1189,48 @@
         return;
       }
       hideErrorSummary();
-      state.rfq = buildRfqDocument(collectFormData());
-      copyStatus.textContent = '';
-      copyStatus.style.color = copyStatusDefaultColor;
-      showRfqResult();
+
+      // Bots that fill the hidden field are quietly ignored.
+      if (fieldHoney && fieldHoney.value.trim()) {
+        rfqForm.reset();
+        updateMessageCount();
+        return;
+      }
+
+      const data = collectFormData();
+      if (inquirySuccess) {
+        inquirySuccess.hidden = true;
+      }
+      if (inquiryGuide) {
+        inquiryGuide.hidden = false;
+      }
+      setStatus('Sending...', 'sending');
+      setSubmitting(true);
+
+      const [emailResult, systemResult] = await sendInquiry(data);
+      setSubmitting(false);
+
+      if (systemResult.ok && systemResult.data && systemResult.data.success) {
+        setStatus(SUCCESS_TEXT, 'success');
+        rfqForm.reset();
+        updateMessageCount();
+        if (inquiryGuide) {
+          inquiryGuide.hidden = true;
+        }
+        if (inquirySuccess) {
+          inquirySuccess.hidden = false;
+          inquirySuccess.focus({ preventScroll: false });
+        }
+        return;
+      }
+
+      let errorMessage = 'Network error — please try again.';
+      if (systemResult.data && typeof systemResult.data.message === 'string' && systemResult.data.message.trim()) {
+        errorMessage = systemResult.data.message;
+      } else if (systemResult.status && systemResult.status !== 0) {
+        errorMessage = 'The inquiry system returned an error (HTTP ' + systemResult.status + '). Please try again.';
+      }
+      setStatus(errorMessage, 'error');
     });
 
     validationConfigs.forEach(function (config) {
@@ -1201,37 +1262,29 @@
         target.focus({ preventScroll: false });
       }
     });
-    copyRfq.addEventListener('click', async function () {
-      if (!state.rfq) {
-        return;
+    rfqForm.addEventListener('input', function () {
+      if (statusEl.dataset.state === 'success') {
+        setStatus('', '');
+        if (inquirySuccess) {
+          inquirySuccess.hidden = true;
+        }
+        if (inquiryGuide) {
+          inquiryGuide.hidden = false;
+        }
       }
-      const copied = await copyText(state.rfq.text);
-      copyStatus.textContent = copied
-        ? 'Copied to clipboard. Paste it into your message to your RIVET contact.'
-        : 'Copy failed. Select the RFQ text above and copy it manually.';
-      copyStatus.style.color = copied ? 'var(--success)' : 'var(--danger)';
-      showToast(copied ? 'RFQ copied' : 'Copy failed — please copy manually');
     });
-    downloadRfq.addEventListener('click', function () {
-      if (!state.rfq) {
-        return;
-      }
-      const blob = new Blob(['\ufeff' + state.rfq.text], { type: 'text/plain;charset=utf-8' });
-      const objectUrl = URL.createObjectURL(blob);
-      const anchor = document.createElement('a');
-      anchor.href = objectUrl;
-      anchor.download = state.rfq.filename;
-      anchor.style.display = 'none';
-      document.body.appendChild(anchor);
-      anchor.click();
-      anchor.remove();
-      window.setTimeout(function () { URL.revokeObjectURL(objectUrl); }, 1200);
-      copyStatus.textContent = 'RFQ downloaded as a .txt file. Send it to your RIVET contact.';
-      copyStatus.style.color = 'var(--success)';
-      showToast('RFQ downloaded');
-    });
-    // Expose reset for the rare case where the URL product changes without a reload.
-    rfqForm._resetRfq = resetRfqResult;
+    if (sendAnother) {
+      sendAnother.addEventListener('click', function () {
+        setStatus('', '');
+        if (inquirySuccess) {
+          inquirySuccess.hidden = true;
+        }
+        if (inquiryGuide) {
+          inquiryGuide.hidden = false;
+        }
+        fieldName.focus({ preventScroll: true });
+      });
+    }
     updateMessageCount();
   }
 
@@ -1242,7 +1295,7 @@
     renderFeatured();
     renderSeriesGrid();
     initProductFilters();
-    initRfqForm();
+    initInquiryForm();
   }
 
   if (document.readyState === 'loading') {

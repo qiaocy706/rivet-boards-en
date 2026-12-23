@@ -108,7 +108,7 @@ Avoid green in all new components. Text on orange must be warm ink `#1A1009`, ne
 | `embedded-connectivity.html` | `page-series page-embedded` | Embedded & Connectivity family | GPS/SD, GSM-A6 + STM32, microstrip antenna | Signal ripple waves |
 | `about.html` | `page-about` | Brand story, timeline, beliefs | inspection portrait + IOTA-Forte + ST Control Board | Twinkling stars, counts, reveal timeline |
 | `quality.html` | `page-quality` | Quality, factory gallery, standards | GKG/YS24 factory + NOTE-Board + INTERRA Blue | Scanning photo band, orbit, counts |
-| `contact.html` | `page-contact` | RFQ builder | TI-AM3359, IOTA Extender, SIM900A SMC | Signal ripples, animated result |
+| `contact.html` | `page-contact` | Live inquiry form (email + class system) | TI-AM3359, IOTA Extender, SIM900A SMC | Signal ripples, sending/success panel |
 
 Rules:
 - **Navigation:** desktop Home / Products / About / Quality / Contact. Products has `aria-current="page"` on `products.html` and each family page (it is the section root). Mobile lists all eight in order; three family links use `.mobile-series-link` compact rows. Mobile menu is scrollable and tested at 390 × 844.
@@ -162,7 +162,7 @@ Same product-card DNA as v2 but warm ivory + orange accents. Cards animate in wi
 Hero is dark cover collage with factory main photo and product proof cards. Then `.quality` dark glass process section, `.factory` cream gallery, `.standards` dark cards, orange closing. Keep `#quality`, `#factory`, `#standards` anchors. `.hero-collage--quality .collage-card--main::after` is the moving scan band.
 
 ### 6.9 Contact page
-Hero dark with orange ripple rings behind collage. `.contact-body` dark with cream form, orange guide card and glass support card. Result card replaces the guide after valid submit; copy/download/success states unchanged.
+Hero dark with orange ripple rings behind collage. `.contact-body` dark with cream form, orange guide card and glass support card. On valid submit the form shows “Sending…”, sends both the FormSubmit email request and the class inquiry POST in parallel, and on class-system success shows the exact “Thank you — your inquiry has been received.” text, resets itself, hides the guide and reveals `.inquiry-success` with a check mark and a “Send another inquiry” control. Network/server failure keeps the values in the form and shows the returned message; the button re-enables for retry. A hidden `_honey` field quietly drops bot submissions before either request.
 
 ---
 
@@ -194,7 +194,9 @@ Test viewports: 1440, 1280, 1181/1180, 1100, 1040, 1024, 1000, 981/980, 900, 821
 - RIVET is a **concept brand** for this showcase. Do not call it the legal rename of the original supplier.
 - Manufacturing figures (45,000 m² Fuyong base, 9 SMT lines, 4 DIP lines, 600+ people, 100% AOI, 60+ countries/regions, 3+ checks, standards) are drawn from the supplied reference pack and describe the production platform. Keep the stats note, quality note and footer disclaimer visible in public deployments.
 - Board details come from supplied photos/materials. Unknowns are explicitly labelled. Never fill gaps with invented processor models, voltages, bandwidths, ratings or certifications.
-- RFQ stays local: keep “not uploaded or sent automatically” in the form, generated text, and result panel. No network POST endpoint without consent/privacy/security review.
+- Inquiry delivery is intentionally live (per the supplied sxd25 document): keep both requests on valid submit — FormSubmit AJAX to `891406263@qq.com` and POST to `https://inquiry-proxy.cpu152650311.workers.dev/inquiry`. Do not revert to the old local-only RFQ/copy/download flow.
+- The delivery constants live at the top of `initInquiryForm()` in `assets/js/app.js`: `SITE_ID`, `MY_EMAIL`, `ENDPOINT`, `FORMSUBMIT_URL`. The document expects the teacher-assigned two-digit `sxd25-XX`; the student supplied student number `2506010521` instead, so the current fallback is `SITE_ID = 'sxd25-2506010521'`. Replace it once the teacher’s two-digit code is confirmed.
+- FormSubmit needs a one-time activation from the QQ inbox on the first real submission (click the Confirm/Activate link). Keep the consent copy accurate: details go through FormSubmit to the QQ inbox and are recorded in the class inquiry system. Never add a visible `mailto:` link.
 - Font licences: `assets/fonts/BricolageGrotesque-OFL.txt`, `assets/fonts/PlusJakartaSans-OFL.txt`.
 
 ---

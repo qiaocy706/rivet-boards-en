@@ -14,7 +14,7 @@
 - **Every cover highlights real products:** each inner-page hero contains a layered collage of real photographed boards (plus factory/people photos where relevant), with floating motion and a pointer-reactive parallax shift. About and Quality mix the original platform photos with actual RIVET product photos.
 - **New home composition:** no left-copy/right-image split. A full-width poster headline is staggered across two lines, with an editorial serif italic accent, a rotating/bobbing stamp and a single wide orange runway beneath it holding the copy card, hero board and quick-spec stack.
 - **More motion, still restrained:** page-specific cover effects, animated black-and-orange collage cards, rotating orbit rings, scanning factory photo, twinkling stars, signal ripple rings, scrolling marquee, scroll progress line, reveal-on-scroll, count-ups and pointer tilt. Reduced-motion is respected throughout.
-- **Preserved functionality:** 15 boards, real photos, spec dialogs, multi-criteria filter/search, local-only RFQ generator, copy/download, mobile navigation, all static and offline-capable.
+- **Live inquiry pipeline:** the contact form now sends each valid submission to RIVET’s QQ inbox through FormSubmit **and** submits it to the sxd25 class inquiry system in parallel. The page stays put, shows “Thank you — your inquiry has been received.”, and clears the form. Browsing the site is still static and offline-capable; only pressing “Send inquiry” makes the two network requests.
 
 ## Pages
 
@@ -27,7 +27,7 @@
 | 05 | `embedded-connectivity.html` | Embedded & Connectivity family | GPS/SD + GSM-A6 + antenna array | Pulsing signal waves and amber accent |
 | 06 | `about.html` | Brand story, timeline and point of view | Inspection photo + IOTA-Forte + ST Control Board | Twinkling stars, counting facts, cream statement panel |
 | 07 | `quality.html` | Quality & Manufacturing | GKG/YS24 factory + NOTE-Board + INTERRA Blue | Scanning light over the factory collage, orbit ring, counters, process list |
-| 08 | `contact.html` | RFQ builder | TI-AM3359 + IOTA Extender + SIM900A SMC | Signal ripple rings, product query prefill, animated result panel |
+| 08 | `contact.html` | Live inquiry form (email + class system) | TI-AM3359 + IOTA Extender + SIM900A SMC | Signal ripple rings, product query prefill, sending/success panel |
 
 The main navigation exposes Home, Products, About, Quality and Contact. The three product-family pages are linked from the home family cards, the Products cover shortcut pills, every page footer, the mobile menu and one another. Products belong to one family (5 + 5 + 5 = 15).
 
@@ -42,10 +42,10 @@ RIVET-BOARDS-EN/
 ├── embedded-connectivity.html  05 Series 03
 ├── about.html                  06 Brand story + beliefs
 ├── quality.html                07 Quality, factory & standards
-├── contact.html                08 RFQ builder
+├── contact.html                08 Live inquiry form
 ├── assets/
 │   ├── css/style.css           Black Ember theme + components + motion
-│   ├── js/app.js               15-board data, filters, series grids, dialog, RFQ, effects
+│   ├── js/app.js               15-board data, filters, series grids, dialog, dual inquiry delivery, effects
 │   ├── fonts/                  Bricolage Grotesque + Plus Jakarta Sans + OFL licences
 │   └── img/                    Original webp photos, RIVET mark, app icon, social card
 ├── design-system/MASTER.md     Tokens, brand, layout, motion and content rules
@@ -88,14 +88,16 @@ Full tokens and rules live in [`design-system/MASTER.md`](design-system/MASTER.m
 - **Embedded & Connectivity:** three concentric signal waves pulse outward behind the hero collage; amber accents; guide cards reveal with 90 ms stagger; product cards animate in.
 - **About:** four twinkling stars surround the portrait-and-board collage; pointer shifts the collage; counters count up once; timeline enters in sequence; hover slide/lift.
 - **Quality:** a soft scan band sweeps down the factory photo; orbit ring adds depth; big quality counts remain readable with reduced motion; process rows and factory photos reveal on scroll.
-- **Contact:** three ripple rings pulse behind the product collage; form focus rings and button hover; result panel rises into place only after valid submission; copy/download feedback.
+- **Contact:** three ripple rings pulse behind the product collage; form focus rings and button hover; `Sending…` state while requests are in flight, then the success panel rises into place with the exact thank-you message; failed submissions keep the form populated and show a retryable error.
 - All pointer-dependent effects run only on fine pointers and switch off for `prefers-reduced-motion: reduce`; animations never block navigation or data entry.
 
 ## Content and disclosure
 
 - RIVET is a **concept brand** for this showcase. It is not a claim that the original supplier changed its trading name. Photos, board details, manufacturing figures, quality process and standards come from the supplied reference materials.
 - Manufacturing figures describe the production platform, not measured performance of any individual board. Confirm certification scope, validity, pricing, availability and official datasheets before commercial use.
-- The RFQ form builds a structured `.txt` document locally in the browser. **It never uploads or sends anything automatically.** Users copy or download it and forward it themselves.
+- **Inquiry delivery is live.** A valid contact submission sends two requests in parallel: (1) FormSubmit AJAX to `891406263@qq.com`; (2) the unified class endpoint `https://inquiry-proxy.cpu152650311.workers.dev/inquiry` with `source`, `name`, `email`, `company`, the enriched `message`, `site_url`, `page` and `_honey`. Nothing is sent until the visitor presses **Send inquiry**.
+- The sxd25 document calls for the teacher-assigned `sxd25-XX` code. The student supplied student number `2506010521` instead of a two-digit code, so the implementation currently uses `SITE_ID = 'sxd25-2506010521'` (same `sxd25-` prefix) until the teacher’s two-digit code is confirmed. Change the constant at the top of `initInquiryForm()` in `assets/js/app.js` when confirmed.
+- FormSubmit requires a one-time activation: the first real submission sends a confirmation email to the QQ inbox; the owner must click **Confirm / Activate** before subsequent visitor inquiries are delivered to the inbox. The class system is not affected by that activation.
 - Some values and limitations are explicitly marked as not stated in the supplied materials. Do not invent unsupported processor/electrical/performance claims.
 - Fonts are self-hosted under the SIL Open Font License; licence texts are in `assets/fonts/`.
 

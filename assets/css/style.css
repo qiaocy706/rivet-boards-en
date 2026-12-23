@@ -7323,3 +7323,95 @@ body {
     height: 338px;
   }
 }
+
+/* ── Live inquiry feedback ─────────────────────────────────────────── */
+.hp-field {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.inquiry-status {
+  min-height: 1.7em;
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.65;
+}
+
+.inquiry-status[data-state="sending"] {
+  color: #94501c;
+}
+
+.inquiry-status[data-state="success"] {
+  color: var(--success);
+}
+
+.inquiry-status[data-state="error"] {
+  color: var(--danger);
+}
+
+.rfq-form[aria-busy="true"] {
+  cursor: progress;
+}
+
+.rfq-form[aria-busy="true"] .btn--submit {
+  cursor: progress;
+  opacity: 0.74;
+}
+
+.inquiry-success:focus {
+  outline: none;
+}
+
+.inquiry-success .success-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  margin-bottom: 18px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--accent);
+  box-shadow: 0 13px 28px rgba(26, 16, 9, 0.23);
+}
+
+.inquiry-success .success-mark .icon {
+  width: 24px;
+  height: 24px;
+  stroke-width: 2.4;
+}
+
+.inquiry-success .eyebrow {
+  margin-bottom: 11px;
+}
+
+.inquiry-success h2 {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.15vw, 2rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.inquiry-success > p:not(.eyebrow) {
+  margin-top: 12px;
+  color: var(--text);
+  font-size: 0.85rem;
+  line-height: 1.78;
+}
+
+.inquiry-success .btn {
+  min-height: 46px;
+  margin-top: 19px;
+  padding-inline: 17px;
+  font-size: 0.81rem;
+}
