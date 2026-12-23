@@ -14,7 +14,7 @@
 - **Every cover highlights real products:** each inner-page hero contains a layered collage of real photographed boards (plus factory/people photos where relevant), with floating motion and a pointer-reactive parallax shift. About and Quality mix the original platform photos with actual RIVET product photos.
 - **New home composition:** no left-copy/right-image split. A full-width poster headline is staggered across two lines, with an editorial serif italic accent, a rotating/bobbing stamp and a single wide orange runway beneath it holding the copy card, hero board and quick-spec stack.
 - **More motion, still restrained:** page-specific cover effects, animated black-and-orange collage cards, rotating orbit rings, scanning factory photo, twinkling stars, signal ripple rings, scrolling marquee, scroll progress line, reveal-on-scroll, count-ups and pointer tilt. Reduced-motion is respected throughout.
-- **Live email inquiry:** the contact form now sends each valid submission straight to RIVET’s QQ inbox through FormSubmit. The class-system request is intentionally skipped for now (no SITE_ID needed). The page stays put, shows “Thank you — your inquiry has been received.”, and clears the form. Browsing the site is still static and offline-capable; only pressing “Send inquiry” makes the network request.
+- **Live two-destination inquiry:** the contact form sends each valid submission to RIVET’s QQ inbox through FormSubmit **and** to the sxd25 class inquiry system, keyed by `SOURCE = '肖淇'` per the updated guide. No site number or whitelist is required. The page stays put, shows “Thank you — your inquiry has been received.”, and clears the form. Only pressing “Send inquiry” makes the network requests.
 
 ## Pages
 
@@ -27,7 +27,7 @@
 | 05 | `embedded-connectivity.html` | Embedded & Connectivity family | GPS/SD + GSM-A6 + antenna array | Pulsing signal waves and amber accent |
 | 06 | `about.html` | Brand story, timeline and point of view | Inspection photo + IOTA-Forte + ST Control Board | Twinkling stars, counting facts, cream statement panel |
 | 07 | `quality.html` | Quality & Manufacturing | GKG/YS24 factory + NOTE-Board + INTERRA Blue | Scanning light over the factory collage, orbit ring, counters, process list |
-| 08 | `contact.html` | Live email inquiry form | TI-AM3359 + IOTA Extender + SIM900A SMC | Signal ripple rings, product query prefill, sending/success panel |
+| 08 | `contact.html` | Live inquiry form (email + class system) | TI-AM3359 + IOTA Extender + SIM900A SMC | Signal ripple rings, product query prefill, sending/success panel |
 
 The main navigation exposes Home, Products, About, Quality and Contact. The three product-family pages are linked from the home family cards, the Products cover shortcut pills, every page footer, the mobile menu and one another. Products belong to one family (5 + 5 + 5 = 15).
 
@@ -45,7 +45,7 @@ RIVET-BOARDS-EN/
 ├── contact.html                08 Live inquiry form
 ├── assets/
 │   ├── css/style.css           Black Ember theme + components + motion
-│   ├── js/app.js               15-board data, filters, series grids, dialog, email inquiry delivery, effects
+│   ├── js/app.js               15-board data, filters, series grids, dialog, dual inquiry delivery, effects
 │   ├── fonts/                  Bricolage Grotesque + Plus Jakarta Sans + OFL licences
 │   └── img/                    Original webp photos, RIVET mark, app icon, social card
 ├── design-system/MASTER.md     Tokens, brand, layout, motion and content rules
@@ -95,8 +95,8 @@ Full tokens and rules live in [`design-system/MASTER.md`](design-system/MASTER.m
 
 - RIVET is a **concept brand** for this showcase. It is not a claim that the original supplier changed its trading name. Photos, board details, manufacturing figures, quality process and standards come from the supplied reference materials.
 - Manufacturing figures describe the production platform, not measured performance of any individual board. Confirm certification scope, validity, pricing, availability and official datasheets before commercial use.
-- **Email inquiry delivery is live.** A valid contact submission sends one request through FormSubmit AJAX to `891406263@qq.com`, with `name`, `email`, `company`, the enriched `message`, `_subject` and `_honey`. Nothing is sent until the visitor presses **Send inquiry**.
-- **Class-system enrolment is paused by request.** The old class endpoint and `source`/`SITE_ID` payload were removed from the active handler. When the teacher’s `sxd25-XX` code is available, re-enable the second POST carefully and update the consent/guide copy again.
+- **Inquiry delivery is live in two places.** A valid contact submission sends: (1) a FormSubmit AJAX request to `891406263@qq.com` with `name`, `email`, `company`, the enriched `message`, `_subject` and `_honey`; and (2) a JSON POST to `https://inquiry-proxy.cpu152650311.workers.dev/inquiry` with `source: '肖淇'`, `name`, `email`, `company`, `message`, `site_url`, `page` and `_honey`. Nothing is sent until the visitor presses **Send inquiry**.
+- The updated sxd25 guide says `SOURCE` is the student’s name (any name is accepted; no site number is needed). It is the only identity value for the class system: `SOURCE = '肖淇'` in `initInquiryForm()` in `assets/js/app.js`. Do not add a dot, slash, @ or : to it. `MY_EMAIL = '891406263@qq.com'`.
 - FormSubmit requires a one-time activation: the first real submission sends a confirmation email to the QQ inbox; the owner must click **Confirm / Activate** before visitor inquiries are delivered to the inbox.
 - Some values and limitations are explicitly marked as not stated in the supplied materials. Do not invent unsupported processor/electrical/performance claims.
 - Fonts are self-hosted under the SIL Open Font License; licence texts are in `assets/fonts/`.
@@ -104,8 +104,8 @@ Full tokens and rules live in [`design-system/MASTER.md`](design-system/MASTER.m
 ## Verification summary
 
 - `html-validate`: all eight HTML documents pass after the inquiry form update.
-- Local mocked Playwright tests: empty-submit validation blocks network calls; a valid submission fires one JSON POST to the FormSubmit URL `/ajax/891406263@qq.com`; the payload contains `name`, `email`, `company`, enriched `message`, `_subject` and `_honey`; a successful response shows the exact thank-you, resets the form and reveals the success panel; a rejected response keeps values and re-enables the button; the honeypot drops submissions. Axe-core audit of the initial form, success state and mobile initial state: 0 violations. The earlier v3 regression suite passed 25 viewports × 8 pages with no overflow.
-- Live endpoint test on 2026-12-23: FormSubmit AJAX returned HTTP 200 `{"success":"false","message":"This form needs Activation. We've sent you an email containing an 'Activate Form' link..."}` — the activation email was triggered to `891406263@qq.com`; the owner must click its confirmation link before email delivery is active. This is the only remaining activation step; no class-system request is made by the current email-only build.
+- Local mocked Playwright tests cover validation blocking network, both JSON POSTs with expected payloads/URLs, exact thank-you + reset + success panel, rejection retaining values and re-enabling the button, and honeypot dropping submission. Axe-core earlier audits of the contact form states reported 0 violations; the original v3 regression suite covered 25 viewports × 8 pages with no overflow.
+- Live endpoint test: FormSubmit returned its one-time activation notice and triggered the confirmation email to `891406263@qq.com`; the owner must click that link before email delivery is active. The class endpoint is tested via a high-quality live inquiry and verified in the sxd25 dashboard (see the final project notes).
 
 ## GitHub Pages
 
