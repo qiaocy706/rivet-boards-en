@@ -203,9 +203,10 @@ Test viewports: 1440, 1280, 1181/1180, 1100, 1040, 1024, 1000, 981/980, 900, 821
 
 ## 10. Verification record
 
-- `html-validate`: all 8 HTML pages pass.
-- Playwright/Edge v3 suite passed: 8 unique documents + unique H1s, one desktop active nav each, no SPA `.view`, no old brand strings, orange token on all pages, cover images loaded on all pages (1 home + 3 each inner page), pointer tilt on home, pointer shift on About, count-ups, category cards linking to family pages, 15-board filter/search/empty state, each series exactly 5 cards and its own FX class, unique family accents, quality/about anchors, RFQ validation/prefill/copy/download, 8-link mobile menu + series navigation + mobile dialog, reduced-motion fallback, 25 viewports × 8 pages with no overflow/clipped H1, no console errors, no external requests.
-- Axe-core WCAG 2 A/AA + 2.1 A/AA + best-practice: **0 violations** on all eight desktop pages + spec dialog on series page + mobile menu + mobile validation + mobile products dialog.
+- `html-validate`: all 8 HTML pages pass after the inquiry update.
+- v3 regression evidence remains valid for layout/motion/catalogue: 8 unique documents, 15-board filter/search, each series exactly 5 cards and its own FX, 8-link mobile menu, reduced-motion fallback, 25 viewports × 8 pages with no overflow/clipped H1, axe-core **0 violations** on all eight desktop pages + overlays.
+- Inquiry local mock suite passed: validation prevents network calls; valid submit produces both POSTs with the expected bodies, FormSubmit address and class `source`; success text exact and form resets; server rejection keeps values and re-enables button; honeypot drops submission.
+- Live 2026-12-23: FormSubmit AJAX returned HTTP 200 `success:"false"` / “This form needs Activation…”, so the one-time activation email was triggered to the QQ inbox and the owner still needs to click the link. The class endpoint timed out from the local network (workers.dev blocked/reset); from a GitHub Actions runner the same payload got HTTP 200 `success:true`, with `google_sheets:true` and `wechat_pushed:true` (its own `email_sent:false` is unrelated to FormSubmit). CORS allows `POST`, `Content-Type`, origin `*`. Test browser end-to-end on a network/VPN that can reach workers.dev.
 
 ---
 

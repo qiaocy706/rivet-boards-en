@@ -103,9 +103,9 @@ Full tokens and rules live in [`design-system/MASTER.md`](design-system/MASTER.m
 
 ## Verification summary
 
-- `html-validate`: all eight HTML documents pass.
-- Playwright/Edge functional suite: eight unique documents, no hash routing, cover imagery on every page, eight-item mobile menu, home pointer tilt + counters, 15-board filter/search/empty state, each family page renders its five products, spec dialog focus return, validation summary + inline errors, product query prefill, RFQ copy/download, 25 viewport widths × 8 pages with zero horizontal overflow or clipped H1, reduced-motion fallback, zero console errors/external requests.
-- Axe-core WCAG 2 A/AA + 2.1 A/AA + best-practice scans: **0 violations** on all eight pages plus family spec dialog, mobile menu, mobile validation and mobile spec dialog states.
+- `html-validate`: all eight HTML documents pass after the inquiry form update.
+- Local mocked Playwright tests: empty-submit validation blocks network calls; a valid submission fires both JSON POSTs; the FormSubmit URL is `/ajax/891406263@qq.com`; the class payload has `source=sxd25-2506010521`, `name`, `email`, `company`, enriched `message`, `site_url`, `page`, `_honey`; successful class response shows the exact thank-you, resets the form and reveals the success panel; a rejected class response keeps values and re-enables the button; the honeypot drops submissions. The earlier v3 regression suite passed 25 viewports × 8 pages with no overflow and axe-core **0 violations** on all eight pages and overlays.
+- Live endpoint test on 2026-12-23: FormSubmit AJAX returned HTTP 200 `{"success":"false","message":"This form needs Activation. We've sent you an email containing an 'Activate Form' link..."}` — the activation email was triggered to `891406263@qq.com`; the owner must click its confirmation link before email delivery is active. The class endpoint timed out from this local network because `workers.dev` is blocked here; the same payload sent from a GitHub Actions runner received HTTP 200 `{"success":true,"message":"询盘已收到，我们会尽快回复！","debug":{"google_sheets":true,"email_sent":false,"wechat_pushed":true,...}}`. Its CORS headers allow `POST` and `Content-Type`. From a network that can reach `workers.dev` (VPN or another connection), the live page will complete both requests; the local browser test could not reach the class endpoint because of that network block, not because of a client error.
 
 ## GitHub Pages
 
