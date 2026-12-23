@@ -1005,7 +1005,7 @@
         validate: function (value) {
           const trimmed = value.trim();
           if (trimmed.length < 10) return 'Describe your requirements in at least 10 characters.';
-          if (trimmed.length > 1000) return 'Please keep the requirements within 1,000 characters.';
+          if (trimmed.length > 2000) return 'Please keep the requirements within 2,000 characters.';
           return '';
         }
       },
@@ -1034,7 +1034,7 @@
     }
 
     function updateMessageCount() {
-      messageCount.textContent = fieldMessage.value.length + ' / 1000';
+      messageCount.textContent = fieldMessage.value.length + ' / 2000';
     }
 
     function showErrorSummary(errors) {
