@@ -1,6 +1,6 @@
 # RIVET — Control / Embedded
 
-**Boards that click.** An original English hardware brand and a self-contained, multi-page product showcase. The current edition is **Black Ember**: charcoal black, signal orange, warm amber and toasted ivory, with product-led covers, a poster-style home composition and eight independent pages.
+**Boards that click.** An original English hardware brand and a self-contained, multi-page product showcase. The current edition is **Black Ember**: charcoal black, signal orange, warm amber and toasted ivory, with product-led covers, a poster-style home composition and ten independent pages.
 
 **Live site:** https://qiaocy706.github.io/rivet-boards-en/  
 **Repository:** https://github.com/qiaocy706/rivet-boards-en
@@ -10,7 +10,7 @@
 ## What is new in v3
 
 - **Black + orange identity:** replaced the green palette with ink black `#0B0807`, vivid signal orange `#FF6B1A`, warm amber `#FFB45C` and cream `#F8F1E8`. The custom RIVET mark, app icon and social share card were recoloured to match.
-- **Eight independent HTML pages instead of four:** the product families now each have their own landing page, and quality/manufacturing moved into its own page. No hash router or hidden-view SPA.
+- **Ten independent HTML pages:** the four original grounds grew into dedicated family, quality and contact pages; this edition adds **FAQ** and **From Inquiry to Shipment**. No hash router or hidden-view SPA.
 - **Every cover highlights real products:** each inner-page hero contains a layered collage of real photographed boards (plus factory/people photos where relevant), with floating motion and a pointer-reactive parallax shift. About and Quality mix the original platform photos with actual RIVET product photos.
 - **New home composition:** no left-copy/right-image split. A full-width poster headline is staggered across two lines, with an editorial serif italic accent, a rotating/bobbing stamp and a single wide orange runway beneath it holding the copy card, hero board and quick-spec stack.
 - **More motion, still restrained:** page-specific cover effects, animated black-and-orange collage cards, rotating orbit rings, scanning factory photo, twinkling stars, signal ripple rings, scrolling marquee, scroll progress line, reveal-on-scroll, count-ups and pointer tilt. Reduced-motion is respected throughout.
@@ -28,8 +28,10 @@
 | 06 | `about.html` | Brand story, timeline and point of view | Inspection photo + IOTA-Forte + ST Control Board | Twinkling stars, counting facts, cream statement panel |
 | 07 | `quality.html` | Quality & Manufacturing | GKG/YS24 factory + NOTE-Board + INTERRA Blue | Scanning light over the factory collage, orbit ring, counters, process list |
 | 08 | `contact.html` | Live inquiry form (email + class system) | TI-AM3359 + IOTA Extender + SIM900A SMC | Signal ripple rings, product query prefill, sending/success panel |
+| 09 | `faq.html` | FAQ — help, ordering and Pad2Pad answers | No photo cover; oversized type, glow orb and question-mark watermark | Three numbered FAQ sections, 25 accordion Q&As, orange Contact us CTA |
+| 10 | `order-process.html` | From Inquiry to Shipment | No photo cover; oversized title and six-step ribbon | Two route cards, five-part PCB brief, orange six-step timeline, Get a Quote CTA |
 
-The main navigation exposes Home, Products, About, Quality and Contact. The three product-family pages are linked from the home family cards, the Products cover shortcut pills, every page footer, the mobile menu and one another. Products belong to one family (5 + 5 + 5 = 15).
+The desktop navigation exposes Home, Products, About, Quality, FAQ, Order process and Contact. The mobile menu also includes the three family pages, for ten entries in total; it scrolls when needed. The three product-family pages are linked from the home family cards, the Products cover shortcut pills, every page footer, the mobile menu and one another. Products belong to one family (5 + 5 + 5 = 15).
 
 ## Folder map
 
@@ -43,8 +45,11 @@ RIVET-BOARDS-EN/
 ├── about.html                  06 Brand story + beliefs
 ├── quality.html                07 Quality, factory & standards
 ├── contact.html                08 Live inquiry form
+├── faq.html                    09 FAQ — 3 sections, 25 answers
+├── order-process.html          10 From inquiry to shipment — 3 sections, 6 steps
 ├── assets/
 │   ├── css/style.css           Black Ember theme + components + motion
+│   ├── css/guides.css          FAQ accordion + order-process page styles
 │   ├── js/app.js               15-board data, filters, series grids, dialog, dual inquiry delivery, effects
 │   ├── fonts/                  Bricolage Grotesque + Plus Jakarta Sans + OFL licences
 │   └── img/                    Original webp photos, RIVET mark, app icon, social card
@@ -59,7 +64,7 @@ No build step is required.
 1. Open `index.html` directly in a browser, **or**
 2. From this folder run `python -m http.server 8080`, then visit `http://localhost:8080/`.
 
-All internal links are relative and include `.html`, so the package works from a local folder, `file://`, or the GitHub Pages project subpath. There are no external scripts, fonts, trackers or API calls.
+All internal links are relative and include `.html`, so the package works from a local folder, `file://`, or the GitHub Pages project subpath. There are no third-party scripts, fonts or trackers loaded. The only network calls are contact-form submissions after the visitor presses Send; the external Pad2Pad reference link on the FAQ opens only when clicked.
 
 ## Brand quick sheet — Black Ember
 
@@ -89,12 +94,15 @@ Full tokens and rules live in [`design-system/MASTER.md`](design-system/MASTER.m
 - **About:** four twinkling stars surround the portrait-and-board collage; pointer shifts the collage; counters count up once; timeline enters in sequence; hover slide/lift.
 - **Quality:** a soft scan band sweeps down the factory photo; orbit ring adds depth; big quality counts remain readable with reduced motion; process rows and factory photos reveal on scroll.
 - **Contact:** three ripple rings pulse behind the product collage; form focus rings and button hover; `Sending…` state while requests are in flight, then the success panel rises into place with the exact thank-you message; failed submissions keep the form populated and show a retryable error.
+- **FAQ:** a single-line poster title sits over a slow orange orb and an outlined question-mark watermark. FAQ rows are native `<details>` accordions with a rotating plus/minus marker; each section uses its own name group so only one answer is open at a time. All answers work without JavaScript.
+- **Order process:** the hero has an oversized one-line title and a six-step ribbon. Below it: two route cards, a five-card PCB brief bento, a copy-ready example and a six-column orange journey timeline that becomes 3 columns and then a vertical timeline on phones. The closing Get a Quote panel anchors to the contact form.
 - All pointer-dependent effects run only on fine pointers and switch off for `prefers-reduced-motion: reduce`; animations never block navigation or data entry.
 
 ## Content and disclosure
 
 - RIVET is a **concept brand** for this showcase. It is not a claim that the original supplier changed its trading name. Photos, board details, manufacturing figures, quality process and standards come from the supplied reference materials.
 - Manufacturing figures describe the production platform, not measured performance of any individual board. Confirm certification scope, validity, pricing, availability and official datasheets before commercial use.
+- The FAQ's **Pad2Pad FAQs** section paraphrases Pad2Pad's published company FAQ (reviewed 25 December 2026) and links to the source. Pad2Pad is an independent PCB manufacturer; the on-page note tells readers to confirm current capabilities, prices and terms with Pad2Pad.
 - **Inquiry delivery is live in two places.** A valid contact submission sends: (1) a FormSubmit AJAX request to `891406263@qq.com` with `name`, `email`, `company`, the enriched `message`, `_subject` and `_honey`; and (2) a JSON POST to `https://inquiry-proxy.cpu152650311.workers.dev/inquiry` with `source: '肖淇'`, `name`, `email`, `company`, `message`, `site_url`, `page` and `_honey`. Nothing is sent until the visitor presses **Send inquiry**.
 - The updated sxd25 guide says `SOURCE` is the student’s name (any name is accepted; no site number is needed). It is the only identity value for the class system: `SOURCE = '肖淇'` in `initInquiryForm()` in `assets/js/app.js`. Do not add a dot, slash, @ or : to it. `MY_EMAIL = '891406263@qq.com'`.
 - FormSubmit requires a one-time activation: the first real submission sends a confirmation email to the QQ inbox; the owner must click **Confirm / Activate** before visitor inquiries are delivered to the inbox. This activation was completed during the 2026-12-23 live test.
@@ -103,13 +111,14 @@ Full tokens and rules live in [`design-system/MASTER.md`](design-system/MASTER.m
 
 ## Verification summary
 
-- `html-validate`: all eight HTML documents pass after the inquiry form update.
+- `html-validate`: all ten HTML documents pass after the FAQ and order-process additions.
+- New-page QA: FAQ has 3 titled content sections with 7 / 8 / 10 Q&As (25 total), all-English copy, one open answer per group, working click + keyboard toggles, section jumps and a Contact us button to `contact.html#inquiry-form`. Order process has 3 titled content sections, the titles Inquiry / Quote / Prototype / Confirmation / Production / Shipment each with one sentence, and a Get a Quote button. Both keep the desktop H1 on one line above 760 px, have no horizontal overflow at 320–1440 px (tested 1440, 1280, 1100, 980, 900, 768, 760, 390, 360, 320), and axe-core reports **0 violations** at 1440, 390 and 360 px in both default and all-open accordion states. All 441 local links resolve; the 10-item mobile menu opens, scrolls and closes as expected.
 - Local mocked Playwright tests cover validation blocking network, both JSON POSTs with expected payloads/URLs, exact thank-you + reset + success panel, rejection retaining values and re-enabling the button, and honeypot dropping submission. Axe-core earlier audits of the contact form states reported 0 violations; the original v3 regression suite covered 25 viewports × 8 pages with no overflow.
 - Live endpoint test: after the one-time activation, the final high-quality submission returned FormSubmit HTTP 200 `{"success":"true","message":"The form was submitted successfully."}` — the email was accepted for delivery to `891406263@qq.com`. The exact captured page payload was posted to the class endpoint, which returned HTTP 200 `success:true`; the authenticated sxd25 portal data (read via `/api/student` after Basic login with account `sxd25`) shows the record with `sid/studentName: 肖淇`, customer name `肖淇`, email `891406263@qq.com`, company `Northbridge Control Works`, message length 1647 and grade **`5 · 优质`**, status `新`.
 
 ## GitHub Pages
 
-Public repo: https://github.com/qiaocy706/rivet-boards-en. GitHub Pages deploys `main` / root with HTTPS. If moving domains or repositories, update canonical and Open Graph URLs in the eight HTML files plus the live links in this README.
+Public repo: https://github.com/qiaocy706/rivet-boards-en. GitHub Pages deploys `main` / root with HTTPS. If moving domains or repositories, update canonical and Open Graph URLs in the ten HTML files plus the live links in this README.
 
 ---
 

@@ -1,10 +1,10 @@
 # RIVET Design System — MASTER
 
-**Version:** 3.0 · Black Ember · RIVET concept identity  
-**Scope:** English multi-page hardware product showcase (8 independent pages)  
+**Version:** 3.1 · Black Ember · RIVET concept identity  
+**Scope:** English multi-page hardware product showcase (10 independent pages)  
 **Live reference:** https://qiaocy706.github.io/rivet-boards-en/
 
-> This edition replaces the green Neon Grove theme. Use the orange/amber brand assets and the new v3 cover components. Keep the eight-page architecture; do not bring back the single-page hash router.
+> This edition replaces the green Neon Grove theme. Use the orange/amber brand assets and the new v3 cover components. Keep the ten-page architecture; do not bring back the single-page hash router.
 
 ---
 
@@ -97,7 +97,7 @@ Avoid green in all new components. Text on orange must be warm ink `#1A1009`, ne
 
 ---
 
-## 5. Eight-page architecture
+## 5. Ten-page architecture
 
 | File | Body class | Role | Primary cover assets | Signature FX |
 | --- | --- | --- | --- | --- |
@@ -109,9 +109,11 @@ Avoid green in all new components. Text on orange must be warm ink `#1A1009`, ne
 | `about.html` | `page-about` | Brand story, timeline, beliefs | inspection portrait + IOTA-Forte + ST Control Board | Twinkling stars, counts, reveal timeline |
 | `quality.html` | `page-quality` | Quality, factory gallery, standards | GKG/YS24 factory + NOTE-Board + INTERRA Blue | Scanning photo band, orbit, counts |
 | `contact.html` | `page-contact` | Live inquiry form (email + class system) | TI-AM3359, IOTA Extender, SIM900A SMC | Signal ripples, sending/success panel |
+| `faq.html` | `page-faq` | FAQ — help, ordering and Pad2Pad questions | Typographic hero + glow orb + outlined `?` watermark | Three accordion groups (7 + 8 + 10 answers), Contact us CTA |
+| `order-process.html` | `page-process` | From inquiry to shipment | Typographic hero + outlined `06` watermark | Six-step ribbon, route cards, brief bento, orange timeline, Get a Quote CTA |
 
 Rules:
-- **Navigation:** desktop Home / Products / About / Quality / Contact. Products has `aria-current="page"` on `products.html` and each family page (it is the section root). Mobile lists all eight in order; three family links use `.mobile-series-link` compact rows. Mobile menu is scrollable and tested at 390 × 844.
+- **Navigation:** desktop Home / Products / About / Quality / FAQ / Order process / Contact. Products has `aria-current="page"` on `products.html` and each family page (it is the section root). Mobile lists all ten in order; three family links use `.mobile-series-link` compact rows. The mobile menu is scrollable (client 844 px / scroll ~958 px at 390 × 844) and includes FAQ and Order process as entries 08 and 09; Contact is 10.
 - **Family links:** Home category cards, Products `.family-jumps`, footer “Board families”, series cross-links (`.series-switcher`), and mobile menu all point to the three real family pages. Do not revert these to `products.html?category=` only.
 - **Series pages:** `#seriesGrid[data-category="industrial|drive|embedded"]` is rendered by JS with exactly five product cards. Each page has three `.series-guide-card` cards, a `.series-note`, a `series-next` switcher and its own closing CTA.
 - **Quality moved:** Quality/factory/standards sections now belong to `quality.html` (`#quality`, `#factory`, `#standards`). `about.html` keeps the story + a cream `.statement-panel` that links to Quality. Update links accordingly.
@@ -164,6 +166,15 @@ Hero is dark cover collage with factory main photo and product proof cards. Then
 ### 6.9 Contact page
 Hero dark with orange ripple rings behind collage. `.contact-body` dark with cream form, orange guide card and glass support card. On valid submit the form shows “Sending…”, sends the FormSubmit email request and the class-system POST in parallel, and on class-system success shows the exact “Thank you — your inquiry has been received.” text, resets itself, hides the guide and reveals `.inquiry-success` with a check mark and a “Send another inquiry” control. Network/server failure keeps the values in the form and shows the returned message; the button re-enables for retry. A hidden `_honey` field quietly drops bot submissions before either request.
 
+### 6.10 FAQ page
+Loaded with `assets/css/guides.css` after the base stylesheet. A full-width `.faq-hero` carries the single-line H1 “Frequently asked questions.” plus `.faq-count` and `.faq-jumps`. Exactly three `.faq-section` content blocks follow: **How can we help?** (cream, 7 Q&As), **What do people ask us?** (dark, 8 Q&As) and **Pad2Pad FAQs** (cream, 10 Q&As). Each block is a two-column `.faq-layout` with a sticky `.faq-intro` heading column and a `.faq-list` of native `<details class="faq-item">` rows. Rows in one section share a `name`, so only one is open at a time; the first answer per section is open by default. Summary text uses Bricolage 700, plus/minus toggle turns orange when open. Pad2Pad answers are paraphrased from its public FAQ with an explicit independence/confirmation note and source link. The section ends with an orange `.faq-cta` with a dark `.btn--ink` labelled “Contact us” pointing to `contact.html#inquiry-form`.
+
+### 6.11 Order process page
+Also loads `guides.css`. `.process-hero` has the single-line H1 “From inquiry to shipment.”, a lead paragraph and a `.process-ribbon` of six anchor chips (the arrows are CSS-generated; hidden when the chips wrap on phones). Exactly three `.process-section` blocks follow:
+1. `#place-order` — **How to place an order?** on cream; two `.order-route` cards for a catalogue board (light) or custom PCB + assembly (dark).
+2. `#pcb-brief` — **How to order PCB.** on dark; `.brief-grid` is a 3 + 2 bento of five `brief-card`s (stack-up, material/finish, assembly, quantities/timing, files/acceptance) and a `.brief-example` quote.
+3. `#journey` — **Six steps from inquiry to shipment.** on an orange gradient; `.order-timeline` contains six `.order-step`s (Inquiry, Quote, Prototype, Confirmation, Production, Shipment), each with one number, one H3 and one sentence. A dark `.process-cta` inside the same section contains the orange “Get a Quote” button targeting `contact.html#inquiry-form`.
+
 ---
 
 ## 7. Motion system
@@ -178,12 +189,15 @@ Hero dark with orange ripple rings behind collage. `.contact-body` dark with cre
 - Pointer effects: `initPointerEffects()` only runs on fine pointers without reduced-motion. It sets `--mx/--my` (spotlight), `--rx/--ry/--gx/--gy` (home board tilt) and `--shift-x/--shift-y` (collage parallax). All reset on pointer leave.
 - Reduced motion: global `animation:none !important; transition:none !important`, reveal content visible, spin/tilt/beams off, instant scroll.
 - Native dialog and menu transitions use zoom/fade with backdrop blur; focus is trapped, Escape closes, focus returns to opener. No autoplaying audio, no cursor replacement, no scroll hijacking.
+- FAQ answers are native `<details>` elements; a 280 ms `faqAnswerIn` opacity/translate fade is the only added keyframe and is disabled by the global reduced-motion rule. Order-process arrows are CSS `::before` content so the link text stays clean for screen readers.
 
 ---
 
 ## 8. Responsive matrix
 
 `1240` brand descriptor hides; `1180` home cover stage tightens columns/gaps; `1080` desktop nav → menu toggle; `1040` collages shrink, categories stack, product grid 2 columns, capability grid 2, contact 1, footer grid adjusts; `980` inner hero stacks, home stage rearranges to board/2-col row, about/quality collages recenter; `940` old foundation breakpoints; `900` series guides single column, switcher rows, statement stacks; `840` closing stacks, filter shell stacks, stats 2-col, product dialog stacks; `720` header CTA hides, contact aside 1-col; `660` product grid 1-col; `560` home poster mobile type, stage single-col, chips hidden, collage/badge scale reductions, other phone typography; `480` standards/footer single-col; `390` final home/series collage width and font adjustments; `370` fallback type.
+
+New-page breakpoints in `guides.css`: **1120** order timeline → 3 columns; **980** FAQ layout stacks and intro un-sticks, brief grid → 2 columns; **760** H1s wrap, FAQ hero/ribbon wrap, route cards → 1 column, timeline → vertical numbered line, CTA panels stack; **560** final mobile paddings and toggle sizes.
 
 Test viewports: 1440, 1280, 1181/1180, 1100, 1040, 1024, 1000, 981/980, 900, 821, 768, 721/700, 600, 561/560, 480, 430, 390, 375, 320 wide + 844×390 and 667×375 landscape. All eight pages had zero horizontal scroll and no clipped H1.
 
@@ -192,6 +206,7 @@ Test viewports: 1440, 1280, 1181/1180, 1100, 1040, 1024, 1000, 981/980, 900, 821
 ## 9. Content & disclosure guardrails
 
 - RIVET is a **concept brand** for this showcase. Do not call it the legal rename of the original supplier.
+- FAQ `Pad2Pad FAQs` answers are summaries of Pad2Pad's public company FAQ (reviewed 25 December 2026). Pad2Pad is an independent PCB manufacturer; keep the on-page note telling readers to confirm current capabilities, prices and terms directly with Pad2Pad, and keep the external source link. These claims belong only to Pad2Pad, not to RIVET.
 - Manufacturing figures (45,000 m² Fuyong base, 9 SMT lines, 4 DIP lines, 600+ people, 100% AOI, 60+ countries/regions, 3+ checks, standards) are drawn from the supplied reference pack and describe the production platform. Keep the stats note, quality note and footer disclaimer visible in public deployments.
 - Board details come from supplied photos/materials. Unknowns are explicitly labelled. Never fill gaps with invented processor models, voltages, bandwidths, ratings or certifications.
 - Inquiry delivery is **live in two places** per the updated “只需要填写名字” sxd25 guide: FormSubmit AJAX to `891406263@qq.com` and POST to `https://inquiry-proxy.cpu152650311.workers.dev/inquiry`. The old local-only RFQ/copy/download flow and the old site-number fallback stay retired.
@@ -203,8 +218,9 @@ Test viewports: 1440, 1280, 1181/1180, 1100, 1040, 1024, 1000, 981/980, 900, 821
 
 ## 10. Verification record
 
-- `html-validate`: all 8 HTML pages pass after the inquiry update.
+- `html-validate`: all 10 HTML pages pass after the FAQ and order-process update.
 - v3 regression evidence remains valid for layout/motion/catalogue: 8 unique documents, 15-board filter/search, each series exactly 5 cards and its own FX, 8-link mobile menu, reduced-motion fallback, 25 viewports × 8 pages with no overflow/clipped H1, axe-core **0 violations** on all eight desktop pages + overlays.
+- New-page QA (v3.1): FAQ = 3 titled sections with 7 / 8 / 10 Q&As (25), exclusive click + keyboard accordions, section jumps, all-English copy, Contact us → `contact.html#inquiry-form`. Order process = 3 titled sections, 6 steps with one sentence each, six-step ribbon duplicates, Get a Quote → `contact.html#inquiry-form`. No horizontal overflow at 1440, 1280, 1100, 980, 760, 390, 360 or 320; H1 stays one line above 760; axe-core **0 violations** at 1440, 390 and 360 px default + all-open states; all 441 local links resolve; mobile menu opens with 10 links and scrolls. The page hero uses H1 only once; FAQ content sections use `.faq-section`, process sections `.process-section`.
 - Inquiry local mock suite: validation prevents network calls; valid submit produces both JSON POSTs with the expected FormSubmit URL and class payload (`source: '肖淇'`); exact success text/reset/success panel; server rejection keeps values and re-enables button; honeypot drops submission. Axe earlier reported 0 violations on contact initial/success/mobile states.
 - Live 2026-12-23: after activation, the polished inquiry returned FormSubmit HTTP 200 `success:"true"` / “The form was submitted successfully.” The same page-captured payload returned HTTP 200 from the class endpoint (`success:true`). Authenticated sxd25 portal data shows a new record: `sid`/`studentName`/customer `name` all `肖淇`, email `891406263@qq.com`, company `Northbridge Control Works`, message length 1647, status `新`, grade **`5 · 优质`**.
 
