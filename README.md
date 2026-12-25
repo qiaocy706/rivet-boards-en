@@ -28,8 +28,8 @@
 | 06 | `about.html` | Brand story, timeline and point of view | Inspection photo + IOTA-Forte + ST Control Board | Twinkling stars, counting facts, cream statement panel |
 | 07 | `quality.html` | Quality & Manufacturing | GKG/YS24 factory + NOTE-Board + INTERRA Blue | Scanning light over the factory collage, orbit ring, counters, process list |
 | 08 | `contact.html` | Live inquiry form (email + class system) | TI-AM3359 + IOTA Extender + SIM900A SMC | Signal ripple rings, product query prefill, sending/success panel |
-| 09 | `faq.html` | FAQ — help, ordering and Pad2Pad answers | No photo cover; oversized type, glow orb and question-mark watermark | Three numbered FAQ sections, 25 accordion Q&As, orange Contact us CTA |
-| 10 | `order-process.html` | From Inquiry to Shipment | No photo cover; oversized title and six-step ribbon | Two route cards, five-part PCB brief, orange six-step timeline, Get a Quote CTA |
+| 09 | `faq.html` | FAQ — help, ordering and Pad2Pad answers | No photo cover; oversized type, glow orb and question-mark watermark | Three numbered FAQ sections, 30 accordion Q&As, orange Contact us CTA |
+| 10 | `order-process.html` | From Inquiry to Shipment | No photo cover; oversized title and six-step ribbon | Guide contents, two route cards, five-part PCB brief, tips, orange six-step timeline, Get a Quote CTA |
 
 The desktop navigation exposes Home, Products, About, Quality, FAQ, Order process and Contact. The mobile menu also includes the three family pages, for ten entries in total; it scrolls when needed. The three product-family pages are linked from the home family cards, the Products cover shortcut pills, every page footer, the mobile menu and one another. Products belong to one family (5 + 5 + 5 = 15).
 
@@ -45,7 +45,7 @@ RIVET-BOARDS-EN/
 ├── about.html                  06 Brand story + beliefs
 ├── quality.html                07 Quality, factory & standards
 ├── contact.html                08 Live inquiry form
-├── faq.html                    09 FAQ — 3 sections, 25 answers
+├── faq.html                    09 FAQ — 3 sections, 30 answers
 ├── order-process.html          10 From inquiry to shipment — 3 sections, 6 steps
 ├── assets/
 │   ├── css/style.css           Black Ember theme + components + motion
@@ -94,8 +94,8 @@ Full tokens and rules live in [`design-system/MASTER.md`](design-system/MASTER.m
 - **About:** four twinkling stars surround the portrait-and-board collage; pointer shifts the collage; counters count up once; timeline enters in sequence; hover slide/lift.
 - **Quality:** a soft scan band sweeps down the factory photo; orbit ring adds depth; big quality counts remain readable with reduced motion; process rows and factory photos reveal on scroll.
 - **Contact:** three ripple rings pulse behind the product collage; form focus rings and button hover; `Sending…` state while requests are in flight, then the success panel rises into place with the exact thank-you message; failed submissions keep the form populated and show a retryable error.
-- **FAQ:** a single-line poster title sits over a slow orange orb and an outlined question-mark watermark. FAQ rows are native `<details>` accordions with a rotating plus/minus marker; each section uses its own name group so only one answer is open at a time. All answers work without JavaScript.
-- **Order process:** the hero has an oversized one-line title and a six-step ribbon. Below it: two route cards, a five-card PCB brief bento, a copy-ready example and a six-column orange journey timeline that becomes 3 columns and then a vertical timeline on phones. The closing Get a Quote panel anchors to the contact form.
+- **FAQ:** a single-line poster title sits over a slow orange orb and an outlined question-mark watermark. Three long-form reference-style FAQ groups cover board help, ordering and Pad2Pad topics with 10 detailed Q&As each (30 total). Rows are native `<details>` accordions with a rotating plus/minus marker; each section uses its own name group so only one answer is open at a time. Answers include real next steps (contact-form flow, file sharing, quote and order hand-offs) and work without JavaScript.
+- **Order process:** the hero has an oversized one-line title, a six-step ribbon and an **In this guide** contents nav with the three main section links. Below it: two route cards, a “one form / either route” start note, a five-card PCB brief bento, a copy-ready example, practical file-sharing instructions, four order tips and a six-column orange journey timeline (3 columns, then vertical on phones). The closing Get a Quote panel anchors to the contact form.
 - All pointer-dependent effects run only on fine pointers and switch off for `prefers-reduced-motion: reduce`; animations never block navigation or data entry.
 
 ## Content and disclosure
@@ -112,7 +112,7 @@ Full tokens and rules live in [`design-system/MASTER.md`](design-system/MASTER.m
 ## Verification summary
 
 - `html-validate`: all ten HTML documents pass after the FAQ and order-process additions.
-- New-page QA: FAQ has 3 titled content sections with 7 / 8 / 10 Q&As (25 total), all-English copy, one open answer per group, working click + keyboard toggles, section jumps and a Contact us button to `contact.html#inquiry-form`. Order process has 3 titled content sections, the titles Inquiry / Quote / Prototype / Confirmation / Production / Shipment each with one sentence, and a Get a Quote button. Both keep the desktop H1 on one line above 760 px, have no horizontal overflow at 320–1440 px (tested 1440, 1280, 1100, 980, 900, 768, 760, 390, 360, 320), and axe-core reports **0 violations** at 1440, 390 and 360 px in both default and all-open accordion states. All 441 local links resolve; the 10-item mobile menu opens, scrolls and closes as expected.
+- New-page QA: FAQ has 3 titled content sections with 10 / 10 / 10 Q&As (30 total), all-English copy, one open answer per group, working click + keyboard toggles, section jumps and a Contact us button to `contact.html#inquiry-form`. Order process has 3 titled content sections: **How to place an order?**, **How to order PCB.** and **Six steps from inquiry to shipment.**; a 3-link In this guide nav, 4 practical order tips, an accurate explanation of how files are shared after the inquiry, six step titles (Inquiry / Quote / Prototype / Confirmation / Production / Shipment) with one sentence each, and a Get a Quote button. Both keep the desktop H1 on one line above 760 px, have no horizontal overflow at 320–1440 px (tested 1440, 1280, 1100, 980, 900, 768, 760, 390, 360, 320), and axe-core reports **0 violations** at 1440, 390 and 360 px in both default and all-open accordion states. Local links resolve; the 10-item mobile menu opens, scrolls and closes as expected.
 - Local mocked Playwright tests cover validation blocking network, both JSON POSTs with expected payloads/URLs, exact thank-you + reset + success panel, rejection retaining values and re-enabling the button, and honeypot dropping submission. Axe-core earlier audits of the contact form states reported 0 violations; the original v3 regression suite covered 25 viewports × 8 pages with no overflow.
 - Live endpoint test: after the one-time activation, the final high-quality submission returned FormSubmit HTTP 200 `{"success":"true","message":"The form was submitted successfully."}` — the email was accepted for delivery to `891406263@qq.com`. The exact captured page payload was posted to the class endpoint, which returned HTTP 200 `success:true`; the authenticated sxd25 portal data (read via `/api/student` after Basic login with account `sxd25`) shows the record with `sid/studentName: 肖淇`, customer name `肖淇`, email `891406263@qq.com`, company `Northbridge Control Works`, message length 1647 and grade **`5 · 优质`**, status `新`.
 
