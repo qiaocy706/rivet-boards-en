@@ -7415,3 +7415,26 @@ body {
   padding-inline: 17px;
   font-size: 0.81rem;
 }
+
+/* ── Navigation fit after adding Shipping and Quote ─────────────────────── */
+/* Nine primary links plus the quote CTA need a little more room. Hide the
+   descriptor earlier and switch to the menu before the links can collide. */
+@media (max-width: 1320px) {
+  .brand-tag {
+    display: none;
+  }
+}
+
+@media (max-width: 1180px) {
+  .desktop-nav {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .header-actions {
+    margin-left: auto;
+  }
+}
