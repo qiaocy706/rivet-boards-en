@@ -1,6 +1,6 @@
 /* ==========================================================================
-   RIVET — FAQ + order process pages
-   Loaded after style.css on faq.html and order-process.html only.
+   RIVET — FAQ + How It Works pages
+   Loaded after style.css on faq.html and how-it-works.html only.
    ========================================================================== */
 
 /* ── Shared hero treatments ─────────────────────────────────────────── */
@@ -1632,5 +1632,93 @@
 @media (min-width: 981px) and (max-height: 860px) {
   .faq-intro {
     position: static;
+  }
+}
+
+/* How It Works: oversized short title + typical timing overview */
+.process-hero h1 {
+  font-size: clamp(4rem, 10vw, 10rem);
+  letter-spacing: -0.06em;
+}
+
+.journey-timing {
+  margin-bottom: 32px;
+  padding: 24px 26px 22px;
+  border: 1px solid rgba(40, 20, 9, 0.18);
+  border-radius: 22px;
+  background: rgba(255, 247, 235, 0.28);
+}
+
+.journey-timing-label {
+  display: block;
+  margin-bottom: 16px;
+  color: #55250b;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+}
+
+.journey-timing-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.journey-timing-grid > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-left: 16px;
+  border-left: 2px solid rgba(65, 30, 12, 0.24);
+}
+
+.journey-timing-grid span {
+  color: #6f3516;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.journey-timing-grid strong {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1.9vw, 1.72rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+.journey-timing > p {
+  margin-top: 17px;
+  color: #4f2712;
+  font-size: 0.83rem;
+  font-weight: 500;
+  line-height: 1.7;
+}
+
+@media (max-width: 980px) {
+  .journey-timing-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 16px;
+  }
+}
+
+@media (max-width: 560px) {
+  .journey-timing {
+    padding: 21px 20px;
+  }
+
+  .journey-timing-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .journey-timing-grid > div {
+    padding-left: 13px;
+  }
+
+  .journey-timing-grid strong {
+    white-space: normal;
   }
 }
