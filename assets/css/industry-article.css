@@ -1,0 +1,538 @@
+/* ==========================================================================
+   RIVET — Industry Field Notes (two industry subpages)
+   Loaded after industries.css on factory-automation.html and
+   building-monitoring.html. Long-form editorial guide, no card grids.
+   ========================================================================== */
+
+.industry-jumps {
+  margin-top: 28px;
+}
+
+.industry-essay {
+  padding: clamp(52px, 6vw, 92px) 0 clamp(58px, 6.5vw, 96px);
+  background:
+    radial-gradient(620px 430px at 100% 8%, rgba(255, 167, 95, 0.13), transparent 68%),
+    var(--cream);
+  color: #302217;
+}
+
+.industry-essay-wrap {
+  display: grid;
+  grid-template-columns: 172px minmax(0, 860px);
+  justify-content: center;
+  align-items: start;
+  gap: clamp(40px, 5.4vw, 84px);
+}
+
+/* Sticky margin rail — a field-guide table of contents. */
+.industry-rail {
+  position: sticky;
+  top: calc(var(--header-h) + 30px);
+  min-width: 0;
+  padding-top: 5px;
+}
+
+.industry-rail-title {
+  color: #8a512b;
+  font-size: 0.61rem;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.125em;
+}
+
+.industry-rail nav {
+  display: grid;
+  margin-top: 17px;
+  border-top: 1px solid rgba(70, 38, 14, 0.19);
+}
+
+.industry-rail nav a {
+  display: grid;
+  grid-template-columns: 27px minmax(0, 1fr);
+  gap: 7px;
+  padding: 14px 0 15px;
+  border-bottom: 1px solid rgba(70, 38, 14, 0.15);
+  color: #594332;
+  font-size: 0.79rem;
+  font-weight: 600;
+  line-height: 1.48;
+  transition: color 170ms ease;
+}
+
+.industry-rail nav a .mono {
+  padding-top: 1px;
+  color: #a14617;
+  font-size: 0.63rem;
+  font-weight: 700;
+}
+
+.industry-rail nav a:hover {
+  color: #9c3e12;
+}
+
+.industry-rail-note {
+  margin-top: 26px;
+  color: #887362;
+  font-family: var(--font-mono);
+  font-size: 0.61rem;
+  line-height: 1.7;
+  letter-spacing: 0.06em;
+}
+
+.industry-prose {
+  min-width: 0;
+  max-width: 54rem;
+}
+
+.essay-section {
+  padding-top: clamp(42px, 5vw, 70px);
+  border-top: 1px solid rgba(70, 38, 14, 0.19);
+  scroll-margin-top: calc(var(--header-h) + 18px);
+}
+
+.essay-section:first-of-type {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.essay-section .eyebrow {
+  margin-bottom: 14px;
+}
+
+.essay-section h2 {
+  max-width: 48rem;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(2.35rem, 4.05vw, 3.8rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.052em;
+  text-wrap: balance;
+}
+
+.essay-lead {
+  max-width: 48rem;
+  margin-top: 20px;
+  color: #443528;
+  font-size: clamp(1rem, 1.2vw, 1.1rem);
+  line-height: 1.86;
+}
+
+.essay-lead strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.essay-note {
+  margin-top: 23px;
+  padding-left: 16px;
+  border-left: 2px solid var(--accent);
+  color: #695039;
+  font-size: 0.84rem;
+  line-height: 1.82;
+}
+
+.essay-link {
+  display: inline;
+  color: #953c12;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color 170ms ease;
+}
+
+.essay-link:hover {
+  color: #bf531e;
+}
+
+/* Chapter 01 — a ruled board ledger, not cards. Each board is one line
+   in the field guide: number, photograph, name and one practical note. */
+.board-ledger {
+  margin-top: 31px;
+  border-top: 1px solid rgba(70, 38, 14, 0.22);
+}
+
+.board-entry {
+  display: grid;
+  grid-template-columns: 38px 214px minmax(0, 1fr);
+  grid-template-areas: "index photo copy";
+  align-items: center;
+  gap: 24px;
+  padding: 25px 0;
+  border-bottom: 1px solid rgba(70, 38, 14, 0.18);
+}
+
+.board-entry-index {
+  grid-area: index;
+  align-self: start;
+  padding-top: 4px;
+  color: #994014;
+  font-family: var(--font-display);
+  font-size: 1.22rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.board-entry-photo {
+  grid-area: photo;
+  margin: 0;
+  overflow: hidden;
+  aspect-ratio: 10 / 7;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 12px 27px rgba(68, 38, 14, 0.09);
+}
+
+.board-entry-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 550ms var(--ease, cubic-bezier(.2,.72,.2,1));
+}
+
+.board-entry:hover .board-entry-photo img {
+  transform: scale(1.035);
+}
+
+.board-entry-copy {
+  grid-area: copy;
+  min-width: 0;
+}
+
+.board-entry-meta {
+  color: #844b24;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  line-height: 1.6;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+}
+
+.board-entry h3 {
+  margin-top: 6px;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.62rem, 2.25vw, 2.12rem);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.038em;
+}
+
+.board-entry h3 a {
+  display: inline;
+  color: inherit;
+  transition: color 170ms ease;
+}
+
+.board-entry h3 a:hover {
+  color: #9c3f14;
+}
+
+.board-entry h3 .icon {
+  display: inline-block;
+  width: 0.67em;
+  height: 0.67em;
+  margin-left: 5px;
+  color: #ae4b19;
+  vertical-align: 0.06em;
+  transition: transform 170ms ease;
+}
+
+.board-entry h3 a:hover .icon {
+  transform: translate(3px, -3px);
+}
+
+.board-entry-copy > p:last-child {
+  margin-top: 10px;
+  color: #49392c;
+  font-size: 0.92rem;
+  line-height: 1.83;
+}
+
+/* Chapter 02 — an engineering checklist with typographic rules. */
+.field-checks,
+.field-actions {
+  margin: 30px 0 0;
+  padding: 0;
+  border-top: 1px solid rgba(70, 38, 14, 0.22);
+  list-style: none;
+}
+
+.field-checks > li {
+  display: grid;
+  grid-template-columns: 39px minmax(190px, 0.68fr) minmax(0, 1.32fr);
+  grid-template-areas: "index title copy";
+  align-items: start;
+  gap: 21px;
+  padding: 22px 0;
+  border-bottom: 1px solid rgba(70, 38, 14, 0.18);
+}
+
+.field-check-index {
+  grid-area: index;
+  padding-top: 5px;
+  color: #994014;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.field-checks h3 {
+  grid-area: title;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 1.85vw, 1.73rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.032em;
+}
+
+.field-checks p {
+  grid-area: copy;
+  color: #49392c;
+  font-size: 0.9rem;
+  line-height: 1.83;
+}
+
+/* Chapter 03 — three actions, set like large marginal step numbers. */
+.field-actions > li {
+  display: grid;
+  grid-template-columns: 93px minmax(0, 1fr);
+  align-items: start;
+  gap: 25px;
+  padding: 25px 0 26px;
+  border-bottom: 1px solid rgba(70, 38, 14, 0.18);
+}
+
+.field-action-num {
+  color: #c66125;
+  font-family: var(--font-display);
+  font-size: clamp(2.65rem, 4vw, 3.55rem);
+  font-weight: 800;
+  line-height: 0.8;
+  letter-spacing: -0.055em;
+}
+
+.field-actions h3 {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 2.05vw, 1.95rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.036em;
+}
+
+.field-actions p {
+  margin-top: 10px;
+  color: #49392c;
+  font-size: 0.92rem;
+  line-height: 1.83;
+}
+
+/* The one closing action — a full-width dark chapter break, no card. */
+.industry-closing {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(46px, 5.4vw, 78px) 0;
+  border-top: 1px solid rgba(255, 214, 171, 0.13);
+  background:
+    radial-gradient(620px 400px at 100% 0%, rgba(255, 122, 44, 0.27), transparent 68%),
+    linear-gradient(145deg, #0c0906 0%, #17100a 58%, #20150d 100%);
+  color: var(--on-dark);
+}
+
+.industry-closing::after {
+  position: absolute;
+  right: -0.05em;
+  bottom: -0.19em;
+  color: rgba(253, 141, 59, 0.045);
+  font-family: var(--font-display);
+  font-size: clamp(9rem, 20vw, 21rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.1em;
+  content: "NEXT";
+  -webkit-text-stroke: 1.5px rgba(253, 141, 59, 0.14);
+  pointer-events: none;
+  user-select: none;
+}
+
+.industry-closing-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px 44px;
+}
+
+.industry-closing-copy {
+  min-width: 0;
+  max-width: 48rem;
+}
+
+.industry-closing .eyebrow {
+  margin-bottom: 14px;
+  color: #ffbd85;
+}
+
+.industry-closing h2 {
+  color: var(--on-dark);
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 4vw, 3.8rem);
+  font-weight: 800;
+  line-height: 0.97;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.industry-closing p:not(.eyebrow) {
+  max-width: 41rem;
+  margin-top: 14px;
+  color: var(--on-dark-muted);
+  font-size: 0.93rem;
+  line-height: 1.82;
+}
+
+.industry-closing .btn {
+  flex: none;
+}
+
+@media (max-width: 1020px) {
+  .industry-essay-wrap {
+    grid-template-columns: minmax(0, 900px);
+  }
+
+  .industry-rail {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .industry-essay {
+    padding: 46px 0 54px;
+  }
+
+  .essay-section {
+    padding-top: 43px;
+  }
+
+  .essay-section h2 {
+    font-size: clamp(2.15rem, 10vw, 3.2rem);
+    line-height: 0.97;
+  }
+
+  .essay-lead {
+    margin-top: 17px;
+    font-size: 0.98rem;
+    line-height: 1.8;
+  }
+
+  .board-ledger {
+    margin-top: 24px;
+  }
+
+  .board-entry {
+    grid-template-columns: 28px minmax(0, 1fr);
+    grid-template-areas:
+      "index photo"
+      "index copy";
+    align-items: start;
+    column-gap: 13px;
+    row-gap: 14px;
+    padding: 22px 0 24px;
+  }
+
+  .board-entry-index {
+    padding-top: 2px;
+    font-size: 1.05rem;
+  }
+
+  .board-entry-photo {
+    border-radius: 14px;
+  }
+
+  .board-entry h3 {
+    font-size: clamp(1.62rem, 7vw, 2rem);
+  }
+
+  .board-entry-copy > p:last-child {
+    font-size: 0.9rem;
+    line-height: 1.8;
+  }
+
+  .field-checks > li {
+    grid-template-columns: 28px minmax(0, 1fr);
+    grid-template-areas:
+      "index title"
+      "index copy";
+    column-gap: 13px;
+    row-gap: 7px;
+    padding: 21px 0 22px;
+  }
+
+  .field-check-index {
+    padding-top: 3px;
+    font-size: 0.96rem;
+  }
+
+  .field-checks h3 {
+    font-size: clamp(1.4rem, 6vw, 1.7rem);
+  }
+
+  .field-checks p,
+  .field-actions p {
+    font-size: 0.9rem;
+    line-height: 1.8;
+  }
+
+  .field-actions > li {
+    grid-template-columns: 58px minmax(0, 1fr);
+    column-gap: 14px;
+    padding: 23px 0 24px;
+  }
+
+  .field-action-num {
+    font-size: 2.75rem;
+  }
+
+  .field-actions h3 {
+    font-size: clamp(1.5rem, 6vw, 1.8rem);
+  }
+
+  .industry-closing {
+    padding: 46px 0 50px;
+  }
+}
+
+@media (max-width: 520px) {
+  .field-actions > li {
+    grid-template-columns: 48px minmax(0, 1fr);
+    column-gap: 11px;
+  }
+
+  .field-action-num {
+    font-size: 2.35rem;
+  }
+
+  .industry-closing .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .industry-rail nav a,
+  .essay-link,
+  .board-entry-photo img,
+  .board-entry h3 a,
+  .board-entry h3 .icon {
+    transition: none;
+  }
+}

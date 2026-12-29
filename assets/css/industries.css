@@ -1,7 +1,9 @@
 /* ==========================================================================
-   RIVET — Industries We Serve + two industry guide pages
-   Loaded after style.css and guides.css on industries.html,
-   factory-automation.html and building-monitoring.html only.
+   RIVET — Industries We Serve hub + shared industry hero styling
+   Loaded after style.css and guides.css on industries.html and both industry
+   subpages. The subpages' long-form Field Notes article layout lives in
+   industry-article.css (loaded only on factory-automation.html and
+   building-monitoring.html).
    ========================================================================== */
 
 /* ── Hero treatments ───────────────────────────────────────────────────── */
