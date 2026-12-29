@@ -9,7 +9,7 @@
 }
 
 .industry-hero h1 {
-  font-size: clamp(2.55rem, 4.95vw, 4.95rem);
+  font-size: clamp(2.8rem, 5.4vw, 5.4rem);
   line-height: 0.92;
   letter-spacing: -0.048em;
 }
@@ -17,8 +17,8 @@
 .industry-hero .page-lead {
   max-width: 44rem;
   margin-top: 18px;
-  font-size: clamp(0.93rem, 1.03vw, 0.99rem);
-  line-height: 1.76;
+  font-size: clamp(0.99rem, 1.12vw, 1.06rem);
+  line-height: 1.75;
 }
 
 .industry-hero .eyebrow {
@@ -32,7 +32,7 @@
 .industry-jumps a {
   min-height: 40px;
   padding: 7px 13px 8px 10px;
-  font-size: 0.73rem;
+  font-size: 0.76rem;
 }
 
 .industry-essay {
@@ -80,7 +80,7 @@
   padding: 13px 0 14px;
   border-bottom: 1px solid rgba(70, 38, 14, 0.15);
   color: #594332;
-  font-size: 0.73rem;
+  font-size: 0.76rem;
   font-weight: 600;
   line-height: 1.48;
   transition: color 170ms ease;
@@ -130,9 +130,9 @@
   max-width: 48rem;
   color: var(--ink);
   font-family: var(--font-display);
-  font-size: clamp(1.9rem, 3vw, 2.75rem);
+  font-size: clamp(2.05rem, 3.4vw, 3.05rem);
   font-weight: 800;
-  line-height: 0.98;
+  line-height: 0.96;
   letter-spacing: -0.045em;
   text-wrap: balance;
 }
@@ -141,8 +141,8 @@
   max-width: 48rem;
   margin-top: 15px;
   color: #443528;
-  font-size: clamp(0.92rem, 1.05vw, 0.98rem);
-  line-height: 1.76;
+  font-size: clamp(0.99rem, 1.12vw, 1.06rem);
+  line-height: 1.74;
 }
 
 .essay-lead strong {
@@ -155,7 +155,7 @@
   padding-left: 14px;
   border-left: 2px solid var(--accent);
   color: #695039;
-  font-size: 0.76rem;
+  font-size: 0.81rem;
   line-height: 1.7;
 }
 
@@ -232,7 +232,7 @@
 .board-entry-meta {
   color: #844b24;
   font-family: var(--font-mono);
-  font-size: 0.58rem;
+  font-size: 0.6rem;
   font-weight: 700;
   line-height: 1.6;
   letter-spacing: 0.07em;
@@ -243,7 +243,7 @@
   margin-top: 5px;
   color: var(--ink);
   font-family: var(--font-display);
-  font-size: clamp(1.28rem, 1.7vw, 1.56rem);
+  font-size: clamp(1.42rem, 1.9vw, 1.74rem);
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -0.028em;
@@ -276,7 +276,7 @@
 .board-entry-copy > p:last-child {
   margin-top: 8px;
   color: #49392c;
-  font-size: 0.84rem;
+  font-size: 0.89rem;
   line-height: 1.7;
 }
 
@@ -304,7 +304,7 @@
   padding-top: 5px;
   color: #994014;
   font-family: var(--font-display);
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   font-weight: 800;
   line-height: 1.2;
 }
@@ -313,7 +313,7 @@
   grid-area: title;
   color: var(--ink);
   font-family: var(--font-display);
-  font-size: clamp(1.15rem, 1.45vw, 1.38rem);
+  font-size: clamp(1.25rem, 1.63vw, 1.54rem);
   font-weight: 800;
   line-height: 1.15;
   letter-spacing: -0.025em;
@@ -322,7 +322,7 @@
 .field-checks p {
   grid-area: copy;
   color: #49392c;
-  font-size: 0.84rem;
+  font-size: 0.89rem;
   line-height: 1.7;
 }
 
@@ -339,7 +339,7 @@
 .field-action-num {
   color: #c66125;
   font-family: var(--font-display);
-  font-size: clamp(2rem, 3vw, 2.7rem);
+  font-size: clamp(2.25rem, 3.45vw, 3.1rem);
   font-weight: 800;
   line-height: 0.86;
   letter-spacing: -0.055em;
@@ -348,7 +348,7 @@
 .field-actions h3 {
   color: var(--ink);
   font-family: var(--font-display);
-  font-size: clamp(1.24rem, 1.55vw, 1.5rem);
+  font-size: clamp(1.36rem, 1.75vw, 1.67rem);
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -0.03em;
@@ -357,7 +357,7 @@
 .field-actions p {
   margin-top: 8px;
   color: #49392c;
-  font-size: 0.84rem;
+  font-size: 0.89rem;
   line-height: 1.7;
 }
 
@@ -412,7 +412,7 @@
 .industry-closing h2 {
   color: var(--on-dark);
   font-family: var(--font-display);
-  font-size: clamp(1.8rem, 2.9vw, 2.7rem);
+  font-size: clamp(2.05rem, 3.37vw, 3.05rem);
   font-weight: 800;
   line-height: 1.02;
   letter-spacing: -0.035em;
@@ -423,7 +423,7 @@
   max-width: 41rem;
   margin-top: 11px;
   color: var(--on-dark-muted);
-  font-size: 0.86rem;
+  font-size: 0.9rem;
   line-height: 1.72;
 }
 
@@ -443,14 +443,14 @@
 
 @media (max-width: 760px) {
   .industry-hero h1 {
-    font-size: clamp(2.15rem, 9vw, 3.1rem);
+    font-size: clamp(2.35rem, 9.8vw, 3.4rem);
     line-height: 0.96;
   }
 
   .industry-hero .page-lead {
     margin-top: 16px;
-    font-size: 0.92rem;
-    line-height: 1.72;
+    font-size: 0.95rem;
+    line-height: 1.74;
   }
 
   .industry-jumps {
@@ -466,13 +466,13 @@
   }
 
   .essay-section h2 {
-    font-size: clamp(1.68rem, 7.2vw, 2.3rem);
-    line-height: 1;
+    font-size: clamp(1.85rem, 8vw, 2.55rem);
+    line-height: 0.98;
   }
 
   .essay-lead {
     margin-top: 14px;
-    font-size: 0.92rem;
+    font-size: 0.96rem;
     line-height: 1.72;
   }
 
@@ -501,11 +501,11 @@
   }
 
   .board-entry h3 {
-    font-size: clamp(1.28rem, 5.4vw, 1.55rem);
+    font-size: clamp(1.38rem, 5.9vw, 1.68rem);
   }
 
   .board-entry-copy > p:last-child {
-    font-size: 0.84rem;
+    font-size: 0.89rem;
     line-height: 1.7;
   }
 
@@ -521,16 +521,16 @@
 
   .field-check-index {
     padding-top: 3px;
-    font-size: 0.88rem;
+    font-size: 0.92rem;
   }
 
   .field-checks h3 {
-    font-size: clamp(1.15rem, 4.6vw, 1.35rem);
+    font-size: clamp(1.24rem, 5.15vw, 1.48rem);
   }
 
   .field-checks p,
   .field-actions p {
-    font-size: 0.84rem;
+    font-size: 0.89rem;
     line-height: 1.7;
   }
 
@@ -541,11 +541,11 @@
   }
 
   .field-action-num {
-    font-size: 2.2rem;
+    font-size: 2.25rem;
   }
 
   .field-actions h3 {
-    font-size: clamp(1.2rem, 4.8vw, 1.42rem);
+    font-size: clamp(1.3rem, 5.3vw, 1.56rem);
   }
 
   .industry-closing {
@@ -560,7 +560,7 @@
   }
 
   .field-action-num {
-    font-size: 1.95rem;
+    font-size: 2.2rem;
   }
 
   .industry-closing .btn {
