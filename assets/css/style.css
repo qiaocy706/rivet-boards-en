@@ -7417,15 +7417,20 @@ body {
 }
 
 /* ── Navigation fit after adding Shipping and Quote ─────────────────────── */
-/* Nine primary links plus the quote CTA need a little more room. Hide the
-   descriptor earlier and switch to the menu before the links can collide. */
-@media (max-width: 1320px) {
-  .brand-tag {
-    display: none;
-  }
+/* Ten primary links plus the quote CTA need a little more room. Hide the
+   descriptor earlier, keep each link on one line and switch to the menu
+   before the links can collide. */
+.desktop-nav a {
+  white-space: nowrap;
 }
 
-@media (max-width: 1180px) {
+/* With ten primary links the descriptor no longer fits inside the 1280px
+   container at any width, so it stays hidden in the header. */
+.brand-tag {
+  display: none;
+}
+
+@media (max-width: 1280px) {
   .desktop-nav {
     display: none;
   }

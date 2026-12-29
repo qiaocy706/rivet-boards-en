@@ -1,0 +1,526 @@
+/* ==========================================================================
+   RIVET — Industries We Serve + two industry guide pages
+   Loaded after style.css and guides.css on industries.html,
+   factory-automation.html and building-monitoring.html only.
+   ========================================================================== */
+
+/* ── Hero treatments ───────────────────────────────────────────────────── */
+.industries-hero,
+.industry-hero {
+  --family-accent: #ff8c3b;
+  padding-bottom: clamp(52px, 5.4vw, 80px);
+}
+
+.industries-hero .breadcrumb,
+.industry-hero .breadcrumb {
+  margin-bottom: 30px;
+}
+
+.industries-hero h1,
+.industry-hero h1 {
+  color: #f8f2ee;
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 0.88;
+  letter-spacing: -0.055em;
+}
+
+.industries-hero h1 {
+  font-size: clamp(3.05rem, 8vw, 8.2rem);
+  white-space: nowrap;
+}
+
+.industry-hero h1 {
+  font-size: clamp(3rem, 5.9vw, 5.9rem);
+  line-height: 0.9;
+  text-wrap: balance;
+}
+
+.industry-title-line {
+  display: block;
+}
+
+.industries-hero .hero-backdrop::after,
+.industry-hero .hero-backdrop::after {
+  position: absolute;
+  top: -0.13em;
+  right: -0.04em;
+  font-family: var(--font-display);
+  font-size: clamp(14rem, 29vw, 30rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.12em;
+  color: rgba(253, 141, 59, 0.035);
+  -webkit-text-stroke: 1.5px rgba(253, 141, 59, 0.14);
+  pointer-events: none;
+  user-select: none;
+}
+
+.industries-hero .hero-backdrop::after {
+  content: "FIELD";
+}
+
+.industry-hero--factory .hero-backdrop::after {
+  content: "01";
+  right: -0.02em;
+  top: -0.16em;
+}
+
+.industry-hero--building .hero-backdrop::after {
+  content: "02";
+  right: -0.02em;
+  top: -0.16em;
+}
+
+.industries-hero-copy > .page-lead,
+.industry-hero-copy > .page-lead {
+  max-width: 48rem;
+}
+
+.industry-hero-facts,
+.industry-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 25px;
+  padding: 0;
+  list-style: none;
+}
+
+.industry-hero-facts li {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  min-height: 42px;
+  padding: 8px 15px 9px 12px;
+  border: 1px solid var(--line-dark);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.035);
+  color: #e8ded4;
+  font-size: 0.77rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.industry-hero-facts strong {
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.industry-tags li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 39px;
+  padding: 8px 14px;
+  border: 1px solid var(--line-dark);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.035);
+  color: #e8ded4;
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.industry-tags li::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* ── Industries index: four application paths, two guides ───────────────── */
+.industries-index-head,
+.industry-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.62fr);
+  align-items: end;
+  gap: clamp(26px, 4vw, 70px);
+  margin-bottom: clamp(26px, 3.2vw, 40px);
+}
+
+.industries-index-head .eyebrow,
+.industry-heading .eyebrow {
+  margin-bottom: 14px;
+}
+
+.industries-index-head h2,
+.industry-heading h2 {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(2.35rem, 4.45vw, 4.2rem);
+  font-weight: 800;
+  line-height: 0.94;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+
+.section--dark .industry-heading h2 {
+  color: var(--on-dark);
+}
+
+.industries-index-lead,
+.industry-heading-lead {
+  max-width: 34rem;
+  padding-bottom: 5px;
+  color: #604b3b;
+  font-size: 0.94rem;
+  line-height: 1.8;
+}
+
+.section--dark .industry-heading-lead {
+  color: var(--on-dark-muted);
+}
+
+.industry-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.industry-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgba(81, 45, 19, 0.13);
+  border-radius: 28px;
+  background: linear-gradient(145deg, #fffdf9 0%, #ffeadb 100%);
+  color: #392417;
+  box-shadow: 0 18px 44px rgba(73, 42, 18, 0.08);
+  transition: transform 220ms var(--ease, cubic-bezier(.2,.72,.2,1)), border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.industry-card:hover {
+  border-color: rgba(190, 93, 38, 0.62);
+  box-shadow: 0 26px 54px rgba(73, 42, 18, 0.15);
+  transform: translateY(-5px);
+}
+
+.industry-card:focus-visible {
+  outline: 3px solid #7a4e1e;
+  outline-offset: 4px;
+}
+
+.industry-card--dark {
+  border-color: rgba(255, 214, 171, 0.15);
+  background:
+    radial-gradient(380px 250px at 100% 0%, rgba(253, 141, 59, 0.29), transparent 70%),
+    linear-gradient(145deg, #21160e 0%, #17100a 100%);
+  color: var(--on-dark);
+  box-shadow: 0 22px 46px rgba(44, 23, 9, 0.21);
+}
+
+.industry-card--dark:hover {
+  border-color: rgba(255, 171, 111, 0.52);
+}
+
+.industry-card-img {
+  display: block;
+  flex: none;
+  margin: 8px 8px 0;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border-radius: 21px;
+  background: #fff;
+}
+
+.industry-card-img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 550ms var(--ease, cubic-bezier(.2,.72,.2,1));
+}
+
+.industry-card:hover .industry-card-img img {
+  transform: scale(1.04);
+}
+
+.industry-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  padding: 20px clamp(21px, 2.2vw, 30px) clamp(23px, 2.3vw, 31px);
+}
+
+.industry-card-meta {
+  color: #8d4e24;
+  font-size: 0.62rem;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.115em;
+}
+
+.industry-card--dark .industry-card-meta {
+  color: #ffbd85;
+}
+
+.industry-card h3 {
+  margin-top: 9px;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.78rem, 2.65vw, 2.48rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.industry-card--dark h3 {
+  color: var(--on-dark);
+}
+
+.industry-card-copy {
+  display: block;
+  flex: 1;
+  margin-top: 12px;
+  color: #594534;
+  font-size: 0.92rem;
+  line-height: 1.78;
+}
+
+.industry-card--dark .industry-card-copy {
+  color: #e2d2c4;
+}
+
+.industry-card-guide {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 8px;
+  margin-top: 19px;
+  color: #943c13;
+  font-size: 0.79rem;
+  font-weight: 700;
+  line-height: 1.4;
+  transition: gap 170ms ease;
+}
+
+.industry-card--dark .industry-card-guide {
+  color: #ffbd85;
+}
+
+.industry-card:hover .industry-card-guide {
+  gap: 12px;
+}
+
+.industry-card-guide .icon {
+  width: 15px;
+  height: 15px;
+}
+
+.industries-cta,
+.industry-cta {
+  margin-top: clamp(38px, 5vw, 66px);
+}
+
+/* ── Industry guide pages ───────────────────────────────────────────────── */
+.industry-section {
+  scroll-margin-top: calc(var(--header-h) + 12px);
+}
+
+.industry-shelf {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.industry-shelf .board-shelf-grid {
+  gap: 14px;
+}
+
+.industry-note {
+  max-width: 76rem;
+  margin-top: 21px;
+  padding-left: 16px;
+  border-left: 2px solid var(--accent);
+  color: #74513a;
+  font-size: 0.8rem;
+  line-height: 1.78;
+}
+
+.section--dark .industry-note {
+  color: #d1c0b0;
+}
+
+.industry-priority-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.industry-priority {
+  position: relative;
+  min-width: 0;
+  padding: clamp(23px, 2.4vw, 32px);
+  border: 1px solid rgba(81, 45, 19, 0.13);
+  border-radius: 24px;
+  background: linear-gradient(150deg, #fffdf9 0%, #fff7ee 100%);
+  box-shadow: 0 17px 42px rgba(73, 42, 18, 0.07);
+}
+
+.industry-priority-num,
+.industry-action-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  margin-bottom: 24px;
+  border-radius: 50%;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.industry-priority-num {
+  background: var(--ink);
+  color: var(--accent);
+}
+
+.industry-priority h3,
+.industry-action h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.42rem, 2.05vw, 1.83rem);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+}
+
+.industry-priority h3 {
+  color: var(--ink);
+}
+
+.industry-priority p {
+  margin-top: 13px;
+  color: #594534;
+  font-size: 0.89rem;
+  line-height: 1.8;
+}
+
+.industry-action-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.industry-action {
+  min-width: 0;
+  padding: clamp(23px, 2.35vw, 31px);
+  border: 1px solid var(--line-dark);
+  border-radius: 24px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+  box-shadow: 0 19px 42px rgba(0, 0, 0, 0.15);
+}
+
+.industry-action-num {
+  border: 1px solid rgba(255, 189, 133, 0.34);
+  color: #ffbd85;
+}
+
+.industry-action h3 {
+  color: var(--on-dark);
+}
+
+.industry-action p {
+  margin-top: 13px;
+  color: var(--on-dark-muted);
+  font-size: 0.88rem;
+  line-height: 1.8;
+}
+
+/* ── Responsive ─────────────────────────────────────────────────────────── */
+@media (max-width: 1020px) {
+  .industry-action-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 980px) {
+  .industries-index-head,
+  .industry-heading {
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: 19px;
+  }
+
+  .industries-index-lead,
+  .industry-heading-lead {
+    max-width: 46rem;
+    padding-bottom: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .industries-hero,
+  .industry-hero {
+    padding-bottom: 46px;
+  }
+
+  .industries-hero h1 {
+    font-size: clamp(2.85rem, 14vw, 4.6rem);
+    line-height: 0.92;
+    white-space: normal;
+    text-wrap: balance;
+  }
+
+  .industry-hero h1 {
+    font-size: clamp(2.65rem, 12vw, 4.5rem);
+    line-height: 0.95;
+  }
+
+  .industries-hero .hero-backdrop::after,
+  .industry-hero .hero-backdrop::after {
+    font-size: clamp(12rem, 45vw, 20rem);
+    opacity: 0.76;
+  }
+
+  .industry-hero-facts,
+  .industry-tags {
+    gap: 7px;
+  }
+
+  .industry-hero-facts li,
+  .industry-tags li {
+    font-size: 0.72rem;
+    padding: 7px 12px 8px 10px;
+  }
+
+  .industry-card-grid,
+  .industry-priority-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .industry-hero-facts {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .industry-hero-facts li {
+    min-height: 38px;
+  }
+
+  .industry-card {
+    border-radius: 24px;
+  }
+
+  .industry-card-body {
+    padding-top: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .industry-card,
+  .industry-card-img img,
+  .industry-card-guide {
+    transition: none;
+  }
+}

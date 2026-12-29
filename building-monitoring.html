@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Building Systems &amp; Remote Monitoring | RIVET</title>
+  <meta name="description" content="Building systems and remote monitoring board guide: 24V field wiring, cellular IoT, GPS and data-logging boards, what connected sites care about and how RIVET can help.">
+  <meta name="theme-color" content="#0b0807">
+  <link rel="canonical" href="https://qiaocy706.github.io/rivet-boards-en/building-monitoring.html">
+  <link rel="icon" type="image/svg+xml" href="assets/img/rivet-mark.svg">
+  <link rel="apple-touch-icon" href="assets/img/rivet-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="RIVET">
+  <meta property="og:title" content="How It Works | RIVET">
+  <meta property="og:description" content="Building systems and remote monitoring board guide: 24V field wiring, cellular IoT, GPS and data-logging boards, what connected sites care about and how RIVET can help.">
+  <meta property="og:url" content="https://qiaocy706.github.io/rivet-boards-en/building-monitoring.html">
+  <meta property="og:image" content="https://qiaocy706.github.io/rivet-boards-en/assets/img/rivet-og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How It Works | RIVET">
+  <meta name="twitter:description" content="Building systems and remote monitoring board guide: 24V field wiring, cellular IoT, GPS and data-logging boards, what connected sites care about and how RIVET can help.">
+  <meta name="twitter:image" content="https://qiaocy706.github.io/rivet-boards-en/assets/img/rivet-og.png">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/guides.css">
+  <link rel="stylesheet" href="assets/css/industries.css">
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body class="page-industry page-industry--building trade-guide-page">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+<svg class="svg-sprite" aria-hidden="true" focusable="false" width="0" height="0">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.2 4.2L19 6.5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4.2-4.2M12 15l-4.2-4.2M4 20h16"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.2"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="9" r="2.4"/></symbol>
+    <symbol id="i-chip" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9.5 3v4M14.5 3v4M9.5 17v4M14.5 17v4M3 9.5h4M3 14.5h4M17 9.5h4M17 14.5h4"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h8M18 7h2M4 17h2M12 17h8"/><circle cx="15" cy="7" r="3"/><circle cx="9" cy="17" r="3"/></symbol>
+    <symbol id="i-signal" viewBox="0 0 24 24"><circle cx="12" cy="18" r="1"/><path d="M7.5 14.5a6.4 6.4 0 0 1 9 0M4.2 11a11.1 11.1 0 0 1 15.6 0"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2.8c.9 5.9 2.9 8 8.7 9.2-5.8 1.2-7.8 3.3-8.7 9.2-.9-5.9-2.9-8-8.7-9.2 5.8-1.2 7.8-3.3 8.7-9.2Z"/></symbol>
+  </svg>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark"><img src="assets/img/rivet-mark.svg" width="42" height="42" alt=""></span>
+        <span class="brand-word">RIVET</span>
+        <span class="brand-tag">Control / Embedded</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+          <a href="index.html" data-nav="home">Home</a>
+          <a href="products.html" data-nav="products">Products</a>
+          <a href="about.html" data-nav="about">About</a>
+          <a href="quality.html" data-nav="quality">Quality</a>
+          <a href="faq.html" data-nav="faq">FAQ</a>
+          <a href="how-it-works.html" data-nav="process">How It Works</a>
+          <a href="industries.html" data-nav="industries" aria-current="page">Industries</a>
+          <a href="shipping-delivery.html" data-nav="shipping">Shipping</a>
+          <a href="get-a-quote.html" data-nav="quote">Quote</a>
+          <a href="contact.html" data-nav="contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn--primary btn--small header-cta" href="contact.html">Let’s talk <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-haspopup="dialog" aria-controls="mobileMenu" aria-expanded="false">
+          <svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <dialog class="mobile-menu" id="mobileMenu" aria-labelledby="mobileMenuTitle">
+    <div class="mobile-menu-inner">
+      <div class="mobile-menu-top">
+        <div>
+          <p class="eyebrow">RIVET / Menu</p>
+          <h2 id="mobileMenuTitle">Where to?</h2>
+        </div>
+        <button class="icon-button" type="button" data-close-menu aria-label="Close navigation menu">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+      <nav class="mobile-nav" aria-label="Mobile primary navigation">
+        <a href="index.html"><span class="mono">01</span><span class="mobile-link-copy"><strong>Home</strong><small>Start here</small></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+        <a href="products.html"><span class="mono">02</span><span class="mobile-link-copy"><strong>Products</strong><small>All 15 boards, 3 families</small></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+        <a href="control-boards.html" class="mobile-series-link"><span class="mono">03</span><span class="mobile-link-copy"><strong>Industrial Control</strong><small>Brains for the build</small></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+        <a href="drivers-expansion.html" class="mobile-series-link"><span class="mono">04</span><span class="mobile-link-copy"><strong>Drivers &amp; Expansion</strong><small>Make it move</small></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+        <a href="embedded-connectivity.html" class="mobile-series-link"><span class="mono">05</span><span class="mobile-link-copy"><strong>Embedded &amp; Connectivity</strong><small>Give it a voice</small></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+        <a href="about.html"><span class="mono">06</span><span class="mobile-link-copy"><strong>About</strong><small>The story behind the boards</small></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+        <a href="quality.html"><span class="mono">07</span><span class="mobile-link-copy"><strong>Quality</strong><small>How boards get checked</small></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+        <a href="faq.html"><span class="mono">08</span><span class="mobile-link-copy"><strong>FAQ</strong><small>Quick answers to common questions</small></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+        <a href="how-it-works.html"><span class="mono">09</span><span class="mobile-link-copy"><strong>How It Works</strong><small>Six steps, start to finish</small></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+        <a href="industries.html" aria-current="page"><span class="mono">10</span><span class="mobile-link-copy"><strong>Industries We Serve</strong><small>Where our boards go to work</small></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+        <a href="shipping-delivery.html"><span class="mono">11</span><span class="mobile-link-copy"><strong>Shipping &amp; Delivery</strong><small>Costs, times &amp; tracking</small></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+        <a href="get-a-quote.html"><span class="mono">12</span><span class="mobile-link-copy"><strong>Get a Quote</strong><small>One short quote form</small></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+        <a href="contact.html"><span class="mono">13</span><span class="mobile-link-copy"><strong>Contact</strong><small>Say hello, ask anything</small></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+      </nav>
+      <div class="mobile-menu-foot">
+        <p>Not sure which board fits? Tell us what you’re making.</p>
+        <a class="btn btn--primary btn--block" href="contact.html">Let’s talk <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+        <p class="mono mobile-menu-meta">RIVET · CONTROL / EMBEDDED · SHENZHEN</p>
+      </div>
+    </div>
+  </dialog>
+
+  <main id="main-content" tabindex="-1">
+    <section class="page-hero industry-hero industry-hero--building" data-pointer-zone aria-labelledby="building-title">
+      <div class="hero-backdrop" aria-hidden="true">
+        <span class="hero-orb orb-one"></span>
+        <span class="hero-orb orb-two"></span>
+        <span class="hero-grid-lines"></span>
+      </div>
+      <div class="container">
+        <div class="page-intro industry-hero-copy">
+          <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="industries.html">Industries We Serve</a><span aria-hidden="true">/</span><span aria-current="page">Building Systems &amp; Remote Monitoring</span></nav>
+          <p class="eyebrow">Industry guide 02 / Buildings &amp; remote assets</p>
+          <h1 id="building-title"><span class="industry-title-line">Building Systems</span><span class="industry-title-line grad-text">&amp; Remote Monitoring</span></h1>
+          <p class="page-lead">Field wiring, embedded control, cellular links and location data—the building blocks of connected buildings and distributed equipment.</p>
+          <ul class="industry-tags" aria-label="Building and remote monitoring focus areas">
+            <li>24V field wiring</li>
+            <li>Cellular IoT</li>
+            <li>GPS &amp; data logging</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--dark industry-section" id="boards-used" aria-labelledby="building-boards-title">
+      <div class="container">
+        <header class="industry-heading" data-reveal>
+          <div>
+            <p class="eyebrow">01 / Boards in this industry</p>
+            <h2 id="building-boards-title">What boards are used?</h2>
+          </div>
+          <p class="industry-heading-lead">Connected installations need a way to wire field devices, a controller to make decisions, a link to the outside and somewhere to keep data. These four boards cover those building blocks.</p>
+        </header>
+        <div class="board-shelf industry-shelf" role="group" aria-label="Four RIVET boards for building systems and remote monitoring">
+          <div class="board-shelf-head">
+            <span class="mono board-shelf-title">WIRING / CONTROL / LINK / FOUR BUILDING BLOCKS</span>
+            <a class="board-shelf-link" href="products.html">Compare all 15 boards <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+          </div>
+          <div class="board-shelf-grid">
+            <a class="board-card" href="drivers-expansion.html">
+              <span class="board-card-img"><img src="assets/img/note-board-8ch-24v.webp" width="1000" height="700" loading="lazy" decoding="async" alt="NOTE-Board eight-channel 24V distribution board: a long green PCB divided into channel sections with 24V, S and GND markings, plated through-hole termination pads and a NOTE-Board marking at bottom right."></span>
+              <span class="board-card-copy"><span class="board-card-meta"><span class="mono">DX—04</span><span>24V field wiring</span></span><strong>NOTE-Board 8-Channel 24V</strong></span>
+            </a>
+            <a class="board-card" href="embedded-connectivity.html">
+              <span class="board-card-img"><img src="assets/img/gsm-a6-stm32.webp" width="1000" height="700" loading="lazy" decoding="async" alt="GSM-A6 + STM32 IoT communication board: a shaped green PCB with an A6 GSM/GPRS module at left, STM32 controller at centre and TG621S-BD module, RF connector and leads at right."></span>
+              <span class="board-card-copy"><span class="board-card-meta"><span class="mono">EM—01</span><span>Cellular IoT control</span></span><strong>GSM-A6 + STM32</strong></span>
+            </a>
+            <a class="board-card" href="embedded-connectivity.html">
+              <span class="board-card-img"><img src="assets/img/gps-sd-module.webp" width="1000" height="700" loading="lazy" decoding="async" alt="GPS + SD card communication module: a small green PCB with a large square metal shield at its centre, a metal card socket below, and white wire-to-board sockets, headers and side-facing connectors around it."></span>
+              <span class="board-card-copy"><span class="board-card-meta"><span class="mono">EM—03</span><span>Positioning &amp; logging</span></span><strong>GPS + SD Card Module</strong></span>
+            </a>
+            <a class="board-card" href="control-boards.html">
+              <span class="board-card-img"><img src="assets/img/ti-am3359-sim900a.webp" width="1000" height="700" loading="lazy" decoding="async" alt="TI-AM3359 + SIM900A black industrial board photographed on white: the AM3359 processor and Link-PP network transformer sit on the left, with the SIM900A module, MicroSD slot, audio jacks and pin headers on the right."></span>
+              <span class="board-card-copy"><span class="board-card-meta"><span class="mono">IC—02</span><span>Industrial communication</span></span><strong>TI-AM3359 + SIM900A</strong></span>
+            </a>
+          </div>
+        </div>
+        <p class="industry-note" data-reveal>Also in the connectivity line-up: the <a class="text-link" href="embedded-connectivity.html">SIM900A-SMC IoT Development Board</a> and a four-element microstrip patch antenna array for RF work.</p>
+      </div>
+    </section>
+
+    <section class="section section--cream industry-section" id="priorities" aria-labelledby="building-priorities-title">
+      <div class="container">
+        <header class="industry-heading" data-reveal>
+          <div>
+            <p class="eyebrow">02 / Priorities for connected sites</p>
+            <h2 id="building-priorities-title">What this industry cares about</h2>
+          </div>
+          <p class="industry-heading-lead">A connected building or remote asset has to be wired clearly, communicate reliably and keep track of what matters. These are the practical questions to ask.</p>
+        </header>
+        <div class="industry-priority-grid">
+          <article class="industry-priority" data-reveal>
+            <span class="industry-priority-num mono">01</span>
+            <h3>Field wiring that makes sense</h3>
+            <p>NOTE-Board lays out eight 24V distribution channels separately, with 24V, S and GND markings and termination pads. That makes it easier to plan panel wiring and trace a signal channel by channel.</p>
+          </article>
+          <article class="industry-priority" data-reveal>
+            <span class="industry-priority-num mono">02</span>
+            <h3>A link where the asset is</h3>
+            <p>GSM-A6 + STM32 pairs an STM32 controller with an A6 GSM/GPRS module on one board. TI-AM3359 + SIM900A adds an application processor, cellular module, network transformer and memory-card slot. Confirm carrier coverage, SIM needs, antenna design and approvals for your site.</p>
+          </article>
+          <article class="industry-priority" data-reveal>
+            <span class="industry-priority-num mono">03</span>
+            <h3>Location and local records</h3>
+            <p>The GPS + SD Card Communication Module combines positioning with removable data storage for equipment that needs a location and a local log. Check connector, storage and software requirements against the official datasheet.</p>
+          </article>
+          <article class="industry-priority" data-reveal>
+            <span class="industry-priority-num mono">04</span>
+            <h3>Room to integrate</h3>
+            <p>Count the interfaces a site needs: field terminals, cellular, network, card storage or expansion headers. RIVET product cards list the visible processors, modules and connectors so your integrator can shortlist quickly and verify the details.</p>
+          </article>
+        </div>
+        <p class="industry-note" data-reveal>Selection guide only. Cellular coverage, RF performance, storage compatibility, electrical limits and site approvals are application-specific. Confirm them against official datasheets and with your integrator before deployment.</p>
+      </div>
+    </section>
+
+    <section class="section section--dark industry-section" id="what-we-can-do" aria-labelledby="building-do-title">
+      <div class="container">
+        <header class="industry-heading" data-reveal>
+          <div>
+            <p class="eyebrow">03 / Where RIVET fits</p>
+            <h2 id="building-do-title">What we can do</h2>
+          </div>
+          <p class="industry-heading-lead">Start with the boards closest to your system. If the product needs its own form factor, connectors or assembly, send us the brief for a custom route.</p>
+        </header>
+        <div class="industry-action-grid">
+          <article class="industry-action" data-reveal>
+            <span class="industry-action-num mono">01</span>
+            <h3>Pick boards by building block</h3>
+            <p>Use NOTE-Board for 24V field-wire distribution, GSM-A6 + STM32 or TI-AM3359 + SIM900A for controller and communication tasks, and GPS + SD for positioning and local storage.</p>
+          </article>
+          <article class="industry-action" data-reveal>
+            <span class="industry-action-num mono">02</span>
+            <h3>Check the site conditions first</h3>
+            <p>Tell us about power, enclosure, network or SIM needs, the data you want to keep and the target date. We will point to the product-card facts and highlight the electrical, RF and approval details to confirm with the official datasheet and your integrator.</p>
+          </article>
+          <article class="industry-action" data-reveal>
+            <span class="industry-action-num mono">03</span>
+            <h3>Quote a custom build when needed</h3>
+            <p>Send a PCB or assembly brief: quantity, layers, dimensions, board thickness, surface finish, target delivery date and whether you have Gerber files. We will confirm price, lead time and assumptions in writing.</p>
+          </article>
+        </div>
+        <div class="faq-cta industry-cta" data-reveal>
+          <div>
+            <p class="eyebrow">Buildings &amp; remote assets / Next step</p>
+            <h2>Planning a connected building or remote asset?</h2>
+            <p>Tell us what the system needs to control, connect or locate—and where it will be installed. We will help you shortlist a board or quote a custom build.</p>
+          </div>
+          <a class="btn btn--ink" href="get-a-quote.html">Get a Quote <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="footer-logo" href="index.html">
+            <img src="assets/img/rivet-mark.svg" width="46" height="46" alt="">
+            <span>RIVET</span>
+          </a>
+          <p>Boards that click. Friendly tech for whatever you’re building—from your first project to the factory floor.</p>
+        </div>
+        <div class="footer-col">
+          <h2>Explore</h2>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">All boards</a></li>
+            <li><a href="about.html">About RIVET</a></li>
+            <li><a href="quality.html">Quality &amp; manufacturing</a></li>
+            <li><a href="faq.html">FAQ &amp; support</a></li>
+            <li><a href="how-it-works.html">How It Works</a></li>
+            <li><a href="industries.html">Industries We Serve</a></li>
+            <li><a href="shipping-delivery.html">Shipping &amp; Delivery</a></li>
+            <li><a href="get-a-quote.html">Get a Quote</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Board families</h2>
+          <ul>
+            <li><a href="control-boards.html">Industrial Control</a></li>
+            <li><a href="drivers-expansion.html">Drivers &amp; Expansion</a></li>
+            <li><a href="embedded-connectivity.html">Embedded &amp; Connectivity</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Start something</h2>
+          <ul>
+            <li><a href="contact.html">Start an RFQ</a></li>
+            <li><a href="quality.html#quality">Quality &amp; process</a></li>
+            <li><a href="quality.html#factory">Inside the factory</a></li>
+            <li><a href="products.html">Search the lineup</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 RIVET · Control / Embedded</p>
+        <p>RIVET is a concept brand for this showcase. Board photos and manufacturing reference data come from the supplied material pack; confirm specifications, certification scope and availability before purchase.</p>
+      </div>
+    </div>
+    <div class="footer-giant" aria-hidden="true">RIVET<span>.</span></div>
+  </footer>
+
+  <dialog class="product-dialog" id="productDialog" aria-labelledby="productDialogTitle">
+    <div id="productDialogContent"><h2 class="sr-only" id="productDialogTitle">Product specifications</h2></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
