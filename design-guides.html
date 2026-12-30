@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design Guides | RIVET</title>
+  <meta name="description" content="RIVET Design Guides: a practical guide to choosing a four-layer board, matching thickness and surface finish, and planning a prototype before you request a quote.">
+  <meta name="theme-color" content="#0b0807">
+  <link rel="canonical" href="https://qiaocy706.github.io/rivet-boards-en/design-guides.html">
+  <link rel="icon" type="image/svg+xml" href="assets/img/rivet-mark.svg">
+  <link rel="apple-touch-icon" href="assets/img/rivet-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="RIVET">
+  <meta property="og:title" content="How It Works | RIVET">
+  <meta property="og:description" content="RIVET Design Guides: a practical guide to choosing a four-layer board, matching thickness and surface finish, and planning a prototype before you request a quote.">
+  <meta property="og:url" content="https://qiaocy706.github.io/rivet-boards-en/design-guides.html">
+  <meta property="og:image" content="https://qiaocy706.github.io/rivet-boards-en/assets/img/rivet-og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How It Works | RIVET">
+  <meta name="twitter:description" content="RIVET Design Guides: a practical guide to choosing a four-layer board, matching thickness and surface finish, and planning a prototype before you request a quote.">
+  <meta name="twitter:image" content="https://qiaocy706.github.io/rivet-boards-en/assets/img/rivet-og.png">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/guides.css">
+  <link rel="stylesheet" href="assets/css/industry-article.css">
+  <link rel="stylesheet" href="assets/css/learn.css">
+  <script src="assets/js/app.js" defer></script>
+  <script src="assets/js/learn.js" defer></script>
+</head>
+<body class="page-guides learn-page">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+<svg class="svg-sprite" aria-hidden="true" focusable="false" width="0" height="0">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.2 4.2L19 6.5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4.2-4.2M12 15l-4.2-4.2M4 20h16"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.2"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="9" r="2.4"/></symbol>
+    <symbol id="i-chip" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9.5 3v4M14.5 3v4M9.5 17v4M14.5 17v4M3 9.5h4M3 14.5h4M17 9.5h4M17 14.5h4"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h8M18 7h2M4 17h2M12 17h8"/><circle cx="15" cy="7" r="3"/><circle cx="9" cy="17" r="3"/></symbol>
+    <symbol id="i-signal" viewBox="0 0 24 24"><circle cx="12" cy="18" r="1"/><path d="M7.5 14.5a6.4 6.4 0 0 1 9 0M4.2 11a11.1 11.1 0 0 1 15.6 0"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2.8c.9 5.9 2.9 8 8.7 9.2-5.8 1.2-7.8 3.3-8.7 9.2-.9-5.9-2.9-8-8.7-9.2 5.8-1.2 7.8-3.3 8.7-9.2Z"/></symbol>
+  </svg>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark"><img src="assets/img/rivet-mark.svg" width="42" height="42" alt=""></span>
+        <span class="brand-word">RIVET</span>
+        <span class="brand-tag">Control / Embedded</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+          <a href="index.html" data-nav="home">Home</a>
+          <a href="products.html" data-nav="products">Products</a>
+          <a href="about.html" data-nav="about">About</a>
+          <a href="quality.html" data-nav="quality">Quality</a>
+          <a href="faq.html" data-nav="faq">FAQ</a>
+          <a href="how-it-works.html" data-nav="process">How It Works</a>
+          <a href="industries.html" data-nav="industries">Industries</a>
+          <a href="design-guides.html" data-nav="guides" aria-current="page">Guides</a>
+          <a href="blog.html" data-nav="blog">Blog</a>
+          <a href="shipping-delivery.html" data-nav="shipping">Shipping</a>
+          <a href="get-a-quote.html" data-nav="quote">Quote</a>
+          <a href="contact.html" data-nav="contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn--primary btn--small header-cta" href="contact.html">Let’s talk <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-haspopup="dialog" aria-controls="mobileMenu" aria-expanded="false">
+          <svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <dialog class="mobile-menu" id="mobileMenu" aria-labelledby="mobileMenuTitle">
+    <div class="mobile-menu-inner">
+      <div class="mobile-menu-top">
+        <div>
+          <p class="eyebrow">RIVET / Menu</p>
+          <h2 id="mobileMenuTitle">Where to?</h2>
+        </div>
+        <button class="icon-button" type="button" data-close-menu aria-label="Close navigation menu">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+      <nav class="mobile-nav" aria-label="Mobile primary navigation">
+        <a href="index.html"><span class="mono">01</span><span class="mobile-link-copy"><strong>Home</strong><small>Start here</small></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+        <a href="products.html"><span class="mono">02</span><span class="mobile-link-copy"><strong>Products</strong><small>All 15 boards, 3 families</small></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+        <a href="control-boards.html" class="mobile-series-link"><span class="mono">03</span><span class="mobile-link-copy"><strong>Industrial Control</strong><small>Brains for the build</small></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+        <a href="drivers-expansion.html" class="mobile-series-link"><span class="mono">04</span><span class="mobile-link-copy"><strong>Drivers &amp; Expansion</strong><small>Make it move</small></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+        <a href="embedded-connectivity.html" class="mobile-series-link"><span class="mono">05</span><span class="mobile-link-copy"><strong>Embedded &amp; Connectivity</strong><small>Give it a voice</small></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+        <a href="about.html"><span class="mono">06</span><span class="mobile-link-copy"><strong>About</strong><small>The story behind the boards</small></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+        <a href="quality.html"><span class="mono">07</span><span class="mobile-link-copy"><strong>Quality</strong><small>How boards get checked</small></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+        <a href="faq.html"><span class="mono">08</span><span class="mobile-link-copy"><strong>FAQ</strong><small>Quick answers to common questions</small></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+        <a href="how-it-works.html"><span class="mono">09</span><span class="mobile-link-copy"><strong>How It Works</strong><small>Six steps, start to finish</small></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+        <a href="industries.html"><span class="mono">10</span><span class="mobile-link-copy"><strong>Industries We Serve</strong><small>Where our boards go to work</small></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+        <a href="design-guides.html" aria-current="page"><span class="mono">11</span><span class="mobile-link-copy"><strong>Design Guides</strong><small>How to choose &amp; prototype</small></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+        <a href="blog.html"><span class="mono">12</span><span class="mobile-link-copy"><strong>Blog</strong><small>Notes from the bench</small></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+        <a href="shipping-delivery.html"><span class="mono">13</span><span class="mobile-link-copy"><strong>Shipping &amp; Delivery</strong><small>Costs, times &amp; tracking</small></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+        <a href="get-a-quote.html"><span class="mono">14</span><span class="mobile-link-copy"><strong>Get a Quote</strong><small>One short quote form</small></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+        <a href="contact.html"><span class="mono">15</span><span class="mobile-link-copy"><strong>Contact</strong><small>Say hello, ask anything</small></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+      </nav>
+      <div class="mobile-menu-foot">
+        <p>Not sure which board fits? Tell us what you’re making.</p>
+        <a class="btn btn--primary btn--block" href="contact.html">Let’s talk <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+        <p class="mono mobile-menu-meta">RIVET · CONTROL / EMBEDDED · SHENZHEN</p>
+      </div>
+    </div>
+  </dialog>
+
+  <main id="main-content" tabindex="-1">
+    <section class="page-hero learn-hero learn-hero--guides" data-pointer-zone aria-labelledby="guides-title">
+      <div class="hero-backdrop" aria-hidden="true">
+        <span class="hero-orb orb-one"></span>
+        <span class="hero-orb orb-two"></span>
+        <span class="hero-grid-lines"></span>
+      </div>
+      <div class="container">
+        <div class="page-intro learn-hero-copy">
+          <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Design Guides</span></nav>
+          <p class="eyebrow">Design Guides / Selection notes</p>
+          <h1 id="guides-title">Design <span class="grad-text">Guides</span></h1>
+          <p class="page-lead">One practical guide to choosing a 4-layer board, tightening the stack-up and planning a prototype that answers the right questions before you scale.</p>
+          <ul class="learn-facts" aria-label="About this guide">
+            <li><strong>1</strong><span>practical guide</span></li>
+            <li><strong>5</strong><span>sections</span></li>
+            <li><strong>2</strong><span>stack-ups compared</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <article class="industry-essay learn-guide" aria-label="Design guide: four-layer boards and prototypes">
+      <div class="container industry-essay-wrap">
+        <aside class="industry-rail" aria-label="Guide contents">
+          <p class="industry-rail-title mono">DESIGN GUIDE / SELECTION NOTES</p>
+          <nav aria-label="Chapters in this guide">
+            <a href="#start-with-job"><span class="mono">01</span><span>Start with the job</span></a>
+            <a href="#four-layers"><span class="mono">02</span><span>What four layers change</span></a>
+            <a href="#thickness-finish"><span class="mono">03</span><span>Thickness &amp; finish</span></a>
+            <a href="#prototype"><span class="mono">04</span><span>Plan the prototype</span></a>
+            <a href="#brief"><span class="mono">05</span><span>Write the brief</span></a>
+          </nav>
+          <p class="industry-rail-note">RIVET / DESIGN GUIDE 01</p>
+        </aside>
+
+        <div class="industry-prose">
+          <header class="guide-head" data-reveal>
+            <p class="eyebrow">Design guide 01 / 4-layer boards &amp; prototypes</p>
+            <h2 id="guide-article-title">4-layer boards &amp; prototypes: a practical selection guide</h2>
+            <p class="guide-deck">A plain-English way to decide whether four layers are worth it, match thickness and finish to the build, and turn a prototype into a useful answer rather than just a sample.</p>
+            <p class="guide-byline mono">RIVET DESIGN NOTES · DECEMBER 2026 · 5 SECTIONS</p>
+          </header>
+
+          <section class="essay-section" id="start-with-job" aria-labelledby="guide-one-title">
+            <p class="eyebrow">01 / Define the job</p>
+            <h2 id="guide-one-title">Start with the job, then pick the layer count</h2>
+            <p class="guide-section-lead">Before you compare layer counts, write down what the board has to do: how many inputs and outputs, which interfaces it needs, how much space it has and what it plugs into. A four-layer board is a tool for routing and return-path control, not a badge of quality. If a two-layer layout already does the job cleanly, it may be the simpler prototype.</p>
+          </section>
+
+          <section class="essay-section" id="four-layers" aria-labelledby="guide-two-title">
+            <p class="eyebrow">02 / The stack-up</p>
+            <h2 id="guide-two-title">What four layers actually change</h2>
+            <p class="guide-section-lead">Four copper layers give you two outer layers for components and routing and two inner layers for a ground or power plane. A common starting stack-up is signal / ground / power / signal because it can shorten return paths and free up outer-layer space for connectors and components. The trade-off is a more complex stack-up to design, verify and fabricate. Use the sketch below to compare the two starting points.</p>
+            <div class="stack-lab" data-stack-lab data-reveal>
+              <div class="stack-lab-head">
+                <div>
+                  <p class="stack-kicker mono">STACK-UP LAB / SIMPLIFIED</p>
+                  <h3>Compare a starting point</h3>
+                </div>
+                <div class="stack-tabs" role="group" aria-label="Choose a stack-up example">
+                  <button class="stack-tab" type="button" data-stack-tab="two" aria-pressed="false" aria-controls="stack-panel-two">2-layer</button>
+                  <button class="stack-tab" type="button" data-stack-tab="four" aria-pressed="true" aria-controls="stack-panel-four">4-layer</button>
+                </div>
+              </div>
+              <div class="stack-panels">
+                <div class="stack-panel" id="stack-panel-two" data-stack-panel="two" hidden>
+                  <div class="stack-diagram" aria-hidden="true">
+                    <div class="stack-layer">Top copper <span>routing + power</span></div>
+                    <div class="stack-core">Dielectric core</div>
+                    <div class="stack-layer">Bottom copper <span>ground + routing</span></div>
+                  </div>
+                  <p class="stack-caption"><strong>2-layer starting point.</strong> Fewer layers to design and inspect. A good fit when the board is simple and a mostly continuous bottom copper can return the signals.</p>
+                </div>
+                <div class="stack-panel" id="stack-panel-four" data-stack-panel="four">
+                  <div class="stack-diagram" aria-hidden="true">
+                    <div class="stack-layer">Top copper <span>components + routing</span></div>
+                    <div class="stack-layer stack-layer--inner">Inner 1 <span>ground plane</span></div>
+                    <div class="stack-layer stack-layer--inner">Inner 2 <span>power plane</span></div>
+                    <div class="stack-layer">Bottom copper <span>routing</span></div>
+                  </div>
+                  <p class="stack-caption"><strong>4-layer starting point.</strong> More room to route, plus dedicated inner planes that can simplify signal return paths. The trade-off is a more complex stack-up to design, verify and fabricate.</p>
+                </div>
+              </div>
+              <p class="stack-footnote">Simplified illustration only—not a manufacturing specification. Your actual layer order, dielectrics and impedance targets need confirmation with your engineer and fabricator.</p>
+            </div>
+          </section>
+
+          <section class="essay-section" id="thickness-finish" aria-labelledby="guide-three-title">
+            <p class="eyebrow">03 / Mechanical &amp; finish</p>
+            <h2 id="guide-three-title">Match thickness and finish to the build</h2>
+            <p class="guide-section-lead">Board thickness and surface finish affect how the PCB fits and how it assembles. A thickness such as 1.6 mm is common for general work, while thinner or thicker options may suit a specific connector, enclosure or mechanical requirement—so confirm the constraint rather than picking by habit. For the finish, HASL is a familiar solderable option; lead-free HASL covers lead-free assembly; ENIG gives a flat, gold-coloured surface that can suit fine-pitch parts; bare copper is also listed in the quote form. Ask for the finish your assembly process actually needs.</p>
+          </section>
+
+          <section class="essay-section" id="prototype" aria-labelledby="guide-four-title">
+            <p class="eyebrow">04 / The prototype</p>
+            <h2 id="guide-four-title">Treat the prototype as a test, not a formality</h2>
+            <p class="guide-section-lead">A prototype should answer a question. Maybe it is whether the board fits its enclosure, whether the power stage runs the motor, whether the connectors line up or whether the firmware talks to the sensor. Write that question down before you order, choose the quantity you need for bench testing and keep a spare for the build. If the prototype must prove an assembly or thermal behaviour, say so in the brief; the right prototype plan will be different.</p>
+          </section>
+
+          <section class="essay-section" id="brief" aria-labelledby="guide-five-title">
+            <p class="eyebrow">05 / The brief</p>
+            <h2 id="guide-five-title">Turn it into a brief we can quote</h2>
+            <p class="guide-section-lead">When you are ready, send the simplest brief that covers the job: quantity, layer count, dimensions, board thickness, surface finish, target delivery date and whether you already have Gerber files. The <a class="essay-link" href="get-a-quote.html">RIVET quote form</a> asks for those details plus an email address, and choosing “Not sure yet” is fine where a point is still open. We will reply with the missing questions or a written quotation, usually within one to two business days for a complete request. If you want to explore the wider platform behind the boards, our <a class="essay-link" href="quality.html">quality process</a> is a good next stop.</p>
+          </section>
+        </div>
+      </div>
+    </article>
+
+    <div class="industry-closing">
+      <div class="container industry-closing-inner">
+        <div class="industry-closing-copy" data-reveal>
+          <p class="eyebrow">Design guide / Next step</p>
+          <h2>Have a four-layer or prototype decision in front of you?</h2>
+          <p>Tell us what the board needs to do and where you are in the design. We will help with the next useful step—not just a price.</p>
+        </div>
+        <a class="btn btn--primary" href="contact.html#inquiry-form">Send inquiry <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+      </div>
+    </div>
+  </main>
+
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="footer-logo" href="index.html">
+            <img src="assets/img/rivet-mark.svg" width="46" height="46" alt="">
+            <span>RIVET</span>
+          </a>
+          <p>Boards that click. Friendly tech for whatever you’re building—from your first project to the factory floor.</p>
+        </div>
+        <div class="footer-col">
+          <h2>Explore</h2>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">All boards</a></li>
+            <li><a href="about.html">About RIVET</a></li>
+            <li><a href="quality.html">Quality &amp; manufacturing</a></li>
+            <li><a href="faq.html">FAQ &amp; support</a></li>
+            <li><a href="how-it-works.html">How It Works</a></li>
+            <li><a href="industries.html">Industries We Serve</a></li>
+            <li><a href="design-guides.html">Design Guides</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="shipping-delivery.html">Shipping &amp; Delivery</a></li>
+            <li><a href="get-a-quote.html">Get a Quote</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Board families</h2>
+          <ul>
+            <li><a href="control-boards.html">Industrial Control</a></li>
+            <li><a href="drivers-expansion.html">Drivers &amp; Expansion</a></li>
+            <li><a href="embedded-connectivity.html">Embedded &amp; Connectivity</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Start something</h2>
+          <ul>
+            <li><a href="contact.html">Start an RFQ</a></li>
+            <li><a href="quality.html#quality">Quality &amp; process</a></li>
+            <li><a href="quality.html#factory">Inside the factory</a></li>
+            <li><a href="products.html">Search the lineup</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 RIVET · Control / Embedded</p>
+        <p>RIVET is a concept brand for this showcase. Board photos and manufacturing reference data come from the supplied material pack; confirm specifications, certification scope and availability before purchase.</p>
+      </div>
+    </div>
+    <div class="footer-giant" aria-hidden="true">RIVET<span>.</span></div>
+  </footer>
+
+  <dialog class="product-dialog" id="productDialog" aria-labelledby="productDialogTitle">
+    <div id="productDialogContent"><h2 class="sr-only" id="productDialogTitle">Product specifications</h2></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
