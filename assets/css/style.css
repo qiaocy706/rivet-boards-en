@@ -7425,7 +7425,7 @@ body {
 }
 
 .desktop-nav a {
-  padding: 0 12px;
+  padding: 0 10px;
   white-space: nowrap;
 }
 
@@ -7515,4 +7515,61 @@ body {
 .price-handoff-note strong {
   color: #2d2117;
   font-weight: 700;
+}
+
+/* v3.13 — make the calculator discoverable in the primary navigation. */
+.desktop-nav a[data-nav="price"]:not([aria-current="page"]) {
+  color: #ffbe88;
+}
+
+.desktop-nav a[data-nav="price"]:not([aria-current="page"]):hover {
+  color: #fff3e7;
+}
+
+/* v3.13 — company facts in the footer brand column. */
+.footer-company {
+  max-width: 24rem;
+  margin-top: 18px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-company-title {
+  margin-bottom: 9px;
+  color: #ffbd85;
+  font-size: 0.61rem;
+  font-weight: 700;
+  line-height: 1.6;
+  letter-spacing: 0.09em;
+}
+
+.footer-company-list {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+}
+
+.footer-company-list > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 9px;
+}
+
+.footer-company-list dt {
+  color: #bfa994;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 600;
+  line-height: 1.65;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+}
+
+.footer-company-list dd {
+  margin: 0;
+  color: #cbbba9;
+  font-size: 0.74rem;
+  line-height: 1.65;
 }
