@@ -721,3 +721,80 @@
     transition: none;
   }
 }
+
+/* v3.14 — shorter legal pages: one readable column, no contents rail. */
+.legal-page--compact {
+  padding-top: clamp(27px, 3vw, 43px);
+  padding-bottom: clamp(36px, 4vw, 58px);
+}
+
+.legal-layout--single {
+  display: block;
+  max-width: 900px;
+  margin-inline: auto;
+}
+
+.legal-doc--compact {
+  padding: clamp(23px, 3.2vw, 42px);
+}
+
+.legal-doc--compact .legal-doc-intro {
+  padding-bottom: 18px;
+  font-size: clamp(1.16rem, 1.65vw, 1.44rem);
+  line-height: 1.42;
+}
+
+.legal-doc--compact section {
+  margin-top: 0;
+  padding-top: 19px;
+}
+
+.legal-doc--compact section + section {
+  margin-top: 19px;
+}
+
+.legal-doc--compact .legal-kicker {
+  margin-bottom: 5px;
+}
+
+.legal-doc--compact h2 {
+  font-size: clamp(1.58rem, 2.3vw, 2.04rem);
+}
+
+.legal-doc--compact p {
+  margin-top: 9px;
+  font-size: 0.93rem;
+  line-height: 1.68;
+}
+
+.legal-doc--compact .legal-contact-box {
+  margin-top: 14px;
+  padding: 16px 18px 17px;
+}
+
+@media (max-width: 760px) {
+  .legal-page--compact {
+    padding-top: 22px;
+    padding-bottom: 42px;
+  }
+
+  .legal-doc--compact {
+    padding: 22px 19px 24px;
+  }
+
+  .legal-doc--compact .legal-doc-intro {
+    padding-bottom: 18px;
+    font-size: 1.22rem;
+  }
+
+  .legal-doc--compact section,
+  .legal-doc--compact section + section {
+    padding-top: 20px;
+    margin-top: 20px;
+  }
+
+  .legal-doc--compact p {
+    font-size: 0.91rem;
+    line-height: 1.68;
+  }
+}
