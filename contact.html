@@ -22,6 +22,7 @@
   <script>document.documentElement.classList.add('js');</script>
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="assets/js/app.js" defer></script>
+  <script src="assets/js/price-handoff.js" defer></script>
 </head>
 <body class="page-contact">
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -147,6 +148,7 @@
     <section class="contact-body" aria-label="Send an inquiry">
       <div class="container contact-grid">
         <form class="rfq-form" id="inquiry-form" novalidate data-reveal>
+          <p class="price-handoff-note" id="priceHandoffNote" role="status" hidden></p>
           <div class="form-heading">
             <div>
               <p class="eyebrow">Inquiry form / Your requirements</p>
@@ -310,6 +312,7 @@
         <div class="footer-col">
           <h2>Start something</h2>
           <ul>
+            <li><a href="price/index.html">Instant price estimate</a></li>
             <li><a href="contact.html">Start an RFQ</a></li>
             <li><a href="quality.html#quality">Quality &amp; process</a></li>
             <li><a href="quality.html#factory">Inside the factory</a></li>
@@ -319,6 +322,7 @@
       </div>
       <div class="footer-bottom">
         <p>© 2026 RIVET · Control / Embedded</p>
+        <nav class="footer-legal" aria-label="Legal"><a href="privacy-policy.html">Privacy Policy</a><span class="footer-legal-sep" aria-hidden="true">·</span><a href="terms-of-service.html">Terms of Service</a></nav>
         <p>RIVET is a concept brand for this showcase. Board photos and manufacturing reference data come from the supplied material pack; confirm specifications, certification scope and availability before purchase.</p>
       </div>
     </div>

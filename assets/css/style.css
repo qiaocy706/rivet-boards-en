@@ -7448,3 +7448,71 @@ body {
     margin-left: auto;
   }
 }
+
+/* ── Footer legal links + price calculator entry (v3.12) ─────────────── */
+.footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  color: #c8b6a5;
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.76;
+}
+
+.footer-legal a {
+  color: #e3d0bc;
+  text-decoration: underline;
+  text-decoration-color: rgba(227, 208, 188, 0.35);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color 160ms ease, text-decoration-color 160ms ease;
+}
+
+.footer-legal a:hover {
+  color: #ffb16d;
+  text-decoration-color: #ffb16d;
+}
+
+.footer-legal .footer-legal-sep {
+  color: #806c5c;
+}
+
+.quote-price-link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px 13px;
+  margin-top: 21px;
+}
+
+.quote-price-link .mono {
+  color: #ffbd85;
+  font-size: 0.65rem;
+  font-weight: 700;
+  line-height: 1.55;
+  letter-spacing: 0.085em;
+}
+
+.quote-price-link .text-link {
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+/* The price calculator sends its spec to contact.html as a URL handoff. */
+.price-handoff-note {
+  margin: 0 0 21px;
+  padding: 13px 16px 14px;
+  border: 1px solid rgba(163, 71, 22, 0.32);
+  border-radius: 13px;
+  background: #fff0df;
+  color: #5e331b;
+  font-size: 0.86rem;
+  line-height: 1.72;
+}
+
+.price-handoff-note strong {
+  color: #2d2117;
+  font-weight: 700;
+}
